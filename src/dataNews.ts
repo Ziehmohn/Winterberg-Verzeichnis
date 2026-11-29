@@ -2,6 +2,217 @@ import { NewsArticle } from './types';
 
 export const initialNews: NewsArticle[] = [
   {
+    id: "weihnachtsverlosung-siedlinghausen-2026",
+    slug: "weihnachtsverlosung-siedlinghausen-2026",
+    slug_nl: "kerstverloting-siedlinghausen-2026",
+    title: "Weihnachtsverlosung 2026 in Siedlinghausen: Stempel sammeln und bis Ende Dezember abgeben",
+    title_nl: "Kerstverloting 2026 in Siedlinghausen: Stempels sparen en tot eind december inleveren",
+    author: "Winterberg-Verzeichnis Redaktion",
+    businessId: "gewerbeverein-siedlinghausen",
+    businessName: "Gewerbeverein Siedlinghausen",
+    imageUrl: "/news-weihnachtsverlosung-siedlinghausen-2026.jpg",
+    imagePosition: "50% 30%",
+    imageCredit: "Foto: Gewerbeverein Siedlinghausen / Zeitungsbeilage",
+    isAiGenerated: false,
+    status: "approved",
+    category: "wirtschaft",
+    category_nl: "economie-en-handel",
+    date: "2026-11-29T14:00:00.000Z",
+    content: `Der Gewerbeverein Siedlinghausen führt auch in diesem Jahr seine Weihnachtsverlosung durch. Mit der Aktion möchten sich die heimischen Betriebe bei ihren Kundinnen und Kunden für die Treue im laufenden Jahr bedanken, wie der Erste Vorsitzende Markus Biene, Schriftführerin Sarah Brunner und Bodo Kräling bei der Vorstellung der Aktion mitteilen. Die im Gewerbeverein organisierten Betriebe stehen zusammen für rund 500 Voll- und Teilarbeitsplätze vor Ort.
+
+## So funktioniert die Teilnahme
+
+Wer an der Verlosung teilnehmen möchte, erhält beim Einkauf in den teilnehmenden Geschäften eine Stempelkarte. Sobald sechs unterschiedliche Stempel gesammelt sind, muss die Karte vollständig ausgefüllt bis spätestens **31. Dezember 2026** in einem der teilnehmenden Betriebe abgegeben werden.
+
+Für die Teilnahme gelten zwei Bedingungen:
+
+* Teilnehmen dürfen alle Personen ab 18 Jahren.
+* Pro Person ist nur eine Stempelkarte erlaubt.
+
+## Diese Hauptgewinne warten auf die Teilnehmenden
+
+Neben weiteren Sachpreisen und Gutscheinen werden in diesem Jahr vier Hauptgewinne verlost:
+
+* **Energie-Gutschein** im Wert von **1.000 Euro**
+* **Sauerländer Steel Customs Tisch** im Wert von **650 Euro**
+* **Gutschein vom Schuhhaus Faupel** im Wert von **250 Euro**
+* **Massage-Gutschein vom Physio-Fit** im Wert von **250 Euro**
+
+## Keine öffentliche Ziehung – Aushang Anfang Januar
+
+Wie in den Vorjahren verzichtet der Gewerbeverein auf eine öffentliche Ziehung. Alle fristgerecht abgegebenen und vollständig ausgefüllten Karten nehmen automatisch an der Verlosung teil. Die Gewinnerlisten hängen Anfang Januar in den teilnehmenden Betrieben aus, die Preise werden anschließend persönlich übergeben.
+
+:::contact
+### Weihnachtsverlosung 2026 im Überblick
+* **Abgabeschluss:** 31. Dezember 2026 in einem der teilnehmenden Betriebe
+* **Veranstalter:** Gewerbeverein Siedlinghausen
+* **Voraussetzung:** Sechs unterschiedliche Stempel pro Karte, Teilnahme ab 18 Jahren (eine Karte pro Person)
+* **Gewinnerbekanntgabe:** Aushanglisten Anfang Januar in den teilnehmenden Betrieben
+* **Offizielle Website:** [www.gewerbeverein-siedlinghausen.de](https://www.gewerbeverein-siedlinghausen.de)
+:::`,
+    content_nl: `De Gewerbeverein Siedlinghausen organiseert ook dit jaar weer zijn kerstverloting. Met de actie willen de lokale bedrijven hun klanten bedanken voor het vertrouwen gedurende het hele jaar, aldus voorzitter Markus Biene, secretaris Sarah Brunner en Bodo Kräling bij de presentatie van de actie. De aangesloten bedrijven zijn samen goed voor circa 500 voltijd- en deeltijdbanen in de regio.
+
+## Zo werkt deelname
+
+Wie wil meedoen aan de verloting, ontvangt bij aankopen in de deelnemende winkels en bedrijven een stempelkaart. Zodra zes verschillende stempels zijn verzameld, moet de volledig ingevulde kaart uiterlijk **31 december 2026** bij een van de deelnemende bedrijven worden ingeleverd.
+
+Voor deelname gelden twee voorwaarden:
+
+* Deelname is mogelijk vanaf 18 jaar.
+* Per persoon is slechts één stempelkaart toegestaan.
+
+## Deze hoofdprijzen zijn te winnen
+
+Naast tal van andere prijzen en tegoedbonnen worden dit jaar vier hoofdprijzen verloot:
+
+* **Energie-tegoedbon** ter waarde van **1.000 euro**
+* **Tafel van Sauerländer Steel Customs** ter waarde van **650 euro**
+* **Tegoedbon van Schuhhaus Faupel** ter waarde van **250 euro**
+* **Massage-tegoedbon van Physio-Fit** ter waarde van **250 euro**
+
+## Geen openbare trekking – uitslag begin januari
+
+Net als in voorgaande jaren is er geen openbare trekking. Alle op tijd ingeleverde en volledig ingevulde kaarten dingen automatisch mee. De lijsten met winnaars worden begin januari opgehangen bij de deelnemende bedrijven; de prijzen worden persoonlijk overhandigd.
+
+:::contact
+### Kerstverloting 2026 in het kort
+* **Inleveren tot:** 31 december 2026 bij een van de deelnemende bedrijven
+* **Organisatie:** Gewerbeverein Siedlinghausen
+* **Voorwaarden:** Zes verschillende stempels per kaart, vanaf 18 jaar (maximaal één kaart per persoon)
+* **Bekendmaking winnaars:** Lijsten vanaf begin januari bij de deelnemende bedrijven
+* **Officiële website:** [www.gewerbeverein-siedlinghausen.de](https://www.gewerbeverein-siedlinghausen.de)
+:::`,
+  },
+  {
+    id: "lebendiger-adventskalender-siedlinghausen-2026",
+    slug: "lebendiger-adventskalender-siedlinghausen-2026",
+    slug_nl: "levende-adventskalender-siedlinghausen-2026",
+    title: "Lebendiger Adventskalender 2026 in Siedlinghausen: Alle 24 Termine im Überblick",
+    title_nl: "Levende Adventskalender 2026 in Siedlinghausen: Alle 24 data op een rij",
+    author: "Winterberg-Verzeichnis Redaktion",
+    businessId: "siedlinghausen-aktuell",
+    businessName: "Siedlinghausen aktuell",
+    imageUrl: "/news-lebendiger-adventskalender-siedlinghausen-2026.jpg",
+    imagePosition: "50% 45%",
+    imageCredit: "Grafik: Siedlinghausen aktuell / Zeitungsbeilage",
+    isAiGenerated: false,
+    status: "approved",
+    category: "events",
+    category_nl: "evenementen-en-cultuur",
+    date: "2026-11-29T13:55:00.000Z",
+    content: `Vom 1. bis zum 24. Dezember findet in Siedlinghausen wieder der Lebendige Adventskalender statt. Initiiert wird die Aktion von „Siedlinghausen aktuell“. Vereine, Betriebe und engagierte Bürger öffnen an den 24 Tagen vor Heiligabend ihre Türen – mit Musik, Bastelaktionen, Treffen im Ort und verschiedenen Angeboten für Kinder, Familien und Senioren.
+
+An jeder Station steht ein Spendenglas für einen freiwilligen Beitrag bereit. Die gesammelten Erlöse gehen in diesem Jahr an die Kolping-Jugend sowie an die Jugendfeuerwehr vor Ort.
+
+## Erste Adventswoche: 1. bis 6. Dezember
+
+Den Auftakt macht am **1. Dezember** (Türchen 1, auf der Übersicht ohne Datumsaufdruck) die Katholische Grundschule St. Josef. Auf dem Schulhof am Grimmeweg 3 gibt es ab 17 Uhr eine musikalische Einstimmung mit Glühwein, Kinderpunsch und Waffeln.
+
+Am **Mittwoch, 2. Dezember 2026**, lädt Familie Peters ab 17 Uhr in die Sorpestraße 8 ein. Dort steht Gesang von und mit Indra Marie Peters auf dem Programm.
+
+Einen Tag später, am **Donnerstag, 3. Dezember 2026**, öffnet das Geschäft Blatt & Blüte in der Hochsauerlandstraße 7 von 16 bis 21 Uhr zum Moonlight-Shopping.
+
+Am **Freitag, 4. Dezember 2026**, übernimmt der Gasthof Lingenauber (Hochsauerlandstraße 15) das vierte Türchen. Ab 18 Uhr laufen dort ein Weihnachtsbaumverkauf sowie der Ausschank von Glühwein und heißem Punsch, dazu gibt es Grünkohl. Bei geeigneter Witterung findet das Treffen im Biergarten statt. Von 19:00 bis 19:45 Uhr spielen die Negertalmusikanten.
+
+Am **Samstag, 5. Dezember 2026**, beteiligt sich Petra's Grill in der Hochsauerlandstraße 16 während der regulären Öffnungszeiten: Zu jeder Bestellung gibt es eine gefüllte Weihnachtssocke gratis.
+
+Der **Nikolaustag am Sonntag, 6. Dezember 2026**, führt um 16 Uhr auf den Eschenplatz. Der Heimat- und Verkehrsverein hat den Nikolaus eingeladen; neben einer Weihnachtsgeschichte verteilt er Schokonikoläuse.
+
+## Zweite Adventswoche: 7. bis 13. Dezember
+
+In die neue Woche startet am **Montag, 7. Dezember 2026**, der Friseursalon Das Werk in der Hochsauerlandstraße 78b. Ab 16 Uhr gibt es dort ein weihnachtliches Treffen für Familien mit Punsch, Glühwein und frischen Waffeln.
+
+Am **Dienstag, 8. Dezember 2026**, öffnet der Jahreszeitenraum der Heimatstuben (Wulfhagen 1). Ab 18 Uhr werden am Adventskranz Lieder gesungen und Geschichten vorgelesen, dazu gibt es Glühwein, Punsch und Plätzchen.
+
+Die Jugendfeuerwehr lädt am **Mittwoch, 9. Dezember 2026**, um 16:30 Uhr zum Feuerwehrhaus in der Senge-Platten-Straße 20 ein. Auf die Besucher warten frische Waffeln, Glühwein, Apfelpunsch und Kakao.
+
+Für Kinder wird es am **Donnerstag, 10. Dezember 2026**, ab 17 Uhr beim Malerbetrieb Klauke (Am Iberg 3) kreativ: Dort werden Weihnachtsgeschenke gebastelt, außerdem gibt es Bratwurst und Punsch.
+
+Sportlich geht es am **Freitag, 11. Dezember 2026**, ab 18 Uhr auf dem Sportplatz am Grimmeweg 7 zu. Die SG Siedlinghausen/Silbach veranstaltet ein Weihnachtsturnier (angekündigt für „Groß & Klein“) mit Glühwein und Kinderpunsch.
+
+Am **Samstag, 12. Dezember 2026**, beginnt um 17 Uhr der Weihnachtsmarkt Am Allenberg.
+
+Den Abschluss der zweiten Woche bildet am **Sonntag, 13. Dezember 2026**, der Bäderverein. Von 16 bis 18 Uhr findet im Hallenbad Siedlinghausen (Senge-Platten-Straße 10) ein weihnachtliches Schwimmen statt.
+
+## Dritte Adventswoche: 14. bis 20. Dezember
+
+Am **Montag, 14. Dezember 2026**, führt ein Türchen in den Nachbarort Altenfeld: Der Landgasthof Wüllner (Bödefelder Straße 32) organisiert von 15 bis 20 Uhr einen Weihnachtsbaumverkauf mit Glühwein und Bratwurst.
+
+Der St. Marien Kindergarten (Wulfhagen 1) lädt am **Dienstag, 15. Dezember 2026**, um 15 Uhr zur Aufführung „Die vier Lichter des Hirten Simon“ ein.
+
+Am **Mittwoch, 16. Dezember 2026**, öffnet der Standpunkt-Verlag in der Hochsauerlandstraße 13 um 17 Uhr seine Türen für eine Kreativwerkstatt.
+
+In den Jugendräumen des Kolpinghauses (Kolpingstraße 12) geht es am **Donnerstag, 17. Dezember 2026**, um 16 Uhr um das Thema „Futter für Wintervögel“.
+
+Am **Freitag, 18. Dezember 2026**, beteiligt sich Heilpraktikerin Nadine Albers in ihrer Naturheilpraxis (Sorpestraße 2). Um 18 Uhr startet ein Workshop rund um Teekräuter, bei dem gemeinsam Teebeutel und Teesträußchen zusammengestellt werden. Der Unkostenbeitrag liegt bei 3,50 Euro pro Person.
+
+Für ältere Mitbürger richtet der Schützenverein St. Johannes 1876 Siedlinghausen e.V. am **Samstag, 19. Dezember 2026**, ab 17 Uhr ein Seniorenbingo in der Schützenhalle (Hochsauerlandstraße 36) aus.
+
+Am **Sonntag, 20. Dezember 2026**, übernimmt der TC Rot-Weiß Siedlinghausen. Im Tennisheim (Grimmeweg 9) stehen ab 16 Uhr Karaoke sowie Punsch und Bratwürstchen auf dem Programm.
+
+## Kurz vor Heiligabend: 21. bis 24. Dezember
+
+Die Kolpingsfamilie zeigt am **Montag, 21. Dezember 2026**, ab 17 Uhr ein Weihnachtskino für Kinder im Kolpinghaus (Kolpingstraße 12).
+
+Einen Tag später, am **Dienstag, 22. Dezember 2026**, lädt das Zeltlager-Team der Kolpingsfamilie ab 18 Uhr in die Jugendräume des Kolpinghauses zur Kinderdisco ein.
+
+Am **Mittwoch, 23. Dezember 2026**, wird ab 19 Uhr an der Pfarrkirche St. Johannes-Evangelist (Senge-Platten-Straße 1) mit den Turmbläsern auf die Feiertage eingestimmt. Dazu werden Glühwein und Kinderpunsch ausgeschenkt.
+
+Das 24. Türchen schließt die Reihe am **Heiligabend, Donnerstag, 24. Dezember 2026**: Um 16 Uhr findet in der Pfarrkirche St. Johannes-Evangelist die Krippenfeier statt.
+
+:::contact
+### Lebendiger Adventskalender 2026 im Überblick
+* **Zeitraum:** 1. bis 24. Dezember 2026
+* **Ort:** Verschiedene Stationen in Winterberg-Siedlinghausen (und am 14.12. in Altenfeld)
+* **Initiator:** Siedlinghausen aktuell
+* **Spendenzweck:** Freiwillige Spenden zugunsten der Kolping-Jugend und der Jugendfeuerwehr
+:::`,
+    content_nl: `Van 1 tot en met 24 december vindt in Siedlinghausen opnieuw de Levende Adventskalender plaats. Het initiatief wordt georganiseerd door „Siedlinghausen aktuell“. Verenigingen, ondernemers en inwoners openen op de 24 dagen voor Kerstavond hun deuren voor muziek, knutselactiviteiten en ontmoetingen in het dorp.
+
+Bij elke locatie staat een donatiepot klaar voor een vrijwillige bijdrage. De opbrengst gaat dit jaar naar de Kolping-Jugend en de jeugdbrandweer in Siedlinghausen.
+
+## Eerste adventsweek: 1 t/m 6 december
+
+De aftrap is op **1 december** (vakje 1, op het overzicht zonder datumvermelding) bij basisschool St. Josef aan de Grimmeweg 3, vanaf 17:00 uur met muziek, glühwein, kinderpunch en wafels. Op **woensdag 2 december** verzorgt Indra Marie Peters vanaf 17:00 uur zang bij familie Peters (Sorpestraße 8). Op **donderdag 3 december** is er Moonlight-Shopping bij Blatt & Blüte (Hochsauerlandstraße 7, 16:00–21:00 uur).
+
+Op **vrijdag 4 december** organiseert Gasthof Lingenauber (Hochsauerlandstraße 15) vanaf 18:00 uur een kerstbomenverkoop met glühwein, warme punch en boerenkool; van 19:00 tot 19:45 uur spelen de Negertalmusikanten. Op **zaterdag 5 december** geeft Petra's Grill (Hochsauerlandstraße 16) tijdens openingstijden bij elke bestelling een gevulde kerstsok cadeau. Op **zondag 6 december** bezoekt Sinterklaas (Nikolaus) om 16:00 uur de Eschenplatz op uitnodiging van de Heimat- und Verkehrsverein.
+
+## Tweede adventsweek: 7 t/m 13 december
+
+* **Maandag 7 december (vanaf 16:00 uur):** Get-together voor het hele gezin bij Das Werk (Hochsauerlandstraße 78b) met punch, glühwein en wafels.
+* **Dinsdag 8 december (vanaf 18:00 uur):** Liederen en verhalen bij de adventskrans in de Heimatstuben (Jahreszeitenraum, Wulfhagen 1).
+* **Woensdag 9 december (16:30 uur):** Wafels, glühwein, appelpunch en warme chocomel bij de brandweerkazerne (Senge-Platten-Straße 20, jeugdbrandweer).
+* **Donderdag 10 december (17:00 uur):** Kerstcadeautjes knutselen voor kinderen bij Malerbetrieb Klauke (Am Iberg 3) met braadworst en punch.
+* **Vrijdag 11 december (18:00 uur):** Kersttoernooi bij SG Siedlinghausen/Silbach op het sportveld (Grimmeweg 7).
+* **Zaterdag 12 december (vanaf 17:00 uur):** Kerstmarkt Am Allenberg.
+* **Zondag 13 december (16:00–18:00 uur):** Kerstzwemmen in Hallenbad Siedlinghausen (Senge-Platten-Straße 10, Bäderverein).
+
+## Derde adventsweek: 14 t/m 20 december
+
+* **Maandag 14 december (15:00–20:00 uur):** Kerstbomenverkoop met glühwein en braadworst bij Landgasthof Wüllner (Bödefelder Straße 32, Altenfeld).
+* **Dinsdag 15 december (15:00 uur):** Opvoering „Die vier Lichter des Hirten Simon“ bij kleuterschool St. Marien (Wulfhagen 1).
+* **Woensdag 16 december (17:00 uur):** Creatieve workshop bij Standpunkt-Verlag (Hochsauerlandstraße 13).
+* **Donderdag 17 december (16:00 uur):** Voer voor wintervogels in de jeugdruimten van het Kolpinghaus (Kolpingstraße 12).
+* **Vrijdag 18 december (18:00 uur):** Kruidenthee-workshop bij natuurgeneeskundige praktijk Nadine Albers (Sorpestraße 2, bijdrage 3,50 euro p.p.).
+* **Zaterdag 19 december (17:00 uur):** Seniorenbingo in de Schützenhalle (Hochsauerlandstraße 36, St. Johannes 1876 Siedlinghausen e.V.).
+* **Zondag 20 december (16:00 uur):** Karaoke met punch en braadworst in het tennishuis (Grimmeweg 9, TC Rot-Weiß Siedlinghausen).
+
+## Kort voor Kerstavond: 21 t/m 24 december
+
+* **Maandag 21 december (17:00 uur):** Kerstbioscoop voor kinderen in het Kolpinghaus (Kolpingstraße 12, Kolpingsfamilie).
+* **Dinsdag 22 december (vanaf 18:00 uur):** Kinderdisco in het Kolpinghaus (Kolpingstraße 12, Zeltlager-Team).
+* **Woensdag 23 december (19:00 uur):** Kerstmuziek met torenblazers, glühwein en kinderpunch bij de parochiekerk St. Johannes-Evangelist (Senge-Platten-Straße 1).
+* **Donderdag 24 december (16:00 uur):** Kerstviering (Krippenfeier) in de parochiekerk St. Johannes-Evangelist (Senge-Platten-Straße 1).
+
+:::contact
+### Levende Adventskalender 2026 in het kort
+* **Periode:** 1 t/m 24 december 2026
+* **Locatie:** Diverse adressen in Winterberg-Siedlinghausen (en op 14 december in Altenfeld)
+* **Initiatief:** Siedlinghausen aktuell
+* **Goede doel:** Vrijwillige donaties voor de Kolping-Jugend en de jeugdbrandweer
+:::`,
+  },
+  {
     id: "weihnachtsshopping-winterberg-2026",
     slug: "weihnachtsshopping-winterberg-2026",
     slug_nl: "kerstshoppen-winterberg-2026",
