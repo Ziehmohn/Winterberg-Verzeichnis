@@ -42,6 +42,117 @@ Neben weiteren Sachpreisen und Gutscheinen werden in diesem Jahr vier Hauptgewin
 
 Wie in den Vorjahren verzichtet der Gewerbeverein auf eine öffentliche Ziehung. Alle fristgerecht abgegebenen und vollständig ausgefüllten Karten nehmen automatisch an der Verlosung teil. Die Gewinnerlisten hängen Anfang Januar in den teilnehmenden Betrieben aus, die Preise werden anschließend persönlich übergeben.
 
+## Alle 106 teilnehmenden Betriebe
+
+In den folgenden Betrieben erhalten Kundinnen und Kunden Stempelkarten und Stempel für die Weihnachtsverlosung 2026:
+
+* Aileen Weßelmann Nageldesign
+* Aldo Gebäudereinigung
+* Alex-ander Arbeit
+* Autoservice Kruk
+* B&K Fliesen GmbH
+* Bäckerei Café Hamich
+* Belke Mietwagen & Taxi
+* Bestattungen Frese
+* Beton2Go
+* Beule Landtechnik
+* Biene Garten- und Landschaftsbau
+* Blatt & Blüte
+* Blütezeit - Blumenhandel Kleinsorge
+* Brockmann Immobilien
+* Containerdienst und Tiefbau Peis
+* Dachkonzepte u. Raumgestaltung Stöber
+* DAS WERK - Die Friseure
+* Die Sperre
+* Efes Siedlinghausen
+* Elektrotechnik Brenz
+* ENGELHARDT Hydraulik & Maschinenservice
+* Ergopraxen Sauerland GmbH
+* Fahrschule Bauerdick
+* Farben Köster GmbH
+* Faupel Schöne Schuhe e.K.
+* Fliesenfachbetrieb König
+* Forstbetrieb Gerbracht
+* Forstbetrieb Stöber
+* Friedrich Hoffmann GmbH & Co. KG
+* FRK Trading GmbH
+* GartenGlück for you GbR
+* Gasthof Schöttes
+* Gerlach + Schmidt Bauingenieure
+* Grüne Energie GmbH & Co. KG
+* Grüner Apfel - Bistro-Pizzeria
+* Handelsvertretung Padberg
+* Haus- & Grundverwaltung Niehage
+* Hausberg-Mühle
+* Haushaltshilfe Sauerland
+* Hebammenpraxis Kolbe
+* Heinrich Arnold GmbH & Co.KG
+* Hermes Natursteine GmbH
+* IDEAVIS Markenstrategie und Design
+* Imkerei Becker
+* Innenausbau & Dienstleistungen Theine
+* Kanzlei Rappel Rechtsanwälte & Notar
+* Kiemen Elektrotechnik
+* Klüppel Bedachungen GmbH & Co. KG
+* Kosmetik-Stübchen Schillings
+* Krähling Bauunternehmung GmbH
+* KrälingDruck e.K.
+* Lean.Pepper e.K.
+* Leisse - Herrenausstatter und Damenmoden
+* Leiße & Söhne GmbH & Co. KG
+* LINGENAUBER Betriebs GmbH
+* Lu Brillenschmiede
+* Lückel & Partner Steuerberatung KG
+* LÜTTEKEN Beschläge + Eisenwaren GmbH
+* LÜTTEKEN Garten- und Landschaftsbau
+* LVM-Versicherungsagentur Klauke
+* Markus Klauke GmbH - Malerbetrieb
+* MEDIGUYS GmbH
+* Meister Consulting GmbH
+* Meisterbetrieb Menke
+* Moment Mal - Klein, aber oho!
+* Nicky Wahle Photography
+* Nicole Neu Aromaexpertin
+* OUTDOOR 842
+* Peis Media Werbetechnik
+* Petra's Grill
+* Physio-Fit
+* Pieper Fachgroßhandel Sanitär + Heizung
+* Plan-BAREVENTS UG
+* Planungsbüro für Hochbau Steinrücke
+* PommesBude Am Waltenberg
+* Praxis für Podologie Steinrücke
+* Provinzial Versicherung Cramer
+* Reisebüro Leisse
+* RitmuS Restaurant und Tapas Bar UG
+* SAGS Sauerländer Arbeitsschutz
+* Sauerland Aesthetik
+* Sauerländer Steel Customs GbR
+* Senge GmbH - Heizung-Solar-Sanitär
+* SI Werbeform
+* SKD-E GmbH
+* Skywalk Willingen GmbH & Co. KG
+* Sparkasse Mitten im Sauerland
+* Spiller Fahrzeugservice
+* Standpunkt-Verlag GmbH
+* Steinrücke-Felsengrund - Gastronomiebedarf
+* Steuerberater Simon
+* Stolberg Gastro GmbH
+* Tankstelle und Autowerkstatt Nagel
+* Tante Fiffi Gassiservice
+* TexSeller - Textildruck und Stickerei
+* Tismes Bäckerei | Café
+* Viertmann Obst und Gemüsescheune
+* Volker Klein GmbH
+* Volksbank Sauerland eG
+* VRK Versicherungen Hellmann
+* Werbeagentur Werbstatt GmbH
+* Werner Habitzki GmbH & Co. KG
+* WILMES GmbH - Bedachungszubehör
+* Wilmes Mietservice e.K.
+* Winterberger Gastronomiebetriebe
+* Zimmermann GmbH - Maschinen
+
 :::contact
 ### Weihnachtsverlosung 2026 im Überblick
 * **Abgabeschluss:** 31. Dezember 2026 in einem der teilnehmenden Betriebe
@@ -73,6 +184,117 @@ Naast tal van andere prijzen en tegoedbonnen worden dit jaar vier hoofdprijzen v
 ## Geen openbare trekking – uitslag begin januari
 
 Net als in voorgaande jaren is er geen openbare trekking. Alle op tijd ingeleverde en volledig ingevulde kaarten dingen automatisch mee. De lijsten met winnaars worden begin januari opgehangen bij de deelnemende bedrijven; de prijzen worden persoonlijk overhandigd.
+
+## Alle 106 deelnemende bedrijven
+
+Bij de volgende bedrijven ontvangen klanten stempelkaarten en stempels voor de Kerstverloting 2026:
+
+* Aileen Weßelmann Nageldesign
+* Aldo Gebäudereinigung
+* Alex-ander Arbeit
+* Autoservice Kruk
+* B&K Fliesen GmbH
+* Bäckerei Café Hamich
+* Belke Mietwagen & Taxi
+* Bestattungen Frese
+* Beton2Go
+* Beule Landtechnik
+* Biene Garten- und Landschaftsbau
+* Blatt & Blüte
+* Blütezeit - Blumenhandel Kleinsorge
+* Brockmann Immobilien
+* Containerdienst und Tiefbau Peis
+* Dachkonzepte u. Raumgestaltung Stöber
+* DAS WERK - Die Friseure
+* Die Sperre
+* Efes Siedlinghausen
+* Elektrotechnik Brenz
+* ENGELHARDT Hydraulik & Maschinenservice
+* Ergopraxen Sauerland GmbH
+* Fahrschule Bauerdick
+* Farben Köster GmbH
+* Faupel Schöne Schuhe e.K.
+* Fliesenfachbetrieb König
+* Forstbetrieb Gerbracht
+* Forstbetrieb Stöber
+* Friedrich Hoffmann GmbH & Co. KG
+* FRK Trading GmbH
+* GartenGlück for you GbR
+* Gasthof Schöttes
+* Gerlach + Schmidt Bauingenieure
+* Grüne Energie GmbH & Co. KG
+* Grüner Apfel - Bistro-Pizzeria
+* Handelsvertretung Padberg
+* Haus- & Grundverwaltung Niehage
+* Hausberg-Mühle
+* Haushaltshilfe Sauerland
+* Hebammenpraxis Kolbe
+* Heinrich Arnold GmbH & Co.KG
+* Hermes Natursteine GmbH
+* IDEAVIS Markenstrategie und Design
+* Imkerei Becker
+* Innenausbau & Dienstleistungen Theine
+* Kanzlei Rappel Rechtsanwälte & Notar
+* Kiemen Elektrotechnik
+* Klüppel Bedachungen GmbH & Co. KG
+* Kosmetik-Stübchen Schillings
+* Krähling Bauunternehmung GmbH
+* KrälingDruck e.K.
+* Lean.Pepper e.K.
+* Leisse - Herrenausstatter und Damenmoden
+* Leiße & Söhne GmbH & Co. KG
+* LINGENAUBER Betriebs GmbH
+* Lu Brillenschmiede
+* Lückel & Partner Steuerberatung KG
+* LÜTTEKEN Beschläge + Eisenwaren GmbH
+* LÜTTEKEN Garten- und Landschaftsbau
+* LVM-Versicherungsagentur Klauke
+* Markus Klauke GmbH - Malerbetrieb
+* MEDIGUYS GmbH
+* Meister Consulting GmbH
+* Meisterbetrieb Menke
+* Moment Mal - Klein, aber oho!
+* Nicky Wahle Photography
+* Nicole Neu Aromaexpertin
+* OUTDOOR 842
+* Peis Media Werbetechnik
+* Petra's Grill
+* Physio-Fit
+* Pieper Fachgroßhandel Sanitär + Heizung
+* Plan-BAREVENTS UG
+* Planungsbüro für Hochbau Steinrücke
+* PommesBude Am Waltenberg
+* Praxis für Podologie Steinrücke
+* Provinzial Versicherung Cramer
+* Reisebüro Leisse
+* RitmuS Restaurant und Tapas Bar UG
+* SAGS Sauerländer Arbeitsschutz
+* Sauerland Aesthetik
+* Sauerländer Steel Customs GbR
+* Senge GmbH - Heizung-Solar-Sanitär
+* SI Werbeform
+* SKD-E GmbH
+* Skywalk Willingen GmbH & Co. KG
+* Sparkasse Mitten im Sauerland
+* Spiller Fahrzeugservice
+* Standpunkt-Verlag GmbH
+* Steinrücke-Felsengrund - Gastronomiebedarf
+* Steuerberater Simon
+* Stolberg Gastro GmbH
+* Tankstelle und Autowerkstatt Nagel
+* Tante Fiffi Gassiservice
+* TexSeller - Textildruck und Stickerei
+* Tismes Bäckerei | Café
+* Viertmann Obst und Gemüsescheune
+* Volker Klein GmbH
+* Volksbank Sauerland eG
+* VRK Versicherungen Hellmann
+* Werbeagentur Werbstatt GmbH
+* Werner Habitzki GmbH & Co. KG
+* WILMES GmbH - Bedachungszubehör
+* Wilmes Mietservice e.K.
+* Winterberger Gastronomiebetriebe
+* Zimmermann GmbH - Maschinen
 
 :::contact
 ### Kerstverloting 2026 in het kort
