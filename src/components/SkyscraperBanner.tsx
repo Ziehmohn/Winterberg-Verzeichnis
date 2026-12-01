@@ -1,6 +1,6 @@
 import React from 'react';
 import { ExternalLink, Sparkles, ArrowRight } from 'lucide-react';
-import { AdBanner } from '../types';
+import { AdBanner, AdPlacement } from '../types';
 import { categories } from '../data';
 import { db } from '../firebase';
 import { doc, updateDoc, increment } from 'firebase/firestore';
@@ -13,6 +13,44 @@ interface SkyscraperBannerProps {
   activeCategory: string;
   onInquire: (category?: string) => void;
   isMobile?: boolean;
+  placement?: AdPlacement;
+}
+
+export function isBannerScheduleActive(banner: AdBanner, now: Date = new Date()): boolean {
+  if (!banner.isActive) return false;
+  // Permanent banners (or legacy banners without dates) stay active indefinitely until paused or deleted
+  if (banner.isPermanent === true || (!banner.startDate && !banner.endDate)) {
+    return true;
+  }
+
+  const todayYmd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+  if (banner.startDate && banner.startDate.trim()) {
+    const startYmd = banner.startDate.trim().slice(0, 10);
+    if (todayYmd < startYmd) return false;
+  }
+  if (banner.endDate && banner.endDate.trim()) {
+    const endYmd = banner.endDate.trim().slice(0, 10);
+    if (todayYmd > endYmd) return false;
+  }
+  return true;
+}
+
+export function isGlobalBanner(banner: AdBanner): boolean {
+  if (Array.isArray(banner.categories) && banner.categories.length > 0) {
+    return banner.categories.some((c) => c === 'Alle' || c.toLowerCase() === 'alle');
+  }
+  return !banner.category || banner.category === 'Alle';
+}
+
+export function bannerSupportsPlacement(banner: AdBanner, placement: AdPlacement): boolean {
+  if (Array.isArray(banner.placements) && banner.placements.length > 0) {
+    return banner.placements.includes(placement);
+  }
+  // Backwards compatibility for legacy banners without explicit placements:
+  // Global banners ('Alle') appear in directory AND news areas; category-specific banners appear in directory.
+  if (placement === 'directory') return true;
+  return isGlobalBanner(banner);
 }
 
 export default function SkyscraperBanner({
@@ -20,11 +58,14 @@ export default function SkyscraperBanner({
   activeCategory,
   onInquire,
   isMobile = false,
+  placement = 'directory',
 }: SkyscraperBannerProps) {
   const { t, lang } = useTranslation();
 
-  // Find active banner for current category or fallback to 'Alle'
-  const activeBanners = banners.filter((b) => b.isActive);
+  // Filter banners that are active, within schedule (or permanent), and enabled for this placement
+  const activeBanners = banners.filter(
+    (b) => isBannerScheduleActive(b) && bannerSupportsPlacement(b, placement)
+  );
   
   const isCategoryMatch = (banner: AdBanner, cat: string) => {
     if (!cat || cat === 'Alle') return false;
@@ -53,20 +94,38 @@ export default function SkyscraperBanner({
     return false;
   };
 
-  // 1. Exact or parent category match
-  let matchedBanner = activeCategory !== 'Alle'
-    ? activeBanners.find((b) => isCategoryMatch(b, activeCategory))
-    : undefined;
+  let matchedBanner: AdBanner | undefined;
 
-  // 2. Global fallback ('Alle' or empty)
-  if (!matchedBanner) {
-    matchedBanner = activeBanners.find((b) => {
-      if (Array.isArray(b.categories) && b.categories.length > 0) {
-        return b.categories.some((c) => c === 'Alle' || c.toLowerCase() === 'alle');
-      }
-      return !b.category || b.category === 'Alle';
-    });
+  if (placement === 'directory') {
+    // 1. Exact or parent category match
+    matchedBanner = activeCategory !== 'Alle'
+      ? activeBanners.find((b) => isCategoryMatch(b, activeCategory))
+      : undefined;
+
+    // 2. Global fallback ('Alle' or empty)
+    if (!matchedBanner) {
+      matchedBanner = activeBanners.find((b) => isGlobalBanner(b));
+    }
+  } else {
+    // News placements ('news_overview' or 'news_detail'):
+    // 1. Prefer banners explicitly targeting this placement
+    matchedBanner = activeBanners.find(
+      (b) => Array.isArray(b.placements) && b.placements.includes(placement)
+    );
+    // 2. Fallback to legacy global banners
+    if (!matchedBanner) {
+      matchedBanner = activeBanners[0];
+    }
   }
+
+  const emptySlotLabel =
+    placement === 'news_overview'
+      ? (lang === 'nl' ? 'Nieuwsoverzicht' : 'News-Übersicht')
+      : placement === 'news_detail'
+        ? (lang === 'nl' ? 'Nieuwsberichten' : 'News-Beiträge')
+        : activeCategory === 'Alle'
+          ? (lang === 'nl' ? 'Alle categorieën' : 'Winterberg')
+          : activeCategory;
 
   const localized = matchedBanner ? getLocalizedAdBanner(matchedBanner, lang) : null;
   const ctaButtonText = t('adBannerWantToAdvertise') || getAdCta(lang);
@@ -142,7 +201,7 @@ export default function SkyscraperBanner({
           <Sparkles className="w-3 h-3 text-[#F2761B]" /> {t('adBannerSlotFree')}
         </div>
         <div className="font-display font-bold text-[15px] text-white mb-1">
-          {t('adBannerSlotIn')} „{activeCategory === 'Alle' ? (lang === 'nl' ? 'Alle categorieën' : 'Winterberg') : activeCategory}“
+          {t('adBannerSlotIn')} „{emptySlotLabel}“
         </div>
         <p className="text-xs text-white/80 mb-3">
           {t('adBannerSlotDesc')}
@@ -222,7 +281,7 @@ export default function SkyscraperBanner({
             </div>
 
             <h3 className="font-display font-bold text-[17px] leading-snug text-white mb-2">
-              {t('adBannerSlotIn')} „{activeCategory === 'Alle' ? (lang === 'nl' ? 'Alle categorieën' : 'Winterberg') : activeCategory}“
+              {t('adBannerSlotIn')} „{emptySlotLabel}“
             </h3>
 
             <p className="text-[12.5px] text-white/80 leading-relaxed mb-4">

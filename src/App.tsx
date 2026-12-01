@@ -1685,11 +1685,10 @@ export default function App() {
   }, [lang, seoSettings, activeCategory, activeLocation, searchQuery, businesses, selectedBusiness, isJobsMode, jobsCategory, isNewsMode, newsId, isFaqMode, isPricingMode, isFuelPricesMode, isEmergencyMode, isSubmitMode, isImpressumMode, isDatenschutzMode, isAGBMode, isGroundingMode, isAllMode, isAuftraegeMode, isHandwerkerLandingMode]);
 
   const loadAds = async () => {
-    // 1. If fresh cached ads are in localStorage, use them immediately and skip Firestore
-    const cachedAds = getCachedItem<AdBanner[]>(CACHE_KEYS.ADS, CACHE_TTLS.ADS);
+    // 1. Show cached ads immediately for fast render, then always revalidate from Firestore
+    const cachedAds = getCachedItem<AdBanner[]>(CACHE_KEYS.ADS, CACHE_TTLS.ADS, true);
     if (cachedAds && cachedAds.length > 0) {
       setAds(cachedAds);
-      return;
     }
 
     try {
@@ -1698,17 +1697,8 @@ export default function App() {
       querySnapshot.forEach((doc: any) => {
         loadedAds.push({ id: doc.id, ...doc.data() } as AdBanner);
       });
-      
-      const localAds = JSON.parse(localStorage.getItem('local_ads') || '[]');
-      
-      // If Firestore is empty, but we have local ads, use local ads (so they don't disappear)
-      if (loadedAds.length === 0 && localAds.length > 0) {
-        setAds(localAds);
-        setCachedItem(CACHE_KEYS.ADS, localAds);
-        return;
-      }
 
-      // Merge Firestore ads with initialAds
+      // Merge Firestore ads with initialAds (newest created first)
       const merged = [...initialAds];
       loadedAds.forEach(fb => {
         const idx = merged.findIndex(a => a.id === fb.id);
@@ -1718,12 +1708,16 @@ export default function App() {
           merged.push(fb);
         }
       });
-      
+
+      merged.sort((a, b) => {
+        const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return tB - tA;
+      });
+
       setAds(merged);
-      if (merged.length > 0) {
-        localStorage.setItem('local_ads', JSON.stringify(merged));
-        setCachedItem(CACHE_KEYS.ADS, merged);
-      }
+      localStorage.setItem('local_ads', JSON.stringify(merged));
+      setCachedItem(CACHE_KEYS.ADS, merged);
     } catch (err) {
       console.warn('Could not load ads from Firestore, using fallback or cache', err);
       const fallbackAds = getCachedItem<AdBanner[]>(CACHE_KEYS.ADS, CACHE_TTLS.ADS, true) || JSON.parse(localStorage.getItem('local_ads') || '[]');
@@ -2638,7 +2632,12 @@ export default function App() {
           <NewsDetail 
             newsId={newsId} 
             theme={theme} 
-            activeThemeKey={activeThemeKey} 
+            activeThemeKey={activeThemeKey}
+            ads={ads}
+            onAdInquire={(cat) => {
+              setInquiryCategory(cat || 'News-Detail');
+              setIsAdInquiryOpen(true);
+            }}
             onBack={() => {
               const targetUrl = buildLocalizedUrl({ view: 'news' }, lang);
               window.history.pushState(null, '', targetUrl);
@@ -2648,7 +2647,12 @@ export default function App() {
         ) : isNewsMode ? (
           <NewsBoard 
             theme={theme} 
-            activeThemeKey={activeThemeKey} 
+            activeThemeKey={activeThemeKey}
+            ads={ads}
+            onAdInquire={(cat) => {
+              setInquiryCategory(cat || 'News-Übersicht');
+              setIsAdInquiryOpen(true);
+            }}
             onNewsClick={(id) => {
               const targetUrl = buildLocalizedUrl({ view: 'news-detail', newsSlug: id }, lang);
               window.history.pushState(null, '', targetUrl);

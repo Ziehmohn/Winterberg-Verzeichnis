@@ -405,6 +405,8 @@ export interface TrackingScript {
   isActive: boolean;
 }
 
+export type AdPlacement = 'directory' | 'news_overview' | 'news_detail';
+
 export interface AdBanner {
   id: string;
   title: string;
@@ -418,9 +420,11 @@ export interface AdBanner {
   targetUrl: string;
   category: string; // 'Alle' or specific category name like 'Gastronomie', 'Handwerk', etc.
   categories?: string[]; // Multiple categories / subcategories or ['Alle']
+  placements?: AdPlacement[]; // Where the banner is displayed: directory, news_overview, news_detail
   subcategory?: string;
   position?: 'skyscraper_right' | 'sidebar' | 'custom';
   isActive: boolean;
+  isPermanent?: boolean; // true = stays active indefinitely until paused or deleted
   badgeText?: string; // default "Anzeige"
   badgeText_nl?: string; // default "Advertentie"
   clicks?: number;

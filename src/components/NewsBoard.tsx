@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
-import { NewsArticle, ThemeConfig } from '../types';
+import { AdBanner, NewsArticle, ThemeConfig } from '../types';
 import { useTranslation } from '../i18n';
 import { getLocalizedNewsArticle } from '../utils/translator';
 import { initialNews } from '../dataNews';
@@ -14,6 +14,7 @@ import {
   sanitizeNewsArticle
 } from '../utils/newsFilters';
 import { NewsPushPrompt } from './NewsPushPrompt';
+import SkyscraperBanner from './SkyscraperBanner';
 import { 
   Search, 
   Calendar, 
@@ -35,6 +36,8 @@ interface NewsBoardProps {
   theme: ThemeConfig;
   activeThemeKey: string;
   onNewsClick: (newsId: string) => void;
+  ads?: AdBanner[];
+  onAdInquire?: (category?: string) => void;
 }
 
 function stripMarkdown(text: string): string {
@@ -64,7 +67,7 @@ export function generateSlug(title: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-export default function NewsBoard({ theme, activeThemeKey, onNewsClick }: NewsBoardProps) {
+export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = [], onAdInquire }: NewsBoardProps) {
   const { t, lang } = useTranslation();
   const isNl = lang === 'nl';
 
@@ -303,7 +306,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick }: NewsBo
   const submitPath = isNl ? '/nl/nieuws/indienen' : '/news/einreichen';
 
   return (
-    <div className="max-w-[1100px] mx-auto py-[40px] px-[20px] min-h-[60vh]">
+    <div className="max-w-[1320px] mx-auto py-[40px] px-[20px] min-h-[60vh]">
       {/* Header section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-[32px] gap-[20px]">
         <div>
@@ -341,8 +344,11 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick }: NewsBo
         </button>
       </div>
 
-      {/* Push Notification Opt-in Prompt */}
-      <NewsPushPrompt variant="banner" className="mb-8" />
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
+        {/* Main News Content Column */}
+        <div className="flex-1 min-w-0 w-full">
+          {/* Push Notification Opt-in Prompt */}
+          <NewsPushPrompt variant="banner" className="mb-8" />
 
       {/* Filter and Search Container */}
       <div className="bg-white border border-[#EDE8E0] rounded-xl p-4 md:p-5 mb-8 shadow-sm space-y-3.5">
@@ -532,6 +538,17 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick }: NewsBo
         </div>
       </div>
 
+      {/* Mobile Sponsor Banner – below filters */}
+      <div className="block lg:hidden mb-6">
+        <SkyscraperBanner
+          banners={ads}
+          activeCategory="News-Übersicht"
+          placement="news_overview"
+          onInquire={(cat) => onAdInquire?.(cat || 'News-Übersicht')}
+          isMobile={true}
+        />
+      </div>
+
       {/* Content State */}
       {loading ? (
         <div className="flex flex-col items-center justify-center py-[80px]">
@@ -539,7 +556,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick }: NewsBo
           <p className="text-[14px] text-[#7C8780]">{isNl ? 'Nieuwsberichten laden...' : 'Nachrichten werden geladen...'}</p>
         </div>
       ) : filteredNews.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[26px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px]">
           {filteredNews.map(rawItem => {
             const item = getLocalizedNewsArticle(rawItem, lang);
             const itemCat = normalizeNewsCategory(rawItem.category, rawItem);
@@ -655,6 +672,18 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick }: NewsBo
           )}
         </div>
       )}
+        </div>
+
+        {/* Desktop Sticky Right Skyscraper Banner */}
+        <div className="hidden lg:block shrink-0 sticky top-[100px] self-start z-20">
+          <SkyscraperBanner
+            banners={ads}
+            activeCategory="News-Übersicht"
+            placement="news_overview"
+            onInquire={(cat) => onAdInquire?.(cat || 'News-Übersicht')}
+          />
+        </div>
+      </div>
     </div>
   );
 }

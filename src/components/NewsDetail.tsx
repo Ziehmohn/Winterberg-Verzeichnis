@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
-import { NewsArticle, ThemeConfig } from '../types';
+import { AdBanner, NewsArticle, ThemeConfig } from '../types';
 import { ArrowLeft, ExternalLink, Store, ShoppingBag, ArrowUpRight, Lightbulb } from 'lucide-react';
 import { useTranslation } from '../i18n';
 import { getLocalizedNewsArticle } from '../utils/translator';
@@ -12,6 +12,7 @@ import { getCachedItem, CACHE_KEYS, CACHE_TTLS } from '../utils/dbCache';
 import ShareButton from './ShareButton';
 import NewsReviewPrompt from './NewsReviewPrompt';
 import { NewsPushPrompt } from './NewsPushPrompt';
+import SkyscraperBanner from './SkyscraperBanner';
 import { normalizeNewsCategory, getNewsCategoryLabel, getNewsCategoryBadgeClass, sanitizeNewsArticle } from '../utils/newsFilters';
 
 interface NewsDetailProps {
@@ -19,6 +20,8 @@ interface NewsDetailProps {
   theme: ThemeConfig;
   activeThemeKey: string;
   onBack: () => void;
+  ads?: AdBanner[];
+  onAdInquire?: (category?: string) => void;
 }
 
 // Logo-Style Wavy Underline Component
@@ -541,7 +544,7 @@ function formatIsoDate(dateStr?: string): string {
   return new Date().toISOString();
 }
 
-export default function NewsDetail({ newsId, theme, activeThemeKey, onBack }: NewsDetailProps) {
+export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads = [], onAdInquire }: NewsDetailProps) {
   const { t, lang } = useTranslation();
   const [rawArticle, setRawArticle] = useState<NewsArticle | null>(null);
   const [loading, setLoading] = useState(true);
@@ -834,8 +837,10 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack }: Ne
   );
 
   return (
-    <article className="max-w-[850px] mx-auto py-[40px] px-[20px]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }} />
+    <div className="max-w-[1180px] mx-auto py-[40px] px-[20px]">
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
+        <article className="flex-1 min-w-0 w-full max-w-[850px]">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }} />
       
       <button 
         onClick={onBack}
@@ -1051,6 +1056,17 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack }: Ne
         <StandaloneContactBox rawContact={contactContent} heading={t('newsContactHeading')} />
       )}
 
+      {/* Mobile Sponsor Banner – below article */}
+      <div className="block lg:hidden mt-6">
+        <SkyscraperBanner
+          banners={ads}
+          activeCategory="News-Detail"
+          placement="news_detail"
+          onInquire={(cat) => onAdInquire?.(cat || 'News-Detail')}
+          isMobile={true}
+        />
+      </div>
+
       {/* Interactive Review Prompt Popup for related Business */}
       {businessProfileUrl && targetBusinessName && (
         <NewsReviewPrompt
@@ -1062,6 +1078,18 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack }: Ne
           lang={lang}
         />
       )}
-    </article>
+        </article>
+
+        {/* Desktop Sticky Right Skyscraper Banner */}
+        <div className="hidden lg:block shrink-0 sticky top-[100px] self-start z-20 lg:mt-[52px]">
+          <SkyscraperBanner
+            banners={ads}
+            activeCategory="News-Detail"
+            placement="news_detail"
+            onInquire={(cat) => onAdInquire?.(cat || 'News-Detail')}
+          />
+        </div>
+      </div>
+    </div>
   );
 }

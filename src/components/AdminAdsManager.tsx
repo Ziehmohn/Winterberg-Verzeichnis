@@ -4,15 +4,17 @@ import {
   Image as ImageIcon, Upload, MousePointerClick, Megaphone, 
   Sparkles, AlertCircle, Building2, Search, ChevronDown, 
   ChevronUp, Tag, Layers, CheckSquare, Square, Globe, ArrowRight,
-  Languages
+  Languages, Newspaper, FileText, Infinity as InfinityIcon, Calendar, LayoutGrid
 } from 'lucide-react';
-import { AdBanner, AdInquiry, Business } from '../types';
+import { AdBanner, AdInquiry, AdPlacement, Business } from '../types';
 import { categories } from '../data';
 import { db, storage } from '../firebase';
 import { doc, setDoc, deleteDoc, updateDoc, collection, getDocs, deleteField } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getBusinessPath } from '../utils/routes';
 import { translateTextToDutch, fetchDutchTranslation } from '../utils/translator';
+import { setCachedItem, CACHE_KEYS } from '../utils/dbCache';
+import { isGlobalBanner } from './SkyscraperBanner';
 
 interface AdminAdsManagerProps {
   ads: AdBanner[];
@@ -56,6 +58,10 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
   const [targetUrl, setTargetUrl] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['Alle']);
   const [isGlobalAd, setIsGlobalAd] = useState(true);
+  const [selectedPlacements, setSelectedPlacements] = useState<AdPlacement[]>(['directory', 'news_overview', 'news_detail']);
+  const [isPermanent, setIsPermanent] = useState(true);
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [categorySearch, setCategorySearch] = useState('');
   const [expandedCatGroups, setExpandedCatGroups] = useState<string[]>(categories.map(c => c.name));
   const [badgeText, setBadgeText] = useState('Anzeige');
@@ -71,9 +77,29 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  // Load Inquiries
+  // Always load fresh ads from Firestore when AdminAdsManager opens so cache is never stale
+  const refreshAdsFromFirestore = async () => {
+    try {
+      const snap = await getDocs(collection(db, 'ads'));
+      const freshAds: AdBanner[] = [];
+      snap.forEach((d) => freshAds.push({ id: d.id, ...d.data() } as AdBanner));
+      freshAds.sort((a, b) => {
+        const tA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const tB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return tB - tA;
+      });
+      setAds(freshAds);
+      localStorage.setItem('local_ads', JSON.stringify(freshAds));
+      setCachedItem(CACHE_KEYS.ADS, freshAds);
+    } catch (err) {
+      console.warn('Could not refresh ads from Firestore:', err);
+    }
+  };
+
+  // Load Inquiries & Fresh Ads
   useEffect(() => {
     loadInquiries();
+    refreshAdsFromFirestore();
   }, []);
 
   const loadInquiries = async () => {
@@ -138,6 +164,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       if (userOwnedBusiness.subcategory) initialCats.push(userOwnedBusiness.subcategory);
       setSelectedCategories(initialCats);
       setIsGlobalAd(false);
+      setSelectedPlacements(['directory']);
       setTargetUrl(getProfileUrl(userOwnedBusiness));
     } else {
       setAdTargetMode('business');
@@ -149,8 +176,12 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       setCompanyName('');
       setSelectedCategories(['Alle']);
       setIsGlobalAd(true);
+      setSelectedPlacements(['directory', 'news_overview', 'news_detail']);
       setTargetUrl('');
     }
+    setIsPermanent(true);
+    setStartDate('');
+    setEndDate('');
     setImageUrl('');
     setImageUrlNl('');
     setBadgeText('Anzeige');
@@ -189,6 +220,18 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
     const isGlobal = cats.includes('Alle') || cats.length === 0;
     setSelectedCategories(isGlobal ? ['Alle'] : cats);
     setIsGlobalAd(isGlobal);
+
+    if (Array.isArray(ad.placements) && ad.placements.length > 0) {
+      setSelectedPlacements(ad.placements);
+    } else {
+      setSelectedPlacements(isGlobal ? ['directory', 'news_overview', 'news_detail'] : ['directory']);
+    }
+
+    const permanent = ad.isPermanent !== undefined ? ad.isPermanent : (!ad.startDate && !ad.endDate);
+    setIsPermanent(permanent);
+    setStartDate(ad.startDate ? ad.startDate.slice(0, 10) : '');
+    setEndDate(ad.endDate ? ad.endDate.slice(0, 10) : '');
+
     setBadgeText(ad.badgeText || 'Anzeige');
     setBadgeTextNl(ad.badgeText_nl || '');
     setIsActive(ad.isActive);
@@ -198,6 +241,12 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
     setActiveLangTab('de');
     setPreviewLang('de');
     setIsEditing(true);
+  };
+
+  const togglePlacement = (placement: AdPlacement) => {
+    setSelectedPlacements((prev) =>
+      prev.includes(placement) ? prev.filter((p) => p !== placement) : [...prev, placement]
+    );
   };
 
   const handleSelectBusiness = (bId: string) => {
@@ -267,7 +316,12 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
 
   const handleToggleActive = async (ad: AdBanner) => {
     const newStatus = !ad.isActive;
-    setAds((prev) => prev.map((a) => (a.id === ad.id ? { ...a, isActive: newStatus } : a)));
+    setAds((prev) => {
+      const next = prev.map((a) => (a.id === ad.id ? { ...a, isActive: newStatus } : a));
+      localStorage.setItem('local_ads', JSON.stringify(next));
+      setCachedItem(CACHE_KEYS.ADS, next);
+      return next;
+    });
 
     try {
       await updateDoc(doc(db, 'ads', ad.id), { isActive: newStatus });
@@ -283,6 +337,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
     setAds((prev) => {
       const next = prev.filter((a) => a.id !== adId);
       localStorage.setItem('local_ads', JSON.stringify(next));
+      setCachedItem(CACHE_KEYS.ADS, next);
       return next;
     });
     localStorage.setItem('ads_initialized', 'true');
@@ -374,9 +429,22 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       return;
     }
 
-    const finalCategories = isGlobalAd ? ['Alle'] : selectedCategories.filter((c) => c !== 'Alle');
-    if (finalCategories.length === 0) {
+    if (selectedPlacements.length === 0) {
+      setFormError('Bitte wählen Sie mindestens einen Ausspielungsort (z. B. Verzeichnis, News-Übersicht oder News-Detailseite) aus.');
+      return;
+    }
+
+    const includesDirectory = selectedPlacements.includes('directory');
+    const finalCategories = includesDirectory
+      ? (isGlobalAd ? ['Alle'] : selectedCategories.filter((c) => c !== 'Alle'))
+      : [];
+    if (includesDirectory && finalCategories.length === 0) {
       setFormError('Bitte wählen Sie mindestens eine Kategorie oder das globale Banner aus.');
+      return;
+    }
+
+    if (!isPermanent && startDate && endDate && endDate < startDate) {
+      setFormError('Das Enddatum darf nicht vor dem Startdatum liegen.');
       return;
     }
 
@@ -396,10 +464,14 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       imageUrl: imageUrl.trim(),
       imageUrl_nl: imageUrlNl.trim() || undefined,
       targetUrl: targetUrl.trim(),
-      category: finalCategories[0] || 'Alle',
+      category: includesDirectory ? (finalCategories[0] || 'Alle') : '',
       categories: finalCategories,
+      placements: selectedPlacements,
       position: 'skyscraper_right',
       isActive,
+      isPermanent,
+      startDate: !isPermanent && startDate ? startDate : undefined,
+      endDate: !isPermanent && endDate ? endDate : undefined,
       badgeText: badgeText.trim() || 'Anzeige',
       badgeText_nl: badgeTextNl.trim() || undefined,
       clicks: editingAd?.clicks || 0,
@@ -414,6 +486,14 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       if (!adData.companyName && editingAd?.companyName) {
         firestorePayload.companyName = deleteField();
       }
+      if (isPermanent || !startDate) {
+        if (editingAd?.startDate) firestorePayload.startDate = deleteField();
+        else delete firestorePayload.startDate;
+      }
+      if (isPermanent || !endDate) {
+        if (editingAd?.endDate) firestorePayload.endDate = deleteField();
+        else delete firestorePayload.endDate;
+      }
       await setDoc(doc(db, 'ads', adId), firestorePayload, { merge: true });
       localStorage.setItem('ads_initialized', 'true');
 
@@ -426,6 +506,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
           next = [adData, ...prev];
         }
         localStorage.setItem('local_ads', JSON.stringify(next));
+        setCachedItem(CACHE_KEYS.ADS, next);
         return next;
       });
 
@@ -444,6 +525,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
            next = [adData, ...prev];
         }
         localStorage.setItem('local_ads', JSON.stringify(next));
+        setCachedItem(CACHE_KEYS.ADS, next);
         return next;
       });
       setTimeout(() => {
@@ -876,7 +958,74 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
             )}
           </div>
 
-          {/* Target Categories Section */}
+          {/* Placements Section (Directory, News Overview, News Detail) */}
+          <div className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-bold text-gray-800 uppercase tracking-wider flex items-center gap-1.5">
+                <LayoutGrid className="w-3.5 h-3.5 text-[#0F4C2E]" /> Ausspielungsorte / Bereiche <span className="text-red-500">*</span>
+              </label>
+              <span className="text-xs text-[#5F6B63]">
+                {selectedPlacements.length} von 3 Bereichen aktiv
+              </span>
+            </div>
+            <p className="text-xs text-[#5F6B63]">
+              Wählen Sie aus, in welchen Bereichen der Website das Banner rechts angezeigt werden soll.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {[
+                {
+                  id: 'directory' as AdPlacement,
+                  label: 'Branchenverzeichnis',
+                  desc: 'Startseite & Kategorien (rechts)',
+                  icon: Layers,
+                },
+                {
+                  id: 'news_overview' as AdPlacement,
+                  label: 'News-Übersicht',
+                  desc: 'Alle News im Überblick (rechts)',
+                  icon: Newspaper,
+                },
+                {
+                  id: 'news_detail' as AdPlacement,
+                  label: 'News-Detailseite',
+                  desc: 'Einzelne News-Artikel (rechts)',
+                  icon: FileText,
+                },
+              ].map((item) => {
+                const isSelected = selectedPlacements.includes(item.id);
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => togglePlacement(item.id)}
+                    className={`p-3 rounded-lg border text-left flex items-start gap-2.5 transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-white border-[#0F4C2E] ring-1 ring-[#0F4C2E] shadow-sm'
+                        : 'bg-white/60 border-[#E7E2DA] hover:bg-white hover:border-gray-300'
+                    }`}
+                  >
+                    <div className={`mt-0.5 shrink-0 ${isSelected ? 'text-[#0F4C2E]' : 'text-gray-400'}`}>
+                      {isSelected ? <CheckSquare className="w-4 h-4" /> : <Square className="w-4 h-4" />}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-semibold text-xs text-gray-900 flex items-center gap-1.5">
+                        <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-[#0F4C2E]' : 'text-gray-400'}`} />
+                        <span className="truncate">{item.label}</span>
+                      </div>
+                      <div className="text-[11px] text-[#5F6B63] mt-0.5 leading-snug">
+                        {item.desc}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Target Categories Section (only relevant when Directory placement is enabled) */}
+          {selectedPlacements.includes('directory') && (
           <div className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-lg p-4 space-y-4">
             <div>
               <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -1074,6 +1223,92 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                       </div>
                     );
                   })}
+                </div>
+              </div>
+            )}
+          </div>
+          )}
+
+          {/* Duration / Schedule Section */}
+          <div className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-bold text-gray-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#0F4C2E]" /> Laufzeit / Gültigkeit
+              </label>
+              <span className="text-xs font-semibold text-[#0F4C2E]">
+                {isPermanent ? '∞ Dauerhaft bis zur Löschung' : 'Zeitraum festgelegt'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPermanent(true);
+                  setStartDate('');
+                  setEndDate('');
+                }}
+                className={`p-3 rounded-lg border text-left flex items-start gap-3 transition-all cursor-pointer ${
+                  isPermanent
+                    ? 'bg-white border-[#0F4C2E] ring-1 ring-[#0F4C2E] shadow-sm'
+                    : 'bg-white/60 border-[#E7E2DA] hover:bg-white hover:border-gray-300'
+                }`}
+              >
+                <InfinityIcon className={`w-5 h-5 shrink-0 mt-0.5 ${isPermanent ? 'text-[#0F4C2E]' : 'text-gray-400'}`} />
+                <div>
+                  <div className="font-semibold text-xs text-gray-900">
+                    ∞ Dauerhaft aktiv (für immer)
+                  </div>
+                  <div className="text-[11px] text-[#5F6B63] mt-0.5">
+                    Bleibt ohne Ablaufdatum aktiv, bis Sie das Banner manuell pausieren oder löschen.
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsPermanent(false)}
+                className={`p-3 rounded-lg border text-left flex items-start gap-3 transition-all cursor-pointer ${
+                  !isPermanent
+                    ? 'bg-white border-[#0F4C2E] ring-1 ring-[#0F4C2E] shadow-sm'
+                    : 'bg-white/60 border-[#E7E2DA] hover:bg-white hover:border-gray-300'
+                }`}
+              >
+                <Calendar className={`w-5 h-5 shrink-0 mt-0.5 ${!isPermanent ? 'text-[#0F4C2E]' : 'text-gray-400'}`} />
+                <div>
+                  <div className="font-semibold text-xs text-gray-900">
+                    📅 Zeitraum festlegen
+                  </div>
+                  <div className="text-[11px] text-[#5F6B63] mt-0.5">
+                    Optionales Start- und/oder Enddatum für zeitlich begrenzte Kampagnen.
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            {!isPermanent && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E7E2DA]">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Startdatum (optional)
+                  </label>
+                  <input
+                    type="date"
+                    value={startDate}
+                    onChange={(e) => setStartDate(e.target.value)}
+                    className="w-full bg-white border border-[#E7E2DA] rounded-md px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-[#0F4C2E]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                    Enddatum (optional – leer = unbegrenzt)
+                  </label>
+                  <input
+                    type="date"
+                    value={endDate}
+                    onChange={(e) => setEndDate(e.target.value)}
+                    className="w-full bg-white border border-[#E7E2DA] rounded-md px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-[#0F4C2E]"
+                  />
                 </div>
               </div>
             )}
@@ -1309,29 +1544,60 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                     <div>
                       <div className="flex items-center gap-1.5 mb-1 flex-wrap">
                         {(() => {
+                          const effectivePlacements: AdPlacement[] =
+                            Array.isArray(ad.placements) && ad.placements.length > 0
+                              ? ad.placements
+                              : isGlobalBanner(ad)
+                                ? ['directory', 'news_overview', 'news_detail']
+                                : ['directory'];
+
                           const cats = Array.isArray(ad.categories) && ad.categories.length > 0
                             ? ad.categories
-                            : (ad.category ? [ad.category] : ['Alle']);
-                          
-                          if (cats.includes('Alle')) {
-                            return (
-                              <span className="bg-[#E8F1EB] border border-[#0F4C2E]/20 text-[#0F4C2E] rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
-                                <Globe className="w-3 h-3" /> Global (Alle Kat.)
-                              </span>
-                            );
-                          }
+                            : (ad.category ? [ad.category] : []);
+
+                          const isPerm = ad.isPermanent !== undefined ? ad.isPermanent : (!ad.startDate && !ad.endDate);
 
                           return (
                             <>
-                              <span className="bg-[#FAF8F5] border border-[#E7E2DA] text-[#0F4C2E] rounded px-2 py-0.5 text-[10.5px] font-bold truncate max-w-[130px]">
-                                {cats[0]}
-                              </span>
-                              {cats.length > 1 && (
-                                <span 
-                                  title={cats.join(', ')}
-                                  className="bg-[#FFF1E4] border border-[#F2761B]/30 text-[#D65F0C] rounded px-1.5 py-0.5 text-[10px] font-bold cursor-help"
-                                >
-                                  +{cats.length - 1} weitere
+                              {effectivePlacements.includes('directory') && (
+                                cats.includes('Alle') || cats.length === 0 ? (
+                                  <span className="bg-[#E8F1EB] border border-[#0F4C2E]/20 text-[#0F4C2E] rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
+                                    <Globe className="w-3 h-3" /> Global (Alle Kat.)
+                                  </span>
+                                ) : (
+                                  <>
+                                    <span className="bg-[#FAF8F5] border border-[#E7E2DA] text-[#0F4C2E] rounded px-2 py-0.5 text-[10.5px] font-bold truncate max-w-[130px]">
+                                      {cats[0]}
+                                    </span>
+                                    {cats.length > 1 && (
+                                      <span 
+                                        title={cats.join(', ')}
+                                        className="bg-[#FFF1E4] border border-[#F2761B]/30 text-[#D65F0C] rounded px-1.5 py-0.5 text-[10px] font-bold cursor-help"
+                                      >
+                                        +{cats.length - 1} weitere
+                                      </span>
+                                    )}
+                                  </>
+                                )
+                              )}
+                              {effectivePlacements.includes('news_overview') && (
+                                <span className="bg-blue-50 border border-blue-200 text-blue-700 rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
+                                  <Newspaper className="w-3 h-3" /> News-Übersicht
+                                </span>
+                              )}
+                              {effectivePlacements.includes('news_detail') && (
+                                <span className="bg-indigo-50 border border-indigo-200 text-indigo-700 rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
+                                  <FileText className="w-3 h-3" /> News-Detail
+                                </span>
+                              )}
+                              {isPerm ? (
+                                <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1" title="Bleibt aktiv, bis das Banner pausiert oder gelöscht wird">
+                                  <InfinityIcon className="w-3 h-3" /> Dauerhaft
+                                </span>
+                              ) : (
+                                <span className="bg-amber-50 border border-amber-200 text-amber-800 rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
+                                  <Calendar className="w-3 h-3" />
+                                  {ad.startDate ? new Date(ad.startDate).toLocaleDateString('de-DE') : 'Sofort'} – {ad.endDate ? new Date(ad.endDate).toLocaleDateString('de-DE') : 'Offen'}
                                 </span>
                               )}
                             </>
