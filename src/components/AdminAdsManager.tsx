@@ -9,7 +9,7 @@ import {
 import { AdBanner, AdInquiry, Business } from '../types';
 import { categories } from '../data';
 import { db, storage } from '../firebase';
-import { doc, setDoc, deleteDoc, updateDoc, collection, getDocs } from 'firebase/firestore';
+import { doc, setDoc, deleteDoc, updateDoc, collection, getDocs, deleteField } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getBusinessPath } from '../utils/routes';
 import { translateTextToDutch, fetchDutchTranslation } from '../utils/translator';
@@ -41,6 +41,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
   const [isEditing, setIsEditing] = useState(false);
   const [editingAd, setEditingAd] = useState<AdBanner | null>(null);
 
+  const [adTargetMode, setAdTargetMode] = useState<'business' | 'standalone'>('business');
   const [selectedBusinessId, setSelectedBusinessId] = useState<string>('');
   const [title, setTitle] = useState('');
   const [titleNl, setTitleNl] = useState('');
@@ -123,6 +124,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
   const handleOpenNew = () => {
     setEditingAd(null);
     if (userOwnedBusiness) {
+      setAdTargetMode('business');
       setSelectedBusinessId(userOwnedBusiness.id);
       setTitle(userOwnedBusiness.name + ' – Jetzt entdecken');
       setTitleNl('');
@@ -135,6 +137,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       setIsGlobalAd(false);
       setTargetUrl(getProfileUrl(userOwnedBusiness));
     } else {
+      setAdTargetMode('business');
       setSelectedBusinessId('');
       setTitle('');
       setTitleNl('');
@@ -160,6 +163,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
 
   const handleOpenEdit = (ad: AdBanner) => {
     setEditingAd(ad);
+    setAdTargetMode(userOwnedBusiness || ad.businessId ? 'business' : 'standalone');
     setSelectedBusinessId(ad.businessId || '');
     setTitle(ad.title || '');
     setTitleNl(ad.title_nl || '');
@@ -347,6 +351,11 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!userOwnedBusiness && adTargetMode === 'business' && !selectedBusinessId) {
+      setFormError('Bitte wählen Sie ein Unternehmensprofil aus oder wechseln Sie zu „Separates Banner“.');
+      return;
+    }
+
     if (!title.trim() || !imageUrl.trim() || !targetUrl.trim()) {
       setFormError('Bitte füllen Sie Banner-Text, Bild und Ziellink aus.');
       return;
@@ -371,6 +380,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
     setIsSubmitting(true);
     setFormError(null);
 
+    const linkedBusinessId = (userOwnedBusiness || adTargetMode === 'business') ? (selectedBusinessId || undefined) : undefined;
     const adId = editingAd?.id || 'ad_' + Date.now().toString(36);
     const adData: AdBanner = {
       id: adId,
@@ -379,7 +389,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       ctaText: ctaText.trim() || 'Mehr erfahren',
       ctaText_nl: ctaTextNl.trim() || undefined,
       companyName: companyName.trim() || undefined,
-      businessId: selectedBusinessId || undefined,
+      businessId: linkedBusinessId,
       imageUrl: imageUrl.trim(),
       imageUrl_nl: imageUrlNl.trim() || undefined,
       targetUrl: targetUrl.trim(),
@@ -394,7 +404,14 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
     };
 
     try {
-      await setDoc(doc(db, 'ads', adId), adData, { merge: true });
+      const firestorePayload: Record<string, any> = { ...adData };
+      if (!linkedBusinessId && editingAd?.businessId) {
+        firestorePayload.businessId = deleteField();
+      }
+      if (!adData.companyName && editingAd?.companyName) {
+        firestorePayload.companyName = deleteField();
+      }
+      await setDoc(doc(db, 'ads', adId), firestorePayload, { merge: true });
       localStorage.setItem('ads_initialized', 'true');
 
       setAds((prev) => {
@@ -513,11 +530,57 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
 
           {/* Business Link Selection Box */}
           <div className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Building2 className="w-4 h-4 text-[#0F4C2E]" />
-              <span className="text-xs font-bold text-[#1B211D] uppercase tracking-wider">
-                Verknüpftes Unternehmensprofil <span className="text-red-500">*</span>
-              </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                {adTargetMode === 'standalone' && !userOwnedBusiness ? (
+                  <Globe className="w-4 h-4 text-[#0F4C2E]" />
+                ) : (
+                  <Building2 className="w-4 h-4 text-[#0F4C2E]" />
+                )}
+                <span className="text-xs font-bold text-[#1B211D] uppercase tracking-wider">
+                  {userOwnedBusiness
+                    ? 'Verknüpftes Unternehmensprofil'
+                    : adTargetMode === 'business'
+                      ? 'Verknüpftes Unternehmensprofil'
+                      : 'Separates Banner (ohne Unternehmensprofil)'}{' '}
+                  <span className="text-red-500">*</span>
+                </span>
+              </div>
+
+              {!userOwnedBusiness && (
+                <div className="inline-flex bg-white border border-[#E7E2DA] rounded-md p-0.5 self-start sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAdTargetMode('business');
+                      if (selectedBusinessId) {
+                        handleSelectBusiness(selectedBusinessId);
+                      }
+                    }}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors cursor-pointer ${
+                      adTargetMode === 'business'
+                        ? 'bg-[#0F4C2E] text-white'
+                        : 'text-[#5F6B63] hover:text-gray-900'
+                    }`}
+                  >
+                    Mit Profil
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAdTargetMode('standalone');
+                      setSelectedBusinessId('');
+                    }}
+                    className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors cursor-pointer ${
+                      adTargetMode === 'standalone'
+                        ? 'bg-[#0F4C2E] text-white'
+                        : 'text-[#5F6B63] hover:text-gray-900'
+                    }`}
+                  >
+                    Separates Banner
+                  </button>
+                </div>
+              )}
             </div>
 
             {userOwnedBusiness ? (
@@ -530,7 +593,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                   Ihr Unternehmen (fest verknüpft)
                 </span>
               </div>
-            ) : (
+            ) : adTargetMode === 'business' ? (
               <div>
                 <select
                   required
@@ -549,12 +612,48 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                   💡 Klicks auf das Banner führen automatisch direkt auf das Profil des ausgewählten Unternehmens.
                 </span>
               </div>
+            ) : (
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                    Ziellink (URL) <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="https://www.beispiel.de oder /kategorie/winterberg"
+                    value={targetUrl}
+                    onChange={(e) => setTargetUrl(e.target.value)}
+                    className="w-full bg-white border border-[#E7E2DA] rounded-md px-3.5 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-[#0F4C2E] transition-colors"
+                  />
+                  <span className="text-xs text-[#5F6B63] mt-1 block">
+                    💡 Freie Ziel-URL für externe Websites (z. B. <code>https://...</code>) oder interne Seiten (z. B. <code>/...</code>).
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                    Kunde / Werbetreibender (optional)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="z. B. Musterfirma GmbH oder Kampagnenname"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    className="w-full bg-white border border-[#E7E2DA] rounded-md px-3.5 py-2 text-sm text-gray-900 focus:outline-none focus:border-[#0F4C2E] transition-colors"
+                  />
+                  <span className="text-xs text-[#5F6B63] mt-1 block">
+                    Dient nur zur internen Übersicht in der Banner-Liste.
+                  </span>
+                </div>
+              </div>
             )}
 
             {targetUrl && (
               <div className="mt-3 pt-3 border-t border-[#E7E2DA]/60 flex items-center justify-between text-xs text-[#5F6B63]">
                 <span className="truncate">
-                  🔗 <strong>Ziellink zum Profil:</strong> <code className="bg-white px-2 py-0.5 rounded border border-[#EDE8E0] text-[#0F4C2E] font-semibold">{targetUrl}</code>
+                  🔗 <strong>{adTargetMode === 'standalone' && !userOwnedBusiness ? 'Ziellink:' : 'Ziellink zum Profil:'}</strong>{' '}
+                  <code className="bg-white px-2 py-0.5 rounded border border-[#EDE8E0] text-[#0F4C2E] font-semibold">{targetUrl}</code>
                 </span>
                 <a 
                   href={targetUrl} 
@@ -562,7 +661,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                   rel="noopener noreferrer" 
                   className="text-[#0F4C2E] hover:underline font-bold shrink-0 ml-2 inline-flex items-center gap-1"
                 >
-                  Profil ansehen <ExternalLink className="w-3 h-3" />
+                  {adTargetMode === 'standalone' && !userOwnedBusiness ? 'Link testen' : 'Profil ansehen'} <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
             )}
