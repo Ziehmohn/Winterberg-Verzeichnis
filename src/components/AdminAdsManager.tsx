@@ -19,19 +19,22 @@ interface AdminAdsManagerProps {
   setAds: React.Dispatch<React.SetStateAction<AdBanner[]>>;
   businesses?: Business[];
   currentUser?: any;
+  isAdmin?: boolean;
 }
 
-export default function AdminAdsManager({ ads, setAds, businesses = [], currentUser }: AdminAdsManagerProps) {
+export default function AdminAdsManager({ ads, setAds, businesses = [], currentUser, isAdmin = false }: AdminAdsManagerProps) {
   const [subTab, setSubTab] = useState<'banners' | 'inquiries'>('banners');
   const [inquiries, setInquiries] = useState<AdInquiry[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
 
-  // Identify business owned by logged-in user if applicable
-  const userOwnedBusiness = businesses.find(b => 
-    (currentUser?.businessId && b.id === currentUser.businessId) ||
-    (currentUser?.uid && b.ownerId === currentUser.uid) ||
-    (currentUser?.email && b.email && b.email.toLowerCase() === currentUser.email.toLowerCase())
-  );
+  // Identify business owned by logged-in user if applicable (admins are never locked to a single business)
+  const userOwnedBusiness = isAdmin
+    ? undefined
+    : businesses.find(b => 
+        (currentUser?.businessId && b.id === currentUser.businessId) ||
+        (currentUser?.uid && b.ownerId === currentUser.uid) ||
+        (currentUser?.email && b.email && b.email.toLowerCase() === currentUser.email.toLowerCase())
+      );
 
   const getProfileUrl = (b: Business) => {
     return getBusinessPath(b, 'de');

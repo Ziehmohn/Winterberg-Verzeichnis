@@ -7559,7 +7559,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
             activeThemeKey={activeThemeKey} 
           />
         ) : activeTab === 'werbung' && isAdmin ? (
-          <AdminAdsManager ads={ads} setAds={setAds} businesses={businesses} currentUser={currentUser} />
+          <AdminAdsManager ads={ads} setAds={setAds} businesses={businesses} currentUser={currentUser} isAdmin={isAdmin} />
         ) : activeTab === 'redirects' && isAdmin ? (
           <RedirectsAdminPanel theme={theme} activeThemeKey={activeThemeKey} categories={categories} businesses={businesses} />
         ) : activeTab === 'scripts' && isAdmin ? (
