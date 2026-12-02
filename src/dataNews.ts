@@ -2,6 +2,83 @@ import { NewsArticle } from './types';
 
 export const initialNews: NewsArticle[] = [
   {
+    id: "skiliftkarussell-winterberg-hauptachse-oeffnet-dezember-2026",
+    slug: "skiliftkarussell-winterberg-hauptachse-oeffnet-dezember-2026",
+    slug_nl: "skiliftkarussell-winterberg-hoofdas-opent-december-2026",
+    title: "Skiliftkarussell Winterberg öffnet Hauptachse: Bis zu 17 Lifte ab dem Wochenende",
+    title_nl: "Skiliftkarussell Winterberg opent hoofdas: Tot 17 liften open vanaf het weekend",
+    author: "Winterberg-Verzeichnis Redaktion",
+    businessId: "skiliftkarussell-winterberg",
+    businessName: "Skiliftkarussell Winterberg",
+    businessSlug: "pistenbericht",
+    imageUrl: "/news-skisaison-winterberg-eroeffnung.jpg",
+    imagePosition: "50% 45%",
+    imageCredit: "Foto: [Thomas Dahlstrøm Nielsen](https://commons.wikimedia.org/wiki/User:Tdn70) / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skiliftkarussell_Winterberg_2014_-_3.jpg) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0))",
+    isAiGenerated: false,
+    status: "approved",
+    category: "freizeit",
+    category_nl: "vrije-tijd",
+    date: "2026-12-02T19:15:00.000Z",
+    content: `Das **Skiliftkarussell Winterberg** erweitert sein Angebot und öffnet zum kommenden Wochenende die Hauptachse des Skigebiets. Ab **Freitag, den 4. Dezember 2026**, gehen weitere Lifte in Betrieb.
+
+Ab **Samstag, den 5. Dezember 2026**, stehen Wintersportlerinnen und Wintersportlern laut Mitteilung des Betreibers voraussichtlich **bis zu 17 Ski- und Rodellifte** sowie **bis zu 20 Pistenkilometer** zur Verfügung.
+
+## Durchgängige Verbindung durch das Skigebiet
+
+Mit der Öffnung der Hauptachse ist wieder eine zusammenhängende Verbindung quer durch das Skigebiet möglich. Die Strecke reicht vom **Rauhen Busch** über den **Poppenberg** und den **Bremberg** bis zum **Schneewittchenhang**. Neben den Skiliften werden am Wochenende auch **Rodellifte** in Betrieb sein.
+
+## Pistenbedingungen und Wetterausblick
+
+Nach Angaben des Skiliftkarussells Winterberg liegen sehr gute Wintersportbedingungen auf einer robusten, technisch erzeugten Schneeunterlage vor. Für das Wochenende wird zudem trockenes Wetter mit zahlreichen Sonnenstunden erwartet.
+
+## Das Wichtigste im Überblick
+
+* **Start der Erweiterung:** Freitag, 4. Dezember 2026 (weitere Lifte öffnen)
+* **Voraussichtliches Angebot ab Samstag (5. Dezember 2026):** Bis zu 17 Ski- und Rodellifte sowie bis zu 20 Pistenkilometer
+* **Geöffnete Hauptachse:** Rauher Busch – Poppenberg – Bremberg – Schneewittchenhang
+* **Rodeln:** Rodellifte ebenfalls in Betrieb
+* **Bedingungen:** Technisch erzeugte Schneeunterlage; trockenes, sonniges Wochenendwetter angekündigt
+
+Aktuelle Informationen zu geöffneten Liften, Pisten und Webcams sind im [Pistenbericht](/pistenbericht) sowie auf der Themenseite [Skifahren in Winterberg](/themen/skifahren-in-winterberg) abrufbar.
+
+:::contact
+### Skiliftkarussell Winterberg – Infos & Live-Status
+* **Betreiber:** Skiliftkarussell Winterberg
+* **Live-Status & Webcams:** [Zum Pistenbericht](/pistenbericht)
+* **Themenseite:** [Skifahren in Winterberg](/themen/skifahren-in-winterberg)
+* **Website:** https://www.skiliftkarussell.de
+:::`,
+    content_nl: `Het **Skiliftkarussell Winterberg** breidt het aanbod uit en opent komend weekend de hoofdas van het skigebied. Vanaf **vrijdag 4 december 2026** gaan er extra liften open.
+
+Vanaf **zaterdag 5 december 2026** staan er volgens opgave van de exploitant naar verwachting **tot 17 ski- en rodelliften** en **tot 20 kilometer aan pistes** ter beschikking.
+
+## Doorlopende verbinding door het skigebied
+
+Met de opening van de hoofdas is er weer een aaneengesloten verbinding dwars door het skigebied mogelijk. De route loopt vanaf de **Rauher Busch** via de **Poppenberg** en de **Bremberg** tot aan de **Schneewittchenhang**. Naast de skiliften draaien er dit weekend ook **rodelliften**.
+
+## Pisteomstandigheden en weersverwachting
+
+Volgens het Skiliftkarussell Winterberg zijn de wintersportomstandigheden zeer goed op een stevige, technisch geproduceerde sneeuwlaag. Voor het weekend wordt bovendien droog weer met veel zonuren verwacht.
+
+## Belangrijkste feiten op een rij
+
+* **Start uitbreiding:** Vrijdag 4 december 2026 (extra liften open)
+* **Verwacht aanbod vanaf zaterdag (5 december 2026):** Tot 17 ski- en rodelliften en tot 20 pistekilometers
+* **Geopende hoofdas:** Rauher Busch – Poppenberg – Bremberg – Schneewittchenhang
+* **Rodelen:** Rodelliften eveneens geopend
+* **Omstandigheden:** Technisch geproduceerde sneeuwlaag; droog en zonnig weekendweer voorspeld
+
+Actuele informatie over geopende liften, pistes en webcams staat in het [Pistebericht](/nl/skigebied-piste) en op de themapagina [Skiën in Winterberg](/nl/themas/skien-in-winterberg).
+
+:::contact
+### Skiliftkarussell Winterberg – Info & Live-status
+* **Exploitant:** Skiliftkarussell Winterberg
+* **Live-status & webcams:** [Naar het Pistebericht](/nl/skigebied-piste)
+* **Themapagina:** [Skiën in Winterberg](/nl/themas/skien-in-winterberg)
+* **Website:** https://www.skiliftkarussell.de
+:::`,
+  },
+  {
     id: "der-nikolaus-kommt-nach-winterberg-2026",
     slug: "der-nikolaus-kommt-nach-winterberg-2026",
     slug_nl: "nikolaus-komt-naar-winterberg-2026",
