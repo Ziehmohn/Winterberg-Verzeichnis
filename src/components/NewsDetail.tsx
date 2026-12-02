@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 import { AdBanner, NewsArticle, ThemeConfig } from '../types';
-import { ArrowLeft, ExternalLink, Store, ShoppingBag, ArrowUpRight, Lightbulb } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Store, ShoppingBag, ArrowUpRight, Lightbulb, X, Maximize2 } from 'lucide-react';
 import { useTranslation } from '../i18n';
 import { getLocalizedNewsArticle } from '../utils/translator';
 import { getBusinessPath, slugify, getBusinessSlug } from '../utils/routes';
@@ -548,6 +548,16 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
   const { t, lang } = useTranslation();
   const [rawArticle, setRawArticle] = useState<NewsArticle | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isImageFullscreen, setIsImageFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!isImageFullscreen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsImageFullscreen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isImageFullscreen]);
 
   useEffect(() => {
     const fetchArticle = async () => {
@@ -851,13 +861,28 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
       </button>
 
       {article.imageUrl && (
-        <div className="relative w-full h-[320px] sm:h-[400px] md:h-[460px] rounded-[24px] overflow-hidden mb-[36px] shadow-md border border-[#EAE5DC] bg-[#EAE5DC]">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => setIsImageFullscreen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setIsImageFullscreen(true);
+            }
+          }}
+          aria-label={lang === 'nl' ? 'Afbeelding op volledig scherm openen' : 'Bild im Vollbild öffnen'}
+          className="relative w-full h-[320px] sm:h-[400px] md:h-[460px] rounded-[24px] overflow-hidden mb-[36px] shadow-md border border-[#EAE5DC] bg-[#EAE5DC] cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C2E]"
+        >
           <img 
             src={article.imageUrl} 
             alt={article.title} 
-            className="w-full h-full object-cover" 
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.015]" 
             style={{ objectPosition: article.imagePosition || 'center' }}
           />
+          <div className="absolute top-3 right-3 bg-black/55 backdrop-blur-md text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
+            <Maximize2 size={15} />
+          </div>
           
           {(() => {
             const hasAi = !!article.isAiGenerated;
@@ -885,6 +910,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
                             href={match[2]}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
                             className="underline hover:text-sky-200 transition-colors"
                           >
                             {match[1]}
@@ -1090,6 +1116,31 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
           />
         </div>
       </div>
+
+      {isImageFullscreen && article.imageUrl && (
+        <div
+          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          onClick={() => setIsImageFullscreen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={article.title}
+        >
+          <button
+            type="button"
+            onClick={() => setIsImageFullscreen(false)}
+            aria-label={lang === 'nl' ? 'Sluiten' : 'Schließen'}
+            className="fixed top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors backdrop-blur-md"
+          >
+            <X size={22} />
+          </button>
+          <img
+            src={article.imageUrl}
+            alt={article.title}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded-xl shadow-2xl cursor-default"
+          />
+        </div>
+      )}
     </div>
   );
 }
