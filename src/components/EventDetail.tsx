@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Business, EventItem, ThemeConfig } from '../types';
+import { AdBanner, Business, EventItem, ThemeConfig } from '../types';
 import { useTranslation } from '../i18n';
 import { 
   Calendar, 
@@ -38,6 +38,7 @@ import { normalizeEventCategory } from '../utils/eventUtils';
 import { generateEventSchema } from '../utils/schemaGenerator';
 import { businesses as initialBusinesses } from '../data';
 import ShareButton from './ShareButton';
+import SkyscraperBanner from './SkyscraperBanner';
 
 interface EventDetailProps {
   eventSlug: string;
@@ -47,6 +48,8 @@ interface EventDetailProps {
   onBack: () => void;
   onBusinessSelect: (business: Business) => void;
   onEventClick?: (slug: string) => void;
+  ads?: AdBanner[];
+  onAdInquire?: (category?: string) => void;
 }
 
 // Category icon & color helper
@@ -300,7 +303,9 @@ export default function EventDetail({
   activeThemeKey,
   onBack,
   onBusinessSelect,
-  onEventClick
+  onEventClick,
+  ads = [],
+  onAdInquire
 }: EventDetailProps) {
   const { t, lang } = useTranslation();
   const isNl = lang === 'nl';
@@ -522,7 +527,7 @@ export default function EventDetail({
   };
 
   return (
-    <main className="flex-1 w-full max-w-[1080px] mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-28">
+    <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-28">
       {/* Top Navigation / Breadcrumb */}
       <div className="flex items-center justify-between gap-4 mb-6">
         <button 
@@ -540,8 +545,11 @@ export default function EventDetail({
         />
       </div>
 
-      {/* Main Grid: Left Details & Right Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Main Content + Right Skyscraper Layout */}
+      <div className="flex flex-col lg:flex-row gap-6 xl:gap-8 items-start">
+        {/* Main Grid: Left Details & Info Sidebar */}
+        <div className="flex-1 min-w-0 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
         {/* Left Column (Content & Media) */}
         <div className="lg:col-span-8 space-y-6">
           {/* Hero Card */}
@@ -992,6 +1000,29 @@ export default function EventDetail({
               </div>
             </div>
           )}
+        </div>
+      </div>
+
+          {/* Mobile Sponsor Banner – below event details */}
+          <div className="block lg:hidden mt-6">
+            <SkyscraperBanner
+              banners={ads}
+              activeCategory="Event-Detail"
+              placement="events_detail"
+              onInquire={(cat) => onAdInquire?.(cat || 'Event-Detail')}
+              isMobile={true}
+            />
+          </div>
+        </div>
+
+        {/* Desktop Sticky Right Skyscraper Banner */}
+        <div className="hidden lg:block shrink-0 sticky top-[100px] self-start z-20">
+          <SkyscraperBanner
+            banners={ads}
+            activeCategory="Event-Detail"
+            placement="events_detail"
+            onInquire={(cat) => onAdInquire?.(cat || 'Event-Detail')}
+          />
         </div>
       </div>
 

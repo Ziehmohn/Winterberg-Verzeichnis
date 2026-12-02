@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { useTranslation } from '../i18n';
-import { Business, ThemeConfig, EventItem } from '../types';
+import { AdBanner, Business, ThemeConfig, EventItem } from '../types';
 import { 
   Calendar, 
   MapPin, 
@@ -32,6 +32,7 @@ import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { DISTRICT_COORDINATES } from './BusinessMap';
+import SkyscraperBanner from './SkyscraperBanner';
 
 interface EventsBoardProps {
   businesses: Business[];
@@ -41,6 +42,8 @@ interface EventsBoardProps {
   onBack: () => void;
   onNavigatePricing?: () => void;
   onEventClick?: (slug: string) => void;
+  ads?: AdBanner[];
+  onAdInquire?: (category?: string) => void;
 }
 
 import { normalizeEventCategory } from '../utils/eventUtils';
@@ -379,7 +382,9 @@ export default function EventsBoard({
   onBusinessSelect, 
   onBack,
   onNavigatePricing,
-  onEventClick
+  onEventClick,
+  ads = [],
+  onAdInquire
 }: EventsBoardProps) {
   const { t, lang } = useTranslation();
 
@@ -652,7 +657,7 @@ export default function EventsBoard({
   };
 
   return (
-    <main className="flex-1 w-full max-w-[1080px] mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-24">
+    <main className="flex-1 w-full max-w-[1320px] mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-24">
       {/* Back button */}
       <div className="mb-4">
         <button onClick={onBack} className="inline-flex items-center gap-1.5 bg-transparent border-none text-[#5F6B63] hover:text-[#0F4C2E] text-[13.5px] font-medium cursor-pointer transition-colors">
@@ -713,8 +718,11 @@ export default function EventsBoard({
         </div>
       </section>
 
-      {/* Filter and Search Bar */}
-      <div className="relative bg-gradient-to-b from-white via-[#FAF8F5] to-white border border-[#E7E2DA] rounded-3xl p-5 sm:p-7 shadow-[0_12px_40px_rgba(27,33,29,0.06),0_2px_10px_rgba(126,34,206,0.03)] mb-9 space-y-5 overflow-hidden before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-purple-600 before:via-[#7E22CE] before:to-amber-400">
+      <div className="flex flex-col lg:flex-row gap-8 items-start">
+        {/* Main Events Content Column */}
+        <div className="flex-1 min-w-0 w-full">
+          {/* Filter and Search Bar */}
+          <div className="relative bg-gradient-to-b from-white via-[#FAF8F5] to-white border border-[#E7E2DA] rounded-3xl p-5 sm:p-7 shadow-[0_12px_40px_rgba(27,33,29,0.06),0_2px_10px_rgba(126,34,206,0.03)] mb-9 space-y-5 overflow-hidden before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-purple-600 before:via-[#7E22CE] before:to-amber-400">
         {/* Subtle decorative background glows */}
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-purple-100/35 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-amber-100/25 rounded-full blur-3xl pointer-events-none" />
@@ -955,8 +963,19 @@ export default function EventsBoard({
         </div>
       </div>
 
+      {/* Mobile Sponsor Banner – below filters */}
+      <div className="block lg:hidden mb-6">
+        <SkyscraperBanner
+          banners={ads}
+          activeCategory="Event-Übersicht"
+          placement="events_overview"
+          onInquire={(cat) => onAdInquire?.(cat || 'Event-Übersicht')}
+          isMobile={true}
+        />
+      </div>
+
       {/* Events Listing */}
-      <div className={viewMode === 'grid' ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" : "space-y-4"}>
+      <div className={viewMode === 'grid' ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" : "space-y-4"}>
         {filteredEvents.length === 0 ? (
           <div className="col-span-full bg-white border border-dashed border-[#D8D2C8] rounded-2xl p-12 text-center text-[#5F6B63]">
             <Calendar className="w-10 h-10 mx-auto text-[#8A958E] mb-3" />
@@ -1269,6 +1288,18 @@ export default function EventsBoard({
           <span>{lang === 'nl' ? 'Nu informeren' : 'Jetzt eintragen'}</span>
           <ChevronRight className="w-4 h-4" />
         </button>
+      </div>
+        </div>
+
+        {/* Desktop Sticky Right Skyscraper Banner */}
+        <div className="hidden lg:block shrink-0 sticky top-[100px] self-start z-20">
+          <SkyscraperBanner
+            banners={ads}
+            activeCategory="Event-Übersicht"
+            placement="events_overview"
+            onInquire={(cat) => onAdInquire?.(cat || 'Event-Übersicht')}
+          />
+        </div>
       </div>
     </main>
   );

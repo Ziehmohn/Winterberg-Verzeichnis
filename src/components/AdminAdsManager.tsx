@@ -56,9 +56,10 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
   const [imageUrl, setImageUrl] = useState('');
   const [imageUrlNl, setImageUrlNl] = useState('');
   const [targetUrl, setTargetUrl] = useState('');
+  const ALL_PLACEMENTS: AdPlacement[] = ['directory', 'news_overview', 'news_detail', 'events_overview', 'events_detail'];
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['Alle']);
   const [isGlobalAd, setIsGlobalAd] = useState(true);
-  const [selectedPlacements, setSelectedPlacements] = useState<AdPlacement[]>(['directory', 'news_overview', 'news_detail']);
+  const [selectedPlacements, setSelectedPlacements] = useState<AdPlacement[]>(ALL_PLACEMENTS);
   const [isPermanent, setIsPermanent] = useState(true);
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
@@ -176,7 +177,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
       setCompanyName('');
       setSelectedCategories(['Alle']);
       setIsGlobalAd(true);
-      setSelectedPlacements(['directory', 'news_overview', 'news_detail']);
+      setSelectedPlacements(ALL_PLACEMENTS);
       setTargetUrl('');
     }
     setIsPermanent(true);
@@ -224,7 +225,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
     if (Array.isArray(ad.placements) && ad.placements.length > 0) {
       setSelectedPlacements(ad.placements);
     } else {
-      setSelectedPlacements(isGlobal ? ['directory', 'news_overview', 'news_detail'] : ['directory']);
+      setSelectedPlacements(isGlobal ? ALL_PLACEMENTS : ['directory']);
     }
 
     const permanent = ad.isPermanent !== undefined ? ad.isPermanent : (!ad.startDate && !ad.endDate);
@@ -965,14 +966,14 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                 <LayoutGrid className="w-3.5 h-3.5 text-[#0F4C2E]" /> Ausspielungsorte / Bereiche <span className="text-red-500">*</span>
               </label>
               <span className="text-xs text-[#5F6B63]">
-                {selectedPlacements.length} von 3 Bereichen aktiv
+                {selectedPlacements.length} von 5 Bereichen aktiv
               </span>
             </div>
             <p className="text-xs text-[#5F6B63]">
               Wählen Sie aus, in welchen Bereichen der Website das Banner rechts angezeigt werden soll.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {[
                 {
                   id: 'directory' as AdPlacement,
@@ -991,6 +992,18 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                   label: 'News-Detailseite',
                   desc: 'Einzelne News-Artikel (rechts)',
                   icon: FileText,
+                },
+                {
+                  id: 'events_overview' as AdPlacement,
+                  label: 'Event-Übersicht',
+                  desc: 'Veranstaltungskalender (rechts)',
+                  icon: Calendar,
+                },
+                {
+                  id: 'events_detail' as AdPlacement,
+                  label: 'Event-Detailseite',
+                  desc: 'Einzelne Veranstaltungen (rechts)',
+                  icon: Sparkles,
                 },
               ].map((item) => {
                 const isSelected = selectedPlacements.includes(item.id);
@@ -1548,7 +1561,7 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                             Array.isArray(ad.placements) && ad.placements.length > 0
                               ? ad.placements
                               : isGlobalBanner(ad)
-                                ? ['directory', 'news_overview', 'news_detail']
+                                ? ALL_PLACEMENTS
                                 : ['directory'];
 
                           const cats = Array.isArray(ad.categories) && ad.categories.length > 0
@@ -1588,6 +1601,16 @@ export default function AdminAdsManager({ ads, setAds, businesses = [], currentU
                               {effectivePlacements.includes('news_detail') && (
                                 <span className="bg-indigo-50 border border-indigo-200 text-indigo-700 rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
                                   <FileText className="w-3 h-3" /> News-Detail
+                                </span>
+                              )}
+                              {effectivePlacements.includes('events_overview') && (
+                                <span className="bg-purple-50 border border-purple-200 text-purple-700 rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
+                                  <Calendar className="w-3 h-3" /> Event-Übersicht
+                                </span>
+                              )}
+                              {effectivePlacements.includes('events_detail') && (
+                                <span className="bg-fuchsia-50 border border-fuchsia-200 text-fuchsia-700 rounded px-2 py-0.5 text-[10.5px] font-bold inline-flex items-center gap-1">
+                                  <Sparkles className="w-3 h-3" /> Event-Detail
                                 </span>
                               )}
                               {isPerm ? (

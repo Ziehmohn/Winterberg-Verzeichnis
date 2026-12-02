@@ -405,7 +405,7 @@ export interface TrackingScript {
   isActive: boolean;
 }
 
-export type AdPlacement = 'directory' | 'news_overview' | 'news_detail';
+export type AdPlacement = 'directory' | 'news_overview' | 'news_detail' | 'events_overview' | 'events_detail';
 
 export interface AdBanner {
   id: string;

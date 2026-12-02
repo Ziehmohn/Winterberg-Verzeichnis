@@ -2707,6 +2707,11 @@ export default function App() {
             businesses={businesses}
             theme={theme}
             activeThemeKey={activeThemeKey}
+            ads={ads}
+            onAdInquire={(cat) => {
+              setInquiryCategory(cat || 'Event-Detail');
+              setIsAdInquiryOpen(true);
+            }}
             onBack={() => {
               setSelectedEventSlug(null);
               setIsEventsMode(true);
@@ -2731,6 +2736,11 @@ export default function App() {
             businesses={businesses} 
             theme={theme} 
             activeThemeKey={activeThemeKey}
+            ads={ads}
+            onAdInquire={(cat) => {
+              setInquiryCategory(cat || 'Event-Übersicht');
+              setIsAdInquiryOpen(true);
+            }}
             onBusinessSelect={(business) => {
               setSelectedBusiness(business);
               setIsEventsMode(false);

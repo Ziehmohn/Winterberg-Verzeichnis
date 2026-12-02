@@ -123,9 +123,13 @@ export default function SkyscraperBanner({
       ? (lang === 'nl' ? 'Nieuwsoverzicht' : 'News-Übersicht')
       : placement === 'news_detail'
         ? (lang === 'nl' ? 'Nieuwsberichten' : 'News-Beiträge')
-        : activeCategory === 'Alle'
-          ? (lang === 'nl' ? 'Alle categorieën' : 'Winterberg')
-          : activeCategory;
+        : placement === 'events_overview'
+          ? (lang === 'nl' ? 'Evenementenoverzicht' : 'Event-Übersicht')
+          : placement === 'events_detail'
+            ? (lang === 'nl' ? 'Evenementen' : 'Event-Beiträge')
+            : activeCategory === 'Alle'
+              ? (lang === 'nl' ? 'Alle categorieën' : 'Winterberg')
+              : activeCategory;
 
   const localized = matchedBanner ? getLocalizedAdBanner(matchedBanner, lang) : null;
   const ctaButtonText = t('adBannerWantToAdvertise') || getAdCta(lang);
