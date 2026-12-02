@@ -2,6 +2,70 @@ import { NewsArticle } from './types';
 
 export const initialNews: NewsArticle[] = [
   {
+    id: "der-nikolaus-kommt-nach-winterberg-2026",
+    slug: "der-nikolaus-kommt-nach-winterberg-2026",
+    slug_nl: "nikolaus-komt-naar-winterberg-2026",
+    title: "Der Nikolaus kommt nach Winterberg: Besuch am 6. Dezember in der Unteren Pforte",
+    title_nl: "De Nikolaus komt naar Winterberg: Bezoek op 6 december aan de Untere Pforte",
+    author: "Winterberg-Verzeichnis Redaktion",
+    businessId: "verkehrsverein-winterberg",
+    businessName: "Verkehrsverein Winterberg",
+    imageUrl: "/news-nikolaus-winterberg-2026.jpg",
+    imagePosition: "50% 35%",
+    imageCredit: "Plakat: Verkehrsverein Winterberg",
+    isAiGenerated: false,
+    status: "approved",
+    category: "events",
+    category_nl: "evenementen-en-cultuur",
+    date: "2026-12-02T15:00:00.000Z",
+    content: `Am **Sonntag, den 6. Dezember 2026**, macht der Nikolaus Station in der Winterberger Innenstadt. Auf Einladung des **Verkehrsvereins Winterberg** kommt er ab **17:00 Uhr** in die **Untere Pforte**, wo Familien und Kinder ihn empfangen können.
+
+Begleitet wird der Nikolaus bei seinem Besuch von der **Jugendfeuerwehr**. Für die jungen Besucherinnen und Besucher bringt er zudem seinen Gabensack mit.
+
+## Kleine Überraschung für jedes Kind
+
+Laut Ankündigung des Verkehrsvereins Winterberg hält der Nikolaus für jedes Kind eine kleine Überraschung bereit. Besonders freut er sich darüber, wenn ihm die Kinder vor Ort ein kurzes Gedicht aufsagen oder ein Nikolauslied vorsingen.
+
+## Das Wichtigste zum Ablauf
+
+* **Einladung:** Verkehrsverein Winterberg (mit Begleitung durch die Jugendfeuerwehr)
+* **Wann:** Sonntag, 6. Dezember 2026, ab 17:00 Uhr
+* **Wo:** Untere Pforte, 59955 Winterberg
+* **Für Kinder:** Kleine Überraschung aus dem Gabensack; Gedichte oder Nikolauslieder sind herzlich willkommen
+
+:::contact
+### Nikolausbesuch in Winterberg im Überblick
+* **Datum:** Sonntag, 6. Dezember 2026
+* **Uhrzeit:** Ab 17:00 Uhr
+* **Ort:** Untere Pforte, 59955 Winterberg
+* **Veranstalter:** Verkehrsverein Winterberg
+* **Eintritt:** Kostenlos, offen für alle Familien und Kinder
+:::`,
+    content_nl: `Op **zondag 6 december 2026** brengt de Nikolaus (Sinterklaas) een bezoek aan het centrum van Winterberg. Op uitnodiging van de **Verkehrsverein Winterberg** komt hij vanaf **17:00 uur** naar de **Untere Pforte**, waar gezinnen en kinderen hem kunnen verwelkomen.
+
+De Nikolaus wordt tijdens zijn bezoek begeleid door de **jeugdbrandweer**. Voor de jonge bezoekers neemt hij bovendien een goedgevulde zak met cadeautjes mee.
+
+## Kleine verrassing voor ieder kind
+
+Volgens de aankondiging van de Verkehrsverein Winterberg heeft de Nikolaus voor elk kind een kleine verrassing in petto. Hij vindt het daarnaast extra leuk als kinderen ter plekke een kort gedichtje opzeggen of een sinterklaasliedje voor hem zingen.
+
+## Belangrijkste informatie op een rij
+
+* **Uitnodiging:** Verkehrsverein Winterberg (onder begeleiding van de jeugdbrandweer)
+* **Wanneer:** Zondag 6 december 2026, vanaf 17:00 uur
+* **Waar:** Untere Pforte, 59955 Winterberg
+* **Voor kinderen:** Kleine verrassing uit de zak; gedichtjes of liedjes zijn van harte welkom
+
+:::contact
+### Bezoek van de Nikolaus in Winterberg in het kort
+* **Datum:** Zondag 6 december 2026
+* **Tijd:** Vanaf 17:00 uur
+* **Locatie:** Untere Pforte, 59955 Winterberg
+* **Organisatie:** Verkehrsverein Winterberg
+* **Toegang:** Gratis, vrij toegankelijk voor alle gezinnen en kinderen
+:::`,
+  },
+  {
     id: "weihnachtsverlosung-siedlinghausen-2026",
     slug: "weihnachtsverlosung-siedlinghausen-2026",
     slug_nl: "kerstverloting-siedlinghausen-2026",

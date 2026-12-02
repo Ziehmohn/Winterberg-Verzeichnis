@@ -16052,6 +16052,47 @@ export const businesses: Business[] = [
       "grenzweg 2",
     ],
   },
+  {
+    id: "verkehrsverein-winterberg",
+    name: "Verkehrsverein Winterberg",
+    category: "Dienstleistungen",
+    subcategory: "Tourismus",
+    description: "Der Verkehrsverein Winterberg engagiert sich für Brauchtum, Veranstaltungen und das Gemeinschaftsleben in Winterberg – unter anderem mit dem Nikolausbesuch an der Unteren Pforte.",
+    description_nl: "De Verkehrsverein Winterberg zet zich in voor tradities, evenementen en het dorpsleven in Winterberg, waaronder het bezoek van de Nikolaus aan de Untere Pforte.",
+    address: "Untere Pforte, 59955 Winterberg",
+    district: "Winterberg",
+    coordinates: { lat: 51.19449, lng: 8.53251 },
+    imageFallback: "VW",
+    uploadedImage: "/news-nikolaus-winterberg-2026.jpg",
+    headerImage: "/news-nikolaus-winterberg-2026.jpg",
+    isPremium: false,
+    isActive: true,
+    status: "approved",
+    events: [
+      {
+        id: "nikolaus-winterberg-2026",
+        title: "Der Nikolaus kommt nach Winterberg",
+        title_nl: "De Nikolaus komt naar Winterberg",
+        startDate: "2026-12-06",
+        endDate: "2026-12-06",
+        startTime: "17:00",
+        endTime: "",
+        category: "Familie & Kinder",
+        location: "Untere Pforte, 59955 Winterberg",
+        coordinates: { lat: 51.19449, lng: 8.53251 },
+        price: "Kostenlos",
+        imageUrl: "/news-nikolaus-winterberg-2026.jpg",
+        organizer: "Verkehrsverein Winterberg",
+        organizer_nl: "Verkehrsverein Winterberg",
+        externalUrl: "/nachrichten/der-nikolaus-kommt-nach-winterberg-2026",
+        externalUrl_nl: "/nl/nieuws/nikolaus-komt-naar-winterberg-2026",
+        description: "Auf Einladung des Verkehrsvereins Winterberg kommt der Nikolaus am Sonntag, den 6. Dezember 2026, um 17:00 Uhr nach Winterberg in die Untere Pforte.\n\nErwartet wird der Nikolaus in Begleitung der Jugendfeuerwehr. Für jedes Kind hat er eine kleine Überraschung in seinem Gabensack. Besonders freuen würde sich der Nikolaus, wenn ihm die kleinen Gäste ein Gedicht aufsagen oder ein Nikolauslied vorsingen.",
+        description_nl: "Op uitnodiging van de Verkehrsverein Winterberg komt de Nikolaus op zondag 6 december 2026 om 17:00 uur naar de Untere Pforte in Winterberg.\n\nHij wordt verwacht onder begeleiding van de jeugdbrandweer. Voor ieder kind heeft hij een kleine verrassing in zijn zak. De Nikolaus vindt het extra leuk als de jonge bezoekers een gedichtje opzeggen of een sinterklaasliedje voor hem zingen.",
+        slug: "der-nikolaus-kommt-nach-winterberg-2026",
+        slug_nl: "nikolaus-komt-naar-winterberg-2026"
+      }
+    ]
+  },
 
 ];
 

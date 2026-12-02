@@ -1,5 +1,5 @@
 # Das Winterberg Verzeichnis – Vollständiger KI- und Datenkatalog (llms-full.txt)
-# Stand: 2026-11-29
+# Stand: 2026-12-02
 # Website: https://www.winterberg-verzeichnis.de
 # Betreiber: SICHTBAR SEO Simon Kräling, Winterberg
 
@@ -27,7 +27,7 @@ Das Winterberg Verzeichnis ist die zentrale Plattform für Wirtschaft, Handwerk,
 
 ---
 
-## 2. Vollständiges Unternehmensverzeichnis (479 Einträge)
+## 2. Vollständiges Unternehmensverzeichnis (480 Einträge)
 
 ### Kategorie: Hotels und Unterkünfte
 
@@ -3716,6 +3716,15 @@ Das Winterberg Verzeichnis ist die zentrale Plattform für Wirtschaft, Handwerk,
 - **Beschreibung (NL):** Reparatie- en IT-dienstverlener aan de Poststraße 9 in Winterberg voor smartphones, tablets, smartwatches, laptops en spelconsoles.
 - **URL (DE):** https://www.winterberg-verzeichnis.de/dienstleistungen/it-software/ismartfix-reparaturservice-und-it
 - **URL (NL):** https://www.winterberg-verzeichnis.de/nl/dienstverlening/it-en-software/ismartfix-reparaturservice-und-it
+
+#### [Verkehrsverein Winterberg](https://www.winterberg-verzeichnis.de/dienstleistungen/tourismus/verkehrsverein-winterberg)
+- **Kategorie:** Dienstleistungen > Tourismus
+- **Ort / Ortsteil:** Winterberg
+- **Adresse:** Untere Pforte, 59955 Winterberg
+- **Beschreibung (DE):** Der Verkehrsverein Winterberg engagiert sich für Brauchtum, Veranstaltungen und das Gemeinschaftsleben in Winterberg – unter anderem mit dem Nikolausbesuch an der Unteren Pforte.
+- **Beschreibung (NL):** De Verkehrsverein Winterberg zet zich in voor tradities, evenementen en het dorpsleven in Winterberg, waaronder het bezoek van de Nikolaus aan de Untere Pforte.
+- **URL (DE):** https://www.winterberg-verzeichnis.de/dienstleistungen/tourismus/verkehrsverein-winterberg
+- **URL (NL):** https://www.winterberg-verzeichnis.de/nl/dienstverlening/toerisme/verkehrsverein-winterberg
 
 ### Kategorie: Ski, Bike & Sport
 
