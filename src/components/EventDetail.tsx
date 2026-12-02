@@ -25,7 +25,9 @@ import {
   Share2,
   Mail,
   Newspaper,
-  Info
+  Info,
+  X,
+  Maximize2
 } from 'lucide-react';
 import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -302,6 +304,16 @@ export default function EventDetail({
 }: EventDetailProps) {
   const { t, lang } = useTranslation();
   const isNl = lang === 'nl';
+  const [isImageFullscreen, setIsImageFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!isImageFullscreen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsImageFullscreen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isImageFullscreen]);
 
   // 1. Resolve event from businesses (prop or fallback initialBusinesses)
   const resolved = useMemo(() => {
@@ -536,13 +548,28 @@ export default function EventDetail({
           <div className="bg-white border border-[#EDE8E0] rounded-3xl overflow-hidden shadow-sm">
             {/* Image (if available) */}
             {event.imageUrl ? (
-              <div className="w-full h-64 sm:h-96 relative bg-gray-100 overflow-hidden">
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => setIsImageFullscreen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setIsImageFullscreen(true);
+                  }
+                }}
+                aria-label={isNl ? 'Afbeelding op volledig scherm openen' : 'Bild im Vollbild öffnen'}
+                className="w-full h-64 sm:h-96 relative bg-gray-100 overflow-hidden cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7E22CE]"
+              >
                 <img 
                   src={event.imageUrl} 
                   alt={title} 
-                  className="w-full h-full object-cover object-center" 
+                  className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute top-4 right-4 bg-black/55 backdrop-blur-md text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
+                  <Maximize2 size={15} />
+                </div>
                 
                 {/* Overlay Badge */}
                 <div className="absolute top-4 left-4">
@@ -574,7 +601,10 @@ export default function EventDetail({
 
                 {!event.hideOrganizer && business.logoUrl && (
                   <div 
-                    onClick={() => onBusinessSelect(business)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onBusinessSelect(business);
+                    }}
                     className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md rounded-xl p-1.5 shadow-lg border border-white/80 cursor-pointer hover:scale-105 transition-transform flex items-center gap-2 max-w-[220px]"
                     title={event.organizer || business.name}
                   >
@@ -964,6 +994,31 @@ export default function EventDetail({
           )}
         </div>
       </div>
+
+      {isImageFullscreen && event.imageUrl && (
+        <div
+          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          onClick={() => setIsImageFullscreen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+        >
+          <button
+            type="button"
+            onClick={() => setIsImageFullscreen(false)}
+            aria-label={isNl ? 'Sluiten' : 'Schließen'}
+            className="fixed top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors backdrop-blur-md"
+          >
+            <X size={22} />
+          </button>
+          <img
+            src={event.imageUrl}
+            alt={title}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded-xl shadow-2xl cursor-default"
+          />
+        </div>
+      )}
     </main>
   );
 }
