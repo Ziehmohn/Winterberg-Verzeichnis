@@ -10,7 +10,7 @@ export const initialNews: NewsArticle[] = [
     author: "Winterberg-Verzeichnis Redaktion",
     businessId: "skiliftkarussell-winterberg",
     businessName: "Skiliftkarussell Winterberg",
-    businessSlug: "pistenbericht",
+    businessSlug: "themen/skifahren-in-winterberg",
     imageUrl: "/news-skiliftkarussell-hauptachse-2026.jpg",
     imagePosition: "50% 60%",
     imageCredit: "Foto: Ferienwelt Winterberg / Stephan Peters",
@@ -39,13 +39,13 @@ Nach Angaben des Skiliftkarussells Winterberg liegen sehr gute Wintersportbeding
 * **Rodeln:** Rodellifte ebenfalls in Betrieb
 * **Bedingungen:** Technisch erzeugte Schneeunterlage; trockenes, sonniges Wochenendwetter angekündigt
 
-Aktuelle Informationen zu geöffneten Liften, Pisten und Webcams sind im [Pistenbericht](/pistenbericht) sowie auf der Themenseite [Skifahren in Winterberg](/themen/skifahren-in-winterberg) abrufbar.
+Weitere Informationen rund um Skigebiete, Skiverleih, Skihütten und Anreise finden sich auf der Themenseite [Skifahren in Winterberg](/themen/skifahren-in-winterberg). Hinweis: Unser eigener Pistenbericht wird aktuell überarbeitet und ist daher vorübergehend noch nicht auf dem neuesten Stand – tagesaktuelle Lift- und Pisteninfos bietet der Betreiber direkt auf [skiliftkarussell.de](https://www.skiliftkarussell.de).
 
 :::contact
-### Skiliftkarussell Winterberg – Infos & Live-Status
+### Skiliftkarussell Winterberg – Infos & Übersicht
 * **Betreiber:** Skiliftkarussell Winterberg
-* **Live-Status & Webcams:** [Zum Pistenbericht](/pistenbericht)
 * **Themenseite:** [Skifahren in Winterberg](/themen/skifahren-in-winterberg)
+* **Hinweis:** Unser Pistenbericht wird aktuell überarbeitet.
 * **Website:** https://www.skiliftkarussell.de
 :::`,
     content_nl: `Het **Skiliftkarussell Winterberg** breidt het aanbod uit en opent komend weekend de hoofdas van het skigebied. Vanaf **vrijdag 4 december 2026** gaan er extra liften open.
@@ -68,13 +68,13 @@ Volgens het Skiliftkarussell Winterberg zijn de wintersportomstandigheden zeer g
 * **Rodelen:** Rodelliften eveneens geopend
 * **Omstandigheden:** Technisch geproduceerde sneeuwlaag; droog en zonnig weekendweer voorspeld
 
-Actuele informatie over geopende liften, pistes en webcams staat in het [Pistebericht](/nl/skigebied-piste) en op de themapagina [Skiën in Winterberg](/nl/themas/skien-in-winterberg).
+Meer informatie over skigebieden, skiverhuur, skihutten en aankomst staat op de themapagina [Skiën in Winterberg](/nl/themas/skien-in-winterberg). Let op: ons eigen pistebericht wordt momenteel herzien en is tijdelijk nog niet up-to-date – actuele lift- en piste-informatie is rechtstreeks te vinden via [skiliftkarussell.de](https://www.skiliftkarussell.de).
 
 :::contact
-### Skiliftkarussell Winterberg – Info & Live-status
+### Skiliftkarussell Winterberg – Info & overzicht
 * **Exploitant:** Skiliftkarussell Winterberg
-* **Live-status & webcams:** [Naar het Pistebericht](/nl/skigebied-piste)
 * **Themapagina:** [Skiën in Winterberg](/nl/themas/skien-in-winterberg)
+* **Let op:** Ons pistebericht wordt momenteel herzien.
 * **Website:** https://www.skiliftkarussell.de
 :::`,
   },
@@ -834,7 +834,7 @@ De open dag vindt plaats op **21 november 2026** van **09:00 tot 15:00 uur** bij
     author: "Winterberg-Verzeichnis Redaktion",
     businessId: "skiliftkarussell-winterberg",
     businessName: "Skiliftkarussell Winterberg",
-    businessSlug: "pistenbericht",
+    businessSlug: "themen/skifahren-in-winterberg",
     imageUrl: "/news-skisaison-winterberg-eroeffnung.jpg",
     imageCredit: "Foto: [Thomas Dahlstrøm Nielsen](https://commons.wikimedia.org/wiki/User:Tdn70) / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skiliftkarussell_Winterberg_2014_-_3.jpg) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0))",
     isAiGenerated: false,
