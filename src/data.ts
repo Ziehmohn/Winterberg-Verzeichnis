@@ -7981,6 +7981,58 @@ export const businesses: Business[] = [
       "uploadedImage": "/events-tag-der-offenen-tuer-gymnasium-winterberg.jpg",
       "events": [
         {
+                "id": "der-kleine-lord-gsg-winterberg-16-12-2026",
+                "seriesId": "der-kleine-lord-gsg-winterberg-2026",
+                "title": "Musical „Der kleine Lord“ – Geschwister-Scholl-Gymnasium Winterberg",
+                "title_nl": "Musical „Der kleine Lord“ – Geschwister-Scholl-Gymnasium Winterberg",
+                "startDate": "2026-12-16",
+                "endDate": "2026-12-16",
+                "startTime": "17:30",
+                "endTime": "",
+                "category": "Kultur",
+                "location": "Pädagogisches Forum, Geschwister-Scholl-Gymnasium, Ursulinenstraße 24, 59955 Winterberg",
+                "coordinates": {
+                        "lat": 51.1969,
+                        "lng": 8.5284
+                },
+                "price": "Kostenlos (Spende für die Theaterkasse erbeten)",
+                "imageUrl": "/news-gsg-tag-der-offenen-tuer.jpg",
+                "imageCredit": "Foto: [Wolsberg](https://commons.wikimedia.org/wiki/User:Wolsberg) / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gsg_winterberg.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))",
+                "isAiGenerated": false,
+                "externalUrl": "https://www.gymnasium-winterberg.de/index.php/profilbildung/musicals",
+                "organizer": "Geschwister-Scholl-Gymnasium Winterberg",
+                "description": "Das Geschwister-Scholl-Gymnasium Winterberg bringt das Musical „Der kleine Lord“ auf die Bühne des Pädagogischen Forums.\n\nWenn der junge Cedric das Herz seines strengen Großvaters erweicht, treffen klassische Motive der berühmten Geschichte auf eigene Ideen und viel Musik – entwickelt aus der langjährigen Musical-Tradition der Schule.\n\nBeginn: Mittwoch, 16. Dezember 2026, um 17:30 Uhr.\nFür beide Vorstellungen (16. und 17. Dezember) sind nur noch wenige Restkarten verfügbar. Die Tickets gibt es kostenlos im Sekretariat des Gymnasiums sowie an der Abendkasse, gern gegen eine Spende für die Theaterkasse.",
+                "description_nl": "Het Geschwister-Scholl-Gymnasium Winterberg brengt de musical „Der kleine Lord“ op het podium van het Pädagogisches Forum.\n\nWanneer de jonge Cedric het hart van zijn strenge grootvader weet te verzachten, komen klassieke elementen van het bekende verhaal samen met eigen ideeën en veel muziek – voortkomend uit de jarenlange musicaltraditie van de school.\n\nAanvang: woensdag 16 december 2026 om 17:30 uur.\nVoor beide voorstellingen (16 en 17 december) zijn nog slechts enkele restkaarten beschikbaar. Kaarten zijn gratis verkrijgbaar bij het secretariaat van het gymnasium en aan de avondkassa; een vrijwillige bijdrage voor de theaterkas is welkom.",
+                "slug": "der-kleine-lord-gsg-winterberg-16-12-2026",
+                "slug_nl": "der-kleine-lord-gsg-winterberg-16-12-2026"
+        },
+        {
+                "id": "der-kleine-lord-gsg-winterberg-17-12-2026",
+                "seriesId": "der-kleine-lord-gsg-winterberg-2026",
+                "title": "Musical „Der kleine Lord“ – Geschwister-Scholl-Gymnasium Winterberg (2. Vorstellung)",
+                "title_nl": "Musical „Der kleine Lord“ – Geschwister-Scholl-Gymnasium Winterberg (2e voorstelling)",
+                "startDate": "2026-12-17",
+                "endDate": "2026-12-17",
+                "startTime": "17:30",
+                "endTime": "",
+                "category": "Kultur",
+                "location": "Pädagogisches Forum, Geschwister-Scholl-Gymnasium, Ursulinenstraße 24, 59955 Winterberg",
+                "coordinates": {
+                        "lat": 51.1969,
+                        "lng": 8.5284
+                },
+                "price": "Kostenlos (Spende für die Theaterkasse erbeten)",
+                "imageUrl": "/news-gsg-tag-der-offenen-tuer.jpg",
+                "imageCredit": "Foto: [Wolsberg](https://commons.wikimedia.org/wiki/User:Wolsberg) / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gsg_winterberg.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))",
+                "isAiGenerated": false,
+                "externalUrl": "https://www.gymnasium-winterberg.de/index.php/profilbildung/musicals",
+                "organizer": "Geschwister-Scholl-Gymnasium Winterberg",
+                "description": "Zweite Vorstellung des Musicals „Der kleine Lord“ im Pädagogischen Forum des Geschwister-Scholl-Gymnasiums Winterberg.\n\nWenn der junge Cedric das Herz seines strengen Großvaters erweicht, treffen klassische Motive der berühmten Geschichte auf eigene Ideen und viel Musik – entwickelt aus der langjährigen Musical-Tradition der Schule.\n\nBeginn: Donnerstag, 17. Dezember 2026, um 17:30 Uhr.\nFür beide Vorstellungen (16. und 17. Dezember) sind nur noch wenige Restkarten verfügbar. Die Tickets gibt es kostenlos im Sekretariat des Gymnasiums sowie an der Abendkasse, gern gegen eine Spende für die Theaterkasse.",
+                "description_nl": "Tweede voorstelling van de musical „Der kleine Lord“ in het Pädagogisches Forum van het Geschwister-Scholl-Gymnasium Winterberg.\n\nWanneer de jonge Cedric het hart van zijn strenge grootvader weet te verzachten, komen klassieke elementen van het bekende verhaal samen met eigen ideeën en veel muziek – voortkomend uit de jarenlange musicaltraditie van de school.\n\nAanvang: donderdag 17 december 2026 om 17:30 uur.\nVoor beide voorstellingen (16 en 17 december) zijn nog slechts enkele restkaarten beschikbaar. Kaarten zijn gratis verkrijgbaar bij het secretariaat van het gymnasium en aan de avondkassa; een vrijwillige bijdrage voor de theaterkas is welkom.",
+                "slug": "der-kleine-lord-gsg-winterberg-17-12-2026",
+                "slug_nl": "der-kleine-lord-gsg-winterberg-17-12-2026"
+        },
+        {
                 "id": "tag-der-offenen-tuer-gymnasium-winterberg-2026",
                 "title": "Tag der offenen Tür – Geschwister-Scholl-Gymnasium Winterberg",
                 "title_nl": "Open dag – Geschwister-Scholl-Gymnasium Winterberg",

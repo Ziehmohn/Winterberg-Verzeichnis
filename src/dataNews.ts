@@ -2,6 +2,84 @@ import { NewsArticle } from './types';
 
 export const initialNews: NewsArticle[] = [
   {
+    id: "der-kleine-lord-musical-gsg-winterberg-2026",
+    slug: "der-kleine-lord-musical-gsg-winterberg-2026",
+    slug_nl: "der-kleine-lord-musical-gsg-winterberg-2026",
+    title: "Vorweihnachtliches Musical im Pädagogischen Forum: GSG Winterberg zeigt „Der kleine Lord“",
+    title_nl: "Kerstmusical in het Pädagogisches Forum: GSG Winterberg speelt „Der kleine Lord“",
+    author: "Winterberg-Verzeichnis Redaktion",
+    businessId: "geschwister-scholl-gymnasium-winterberg",
+    businessName: "Geschwister-Scholl-Gymnasium Winterberg",
+    imageUrl: "/news-gsg-tag-der-offenen-tuer.jpg",
+    imagePosition: "50% 50%",
+    imageCredit: "Foto: [Wolsberg](https://commons.wikimedia.org/wiki/User:Wolsberg) / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gsg_winterberg.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))",
+    isAiGenerated: false,
+    status: "approved",
+    category: "events",
+    category_nl: "evenementen-en-cultuur",
+    date: "2026-12-09T09:40:00.000Z",
+    content: `Kurz vor den Weihnachtsfeiertagen wird es im **Pädagogischen Forum** des **Geschwister-Scholl-Gymnasiums Winterberg** wieder musikalisch. Am **Mittwoch, den 16. Dezember**, und **Donnerstag, den 17. Dezember 2026**, bringt die Schule das Musical **„Der kleine Lord“** auf die Bühne. Beide Vorstellungen beginnen jeweils um **17:30 Uhr**.
+
+Die Geschichte dürfte vielen aus der Adventszeit vertraut sein: Der junge Cedric trifft auf seinen strengen, verschlossenen Großvater und schafft es mit seiner offenen Art, dessen Herz zu erweichen. Auf der Winterberger Schulbühne verbindet die Inszenierung die klassischen Motive des bekannten Stoffs mit neuen, eigenen Ideen und viel Musik.
+
+## Noch wenige Restkarten verfügbar
+
+Wer eine der beiden Aufführungen besuchen möchte, sollte sich bald entscheiden. Nach Angaben aus dem Umfeld der Schule sind für beide Abende nur noch wenige Restkarten übrig.
+
+Die Tickets gibt es **kostenlos im Sekretariat des Gymnasiums** sowie an der **Abendkasse**. Statt eines festen Eintrittspreises bittet die Schule um eine freiwillige Spende für die Theaterkasse.
+
+## Lange Musical-Tradition am Winterberger Gymnasium
+
+Dass am Geschwister-Scholl-Gymnasium kurz vor Weihnachten ein großes Bühnenstück entsteht, hat in Winterberg Tradition. Über viele Jahre prägte Barbara Ortwein die Musicalarbeit der Schule, bevor sie in den Ruhestand ging. Seit 2014 ist das kreative Arbeiten über das Wahlpflichtfach „Darstellen und Gestalten“ in den Jahrgangsstufen 9 und 10 fest im Schulprofil verankert.
+
+Dabei entwickeln Literatur- und Musiklehrkräfte Texte und Lieder selbst und passen Rollen sowie Szenen gezielt an die Stärken der beteiligten Schülerinnen und Schüler an. Ergänzt wird das Fach durch die Musical-AG, in der Kinder und Jugendliche von Klasse 5 bis zur Oberstufe gemeinsam auf der Bühne stehen. In den vergangenen Jahren entstanden so unter anderem *Abenteuer aus dem Dschungelbuch*, *Scrooge – Eine Weihnachtsgeschichte*, *Vom Fischer und seiner Frau* und *Alice: Ein Abenteuer zwischen Logik, Wahnsinn und Tee*. Jährlich zählen die Schulproduktionen rund 1.500 Besucherinnen und Besucher.
+
+## Die Termine im Überblick
+
+* **Was:** Musical „Der kleine Lord“ am Geschwister-Scholl-Gymnasium Winterberg
+* **Wann:** Mittwoch, 16. Dezember 2026, und Donnerstag, 17. Dezember 2026, jeweils ab 17:30 Uhr
+* **Wo:** Pädagogisches Forum des Geschwister-Scholl-Gymnasiums, Ursulinenstraße 24, 59955 Winterberg
+* **Eintritt:** Kostenlos (Restkarten im Sekretariat und an der Abendkasse), Spende für die Theaterkasse erbeten
+
+:::contact
+### Geschwister-Scholl-Gymnasium Winterberg – Kontakt & Infos
+* **Adresse:** Ursulinenstraße 24, 59955 Winterberg
+* **Telefon (Sekretariat):** 02981 92160
+* **E-Mail:** verwaltung@gymnasium-winterberg.de
+* **Website:** [www.gymnasium-winterberg.de](https://www.gymnasium-winterberg.de/index.php/profilbildung/musicals)
+:::`,
+    content_nl: `Kort voor de kerstdagen klinkt er weer muziek in het **Pädagogisches Forum** van het **Geschwister-Scholl-Gymnasium Winterberg**. Op **woensdag 16 december** en **donderdag 17 december 2026** brengt de school de musical **„Der kleine Lord“** op de planken. Beide voorstellingen beginnen om **17:30 uur**.
+
+Het verhaal is bij veel mensen bekend uit de adventsperiode: de jonge Cedric ontmoet zijn strenge, gesloten grootvader en weet met zijn open karakter diens hart te verzachten. Op het schooltoneel in Winterberg combineert de voorstelling de klassieke elementen van het bekende verhaal met nieuwe, eigen ideeën en veel muziek.
+
+## Nog maar weinig kaarten beschikbaar
+
+Wie een van beide voorstellingen wil bezoeken, moet er snel bij zijn. Voor beide avonden zijn volgens informatie rond de school alleen nog enkele restkaarten beschikbaar.
+
+De kaarten zijn **gratis verkrijgbaar bij het secretariaat van het gymnasium** en aan de **avondkassa**. In plaats van een vaste entreeprijs vraagt de school om een vrijwillige bijdrage voor de theaterkas.
+
+## Lange musicaltraditie op het gymnasium in Winterberg
+
+Dat er vlak voor kerst een grote theaterproductie op het Geschwister-Scholl-Gymnasium wordt opgevoerd, heeft in Winterberg een lange traditie. Jarenlang gaf Barbara Ortwein leiding aan de musicalprojecten van de school, voordat zij met pensioen ging. Sinds 2014 is het creatieve werk via het keuzevak „Darstellen und Gestalten“ in leerjaar 9 en 10 vast onderdeel van het schoolprofiel.
+
+Docenten literatuur en muziek schrijven de teksten en liedjes zelf en stemmen de rollen en scènes af op de talenten van de leerlingen. Daarnaast biedt de Musical-AG leerlingen van leerjaar 5 tot en met de bovenbouw de kans om samen op het podium te staan. In de afgelopen jaren werden onder meer *Abenteuer aus dem Dschungelbuch*, *Scrooge – Eine Weihnachtsgeschichte*, *Vom Fischer und seiner Frau* en *Alice: Ein Abenteuer zwischen Logik, Wahnsinn und Tee* opgevoerd. Jaarlijks trekken de producties zo'n 1.500 bezoekers.
+
+## De voorstellingen op een rij
+
+* **Wat:** Musical „Der kleine Lord“ op het Geschwister-Scholl-Gymnasium Winterberg
+* **Wanneer:** Woensdag 16 december 2026 en donderdag 17 december 2026, telkens vanaf 17:30 uur
+* **Waar:** Pädagogisches Forum van het Geschwister-Scholl-Gymnasium, Ursulinenstraße 24, 59955 Winterberg
+* **Toegang:** Gratis (restkaarten via het secretariaat en aan de avondkassa), vrijwillige bijdrage voor de theaterkas welkom
+
+:::contact
+### Geschwister-Scholl-Gymnasium Winterberg – Contact & info
+* **Adres:** Ursulinenstraße 24, 59955 Winterberg
+* **Telefoon (secretariaat):** 02981 92160
+* **E-mail:** verwaltung@gymnasium-winterberg.de
+* **Website:** [www.gymnasium-winterberg.de](https://www.gymnasium-winterberg.de/index.php/profilbildung/musicals)
+:::`,
+  },
+  {
     id: "skiliftkarussell-winterberg-hauptachse-oeffnet-dezember-2026",
     slug: "skiliftkarussell-winterberg-hauptachse-oeffnet-dezember-2026",
     slug_nl: "skiliftkarussell-winterberg-hoofdas-opent-december-2026",
