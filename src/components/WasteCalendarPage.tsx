@@ -120,7 +120,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
         isPast: false
       };
     }
-    // If all dates of the year are already past (e.g. at end of 2026), show the last collection as completed
+    // If all dates of the year are already past (e.g. at end of 2027), show the last collection as completed
     if (schedule.collections.length > 0) {
       const lastDate = schedule.collections[schedule.collections.length - 1].date;
       return {
@@ -177,7 +177,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `abfallkalender-${selectedDistrict.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2026.ics`;
+    a.download = `abfallkalender-${selectedDistrict.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2027.ics`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -211,7 +211,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
             {isNl ? 'Stadsreiniging & Milieudienst' : 'Stadtreinigung & Entsorgung'}
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
-            {isNl ? 'Digitale Afvalkalender Winterberg 2026' : 'Digitaler Abfallkalender Winterberg 2026'}
+            {isNl ? 'Digitale Afvalkalender Winterberg 2027' : 'Digitaler Abfallkalender Winterberg 2027'}
           </h1>
           <p className="text-sm sm:text-base text-white/90 leading-relaxed">
             {isNl
@@ -277,7 +277,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
                     <option value="all">{isNl ? 'Alle maanden (Ganzes Jahr)' : 'Alle Monate (Ganzes Jahr)'}</option>
                     {(isNl ? MONTH_NAMES_NL : MONTH_NAMES_DE).slice(1).map((mName, idx) => (
                       <option key={idx + 1} value={String(idx + 1)}>
-                        {String(idx + 1).padStart(2, '0')} – {mName} 2026
+                        {String(idx + 1).padStart(2, '0')} – {mName} 2027
                       </option>
                     ))}
                   </select>
@@ -342,7 +342,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
                 {/* PDF Download Button */}
                 <a
                   href={pdfDownloadUrl}
-                  download={`Abfallkalender-2026-${selectedDistrict}.pdf`}
+                  download={`Abfallkalender-2027-${selectedDistrict}.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white text-emerald-950 hover:bg-emerald-50 text-xs sm:text-sm font-bold rounded-xl shadow-md transition-all hover:scale-[1.02] cursor-pointer"
@@ -384,7 +384,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 block">
                   {nextUpcoming.isPast
-                    ? (isNl ? `Laatste ophaaldag 2026 in ${selectedDistrict}` : `Letzter Abfuhrtermin 2026 in ${selectedDistrict}`)
+                    ? (isNl ? `Laatste ophaaldag 2027 in ${selectedDistrict}` : `Letzter Abfuhrtermin 2027 in ${selectedDistrict}`)
                     : (isNl ? `Eerstvolgende ophaaldag in ${selectedDistrict}` : `Nächster Abfuhrtermin in ${selectedDistrict}`)}
                 </span>
                 {nextUpcoming.items.map(item => {
@@ -655,12 +655,12 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
               <span>{isNl ? 'Alle dorpen in één bestand nodig?' : 'Alle Ortsteile in einer Datei benötigt?'}</span>
               <a 
                 href={ALL_DISTRICTS_PDF} 
-                download="Abfallkalender-2026-Winterberg-Gesamt.pdf"
+                download="Abfallkalender-2027-Winterberg-Gesamt.pdf"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="font-bold text-[#0F4C2E] dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
               >
-                <span>{isNl ? 'Volledige afvalkalender (12 pagina\'s) downloaden' : 'Gesamtkalender (alle 12 Seiten) als PDF herunterladen'}</span>
+                <span>{isNl ? 'Volledige afvalkalender (alle 15 dorpen) downloaden' : 'Gesamtkalender (alle 15 Ortsteile) als PDF herunterladen'}</span>
                 <ChevronRight className="w-3 h-3" />
               </a>
             </div>
