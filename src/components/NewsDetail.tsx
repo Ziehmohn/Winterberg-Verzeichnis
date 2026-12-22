@@ -199,7 +199,7 @@ function renderInlineFormatted(text: string): React.ReactNode[] {
 }
 
 // Callout Box Component for :::tip, :::info, etc.
-export function CalloutTipBox({ type = 'tip', content }: { key?: React.Key; type?: string; content: string }) {
+export function CalloutTipBox({ type = 'tip', content, onImageClick }: { key?: React.Key; type?: string; content: string; onImageClick?: (src: string, alt: string) => void }) {
   // Strip opening/closing ::: and extract optional title
   let cleanContent = content.replace(/^:::[a-zA-Z0-9_-]*\s*/, '').replace(/:::\s*$/, '').trim();
   let title = '';
@@ -224,14 +224,14 @@ export function CalloutTipBox({ type = 'tip', content }: { key?: React.Key; type
         </h3>
       </div>
       <div className="text-[15.5px] sm:text-[17px] text-[#3F4B42] leading-relaxed">
-        <NewsContentRenderer content={cleanContent} />
+        <NewsContentRenderer content={cleanContent} onImageClick={onImageClick} />
       </div>
     </div>
   );
 }
 
 // Markdown and News Rich Text Renderer
-export function NewsContentRenderer({ content }: { key?: React.Key; content: string }) {
+export function NewsContentRenderer({ content, onImageClick }: { key?: React.Key; content: string; onImageClick?: (src: string, alt: string) => void }) {
   if (!content) return null;
 
   // 1. Extract callout containers (:::tip ... ::: or :::info ... :::) so they don't get broken apart by \n\n
@@ -245,13 +245,14 @@ export function NewsContentRenderer({ content }: { key?: React.Key; content: str
     while ((match = calloutRegex.exec(content)) !== null) {
       const textBefore = content.substring(lastIdx, match.index).trim();
       if (textBefore) {
-        parts.push(<NewsContentRenderer key={`before-${match.index}`} content={textBefore} />);
+        parts.push(<NewsContentRenderer key={`before-${match.index}`} content={textBefore} onImageClick={onImageClick} />);
       }
       parts.push(
         <CalloutTipBox 
           key={`callout-${match.index}`} 
           type={match[1].toLowerCase()} 
           content={match[2]} 
+          onImageClick={onImageClick}
         />
       );
       lastIdx = match.index + match[0].length;
@@ -259,7 +260,7 @@ export function NewsContentRenderer({ content }: { key?: React.Key; content: str
 
     const textAfter = content.substring(lastIdx).trim();
     if (textAfter) {
-      parts.push(<NewsContentRenderer key={`after-${lastIdx}`} content={textAfter} />);
+      parts.push(<NewsContentRenderer key={`after-${lastIdx}`} content={textAfter} onImageClick={onImageClick} />);
     }
 
     return <div className="space-y-6">{parts}</div>;
@@ -287,8 +288,28 @@ export function NewsContentRenderer({ content }: { key?: React.Key; content: str
           const altText = imgMatch[1];
           const src = imgMatch[2];
           return (
-            <div key={index} className="my-8 rounded-2xl overflow-hidden border border-[#EDE8E0] shadow-md bg-[#FAF8F5] max-w-[440px] mx-auto text-center">
-              <img src={src} alt={altText} className="w-full h-auto object-contain mx-auto" />
+            <div
+              key={index}
+              role={onImageClick ? 'button' : undefined}
+              tabIndex={onImageClick ? 0 : undefined}
+              onClick={onImageClick ? () => onImageClick(src, altText) : undefined}
+              onKeyDown={onImageClick ? (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onImageClick(src, altText);
+                }
+              } : undefined}
+              aria-label={onImageClick ? `${altText || 'Bild'} im Vollbild öffnen` : undefined}
+              className={`my-8 rounded-2xl overflow-hidden border border-[#EDE8E0] shadow-md bg-[#FAF8F5] max-w-[680px] mx-auto text-center relative ${onImageClick ? 'cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C2E]' : ''}`}
+            >
+              <div className="relative">
+                <img src={src} alt={altText} className={`w-full h-auto object-contain mx-auto ${onImageClick ? 'transition-transform duration-300 group-hover:scale-[1.015]' : ''}`} />
+                {onImageClick && (
+                  <div className="absolute top-3 right-3 bg-black/55 backdrop-blur-md text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
+                    <Maximize2 size={14} />
+                  </div>
+                )}
+              </div>
               {altText && (
                 <div className="text-center text-xs text-[#5F6B63] py-2 px-3 bg-[#F4F1EA] border-t border-[#EDE8E0]">
                   {altText}
@@ -308,7 +329,7 @@ export function NewsContentRenderer({ content }: { key?: React.Key; content: str
               <div className="pt-6 pb-2">
                 <UnderlinedHeading text={headingText} as="h2" />
               </div>
-              {remainder && <NewsContentRenderer content={remainder} />}
+              {remainder && <NewsContentRenderer content={remainder} onImageClick={onImageClick} />}
             </React.Fragment>
           );
         }
@@ -323,7 +344,7 @@ export function NewsContentRenderer({ content }: { key?: React.Key; content: str
               <div className="pt-4 pb-1">
                 <UnderlinedHeading text={headingText} as="h3" />
               </div>
-              {remainder && <NewsContentRenderer content={remainder} />}
+              {remainder && <NewsContentRenderer content={remainder} onImageClick={onImageClick} />}
             </React.Fragment>
           );
         }
@@ -548,16 +569,16 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
   const { t, lang } = useTranslation();
   const [rawArticle, setRawArticle] = useState<NewsArticle | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isImageFullscreen, setIsImageFullscreen] = useState(false);
+  const [fullscreenImage, setFullscreenImage] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    if (!isImageFullscreen) return;
+    if (!fullscreenImage) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsImageFullscreen(false);
+      if (e.key === 'Escape') setFullscreenImage(null);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isImageFullscreen]);
+  }, [fullscreenImage]);
 
   useEffect(() => {
     const fetchArticle = async () => {
@@ -864,11 +885,11 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
         <div
           role="button"
           tabIndex={0}
-          onClick={() => setIsImageFullscreen(true)}
+          onClick={() => setFullscreenImage({ src: article.imageUrl!, alt: article.title })}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              setIsImageFullscreen(true);
+              setFullscreenImage({ src: article.imageUrl!, alt: article.title });
             }
           }}
           aria-label={lang === 'nl' ? 'Afbeelding op volledig scherm openen' : 'Bild im Vollbild öffnen'}
@@ -1059,7 +1080,10 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
           </div>
         )}
 
-        <NewsContentRenderer content={mainContent} />
+        <NewsContentRenderer
+          content={mainContent}
+          onImageClick={(src, alt) => setFullscreenImage({ src, alt })}
+        />
 
         <div className="mt-8 pt-6 border-t border-[#EDE8E0] flex items-center justify-between flex-wrap gap-3">
           <span className="text-xs text-[#7C8780] font-medium">
@@ -1117,28 +1141,36 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
         </div>
       </div>
 
-      {isImageFullscreen && article.imageUrl && (
+      {fullscreenImage && (
         <div
-          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
-          onClick={() => setIsImageFullscreen(false)}
+          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8 cursor-zoom-out gap-3"
+          onClick={() => setFullscreenImage(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={article.title}
+          aria-label={fullscreenImage.alt || article.title}
         >
           <button
             type="button"
-            onClick={() => setIsImageFullscreen(false)}
+            onClick={() => setFullscreenImage(null)}
             aria-label={lang === 'nl' ? 'Sluiten' : 'Schließen'}
             className="fixed top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors backdrop-blur-md"
           >
             <X size={22} />
           </button>
           <img
-            src={article.imageUrl}
-            alt={article.title}
+            src={fullscreenImage.src}
+            alt={fullscreenImage.alt || article.title}
             onClick={(e) => e.stopPropagation()}
-            className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded-xl shadow-2xl cursor-default"
+            className="max-w-full max-h-[85vh] w-auto h-auto object-contain rounded-xl shadow-2xl cursor-default"
           />
+          {fullscreenImage.alt && (
+            <p
+              onClick={(e) => e.stopPropagation()}
+              className="text-white/90 text-xs sm:text-sm text-center max-w-2xl px-4 cursor-default"
+            >
+              {fullscreenImage.alt}
+            </p>
+          )}
         </div>
       )}
     </div>

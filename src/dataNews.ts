@@ -2,6 +2,128 @@ import { NewsArticle } from './types';
 
 export const initialNews: NewsArticle[] = [
   {
+    id: "bobbahnrun-2027-winterberg-anmeldung-geoeffnet",
+    slug: "bobbahnrun-2027-winterberg-anmeldung-geoeffnet",
+    slug_nl: "bobbahnrun-2027-winterberg-inschrijving-geopend",
+    title: "BobbahnRun 2027 in Winterberg: Anmeldung gestartet",
+    title_nl: "BobbahnRun 2027 in Winterberg: inschrijving geopend",
+    author: "Winterberg-Verzeichnis Redaktion",
+    businessId: "veltins-eisarena",
+    businessName: "VELTINS-EisArena",
+    imageUrl: "/news-bobbahnrun-laeufer-bobbahn-dietmar-reker.jpg",
+    imagePosition: "50% 25%",
+    imageCredit: "Foto: Sportfotograf Dietmar Reker",
+    isAiGenerated: false,
+    status: "approved",
+    category: "freizeit",
+    category_nl: "sport-en-vrije-tijd",
+    date: "2026-12-22T17:32:00.000Z",
+    content: `Am Samstag, den **3. Juli 2027**, findet in der **VELTINS-EisArena in Winterberg** der nächste **BobbahnRun** statt. Die Anmeldung ist ab sofort geöffnet.
+
+Im Winter fahren hier Bob-, Skeleton- und Rodelathleten mit bis zu 140 km/h talwärts. Anfang Juli geht es zu Fuß in die andere Richtung.
+
+![BobbahnRun 2027 am 3. Juli in Winterberg (Grafik: BobbahnRun / VELTINS-EisArena)](/news-bobbahnrun-2027-grafik.jpg)
+
+## LAC Veltins Hochsauerland erstmals Ausrichter
+
+Neu für 2027: Erstmals übernimmt der **LAC Veltins Hochsauerland e.V.** die Ausrichtung. Der Verein organisiert den Lauf gemeinsam mit der **VELTINS-EisArena**.
+
+![Starterfeld beim BobbahnRun in Winterberg (Foto: Sportfotograf Dietmar Reker)](/news-bobbahnrun-startfeld-dietmar-reker.jpg)
+
+## Mehr als 5 Kilometer Naturstrecke und 1,6 Kilometer Bobbahn
+
+Gestartet wird auf dem Parkplatz. Von dort führt die Strecke über den **Erlebnisberg Kappe** durch Wald und Wiesen. Nach etwas mehr als **5 Kilometern** beginnt in der **VELTINS-EisArena** der letzte Abschnitt: **1,6 Kilometer** auf Beton durch den Kanal bergauf.
+
+Auf diesem Teilstück liegen **15 Steilkurven**, Steigungen von **bis zu 15 Prozent** und rund **120 Höhenmeter**. Über die gesamte Strecke kommen laut Höhenprofil **356 Meter bergauf** und **355 Meter bergab** zusammen.
+
+![Streckenverlauf des BobbahnRun rund um den Erlebnisberg Kappe (Grafik: BobbahnRun)](/news-bobbahnrun-2027-strecke.jpg)
+
+![Höhenprofil BobbahnRun: 356 m bergauf, 355 m bergab](/news-bobbahnrun-2027-hoehenprofil.png)
+
+## Zuschauer, Verpflegung und Siegerehrung
+
+Zuschauer sind an der Strecke willkommen, vor allem am Anstieg durch die Bobbahn. Während und nach dem Rennen läuft ein Rahmenprogramm. Ein Foodtruck bietet unter anderem Currywurst, Pommes und Mayo an, dazu werden Kaltgetränke ausgeschenkt.
+
+Bei der Siegerehrung werden neben den Gesamtsiegerinnen und -siegern weitere Wertungen ausgezeichnet.
+
+## Fakten im Überblick
+
+* **Termin:** Samstag, 3. Juli 2027
+* **Ort:** VELTINS-EisArena / Erlebnisberg Kappe, Winterberg
+* **Ausrichter:** LAC Veltins Hochsauerland e.V. gemeinsam mit der VELTINS-EisArena
+* **Strecke:** über 5 km rund um den Erlebnisberg Kappe + 1,6 km Bobbahn (15 Steilkurven, bis zu 15 % Steigung, ca. 120 Höhenmeter im Schlussabschnitt; gesamt 356 m bergauf / 355 m bergab)
+* **Teilnahme:** ab Geburtsdatum **01.07.2011**
+* **Vor Ort:** Rahmenprogramm, Kaltgetränke, Foodtruck (Currywurst, Pommes, Mayo), Siegerehrung
+
+:::tip
+### Anmeldung
+Die Anmeldung läuft online über [reg.mikatiming.com/bobbahn-run/2027](https://reg.mikatiming.com/bobbahn-run/2027).
+:::
+
+*Bildnachweis: Titel- und Startfoto: **Sportfotograf Dietmar Reker**; Eventgrafik und Streckenkarte: BobbahnRun / VELTINS-EisArena.*
+
+:::contact
+### VELTINS-EisArena Winterberg – Kontakt & Infos
+* **Adresse:** Kapperundweg, 59955 Winterberg
+* **Telefon:** 02981 92600
+* **E-Mail:** info@VELTINS-EisArena.de
+* **Website:** [www.veltins-eisarena.de](https://www.veltins-eisarena.de)
+* **Anmeldung:** [reg.mikatiming.com/bobbahn-run/2027](https://reg.mikatiming.com/bobbahn-run/2027)
+:::`,
+    content_nl: `Op zaterdag **3 juli 2027** vindt in de **VELTINS-EisArena in Winterberg** de volgende editie van de **BobbahnRun** plaats. De inschrijving is per direct geopend.
+
+In de winter gaan hier bob-, skeleton- en rodelatleten met snelheden tot 140 km/u naar beneden. Begin juli lopen de deelnemers te voet de andere kant op.
+
+![BobbahnRun 2027 op 3 juli in Winterberg (Afbeelding: BobbahnRun / VELTINS-EisArena)](/news-bobbahnrun-2027-grafik.jpg)
+
+## LAC Veltins Hochsauerland voor het eerst organisator
+
+Nieuw in 2027: **LAC Veltins Hochsauerland e.V.** neemt voor het eerst de organisatie op zich. De vereniging organiseert de loop samen met de **VELTINS-EisArena**.
+
+![Deelnemersveld bij de start van de BobbahnRun in Winterberg (Foto: Sportfotograf Dietmar Reker)](/news-bobbahnrun-startfeld-dietmar-reker.jpg)
+
+## Ruim 5 kilometer natuurparcours en 1,6 kilometer bobsleebaan
+
+De start is op de parkeerplaats. Daarna loopt de route door bos en weiden over de **Erlebnisberg Kappe**. Na iets meer dan **5 kilometer** begint in de **VELTINS-EisArena** het laatste deel: **1,6 kilometer** over beton omhoog door de bobsleebaan.
+
+Op dit gedeelte liggen **15 steile bochten**, hellingen **tot 15 procent** en ongeveer **120 hoogtemeters**. Volgens het hoogteprofiel telt de totale route **356 meter stijgen** en **355 meter dalen**.
+
+![Parcours van de BobbahnRun rond de Erlebnisberg Kappe (Afbeelding: BobbahnRun)](/news-bobbahnrun-2027-strecke.jpg)
+
+![Hoogteprofiel BobbahnRun: 356 m omhoog, 355 m omlaag](/news-bobbahnrun-2027-hoehenprofil.png)
+
+## Toeschouwers, horeca en prijsuitreiking
+
+Toeschouwers zijn langs het parcours welkom, vooral bij de klim door de bobsleebaan. Tijdens en na de wedstrijd is er een randprogramma. Een foodtruck verkoopt onder meer currywurst, friet en mayonaise, daarnaast zijn er koele dranken.
+
+Bij de prijsuitreiking worden naast de overall-winnaars ook andere klassementen onderscheiden.
+
+## Belangrijkste feiten op een rij
+
+* **Datum:** Zaterdag 3 juli 2027
+* **Locatie:** VELTINS-EisArena / Erlebnisberg Kappe, Winterberg
+* **Organisatie:** LAC Veltins Hochsauerland e.V. samen met de VELTINS-EisArena
+* **Parcours:** ruim 5 km rond de Erlebnisberg Kappe + 1,6 km bobsleebaan (15 steile bochten, tot 15 % stijging, ca. 120 hoogtemeters in het slotstuk; totaal 356 m omhoog / 355 m omlaag)
+* **Deelname:** vanaf geboortedatum **01-07-2011**
+* **Ter plaatse:** randprogramma, koele dranken, foodtruck (currywurst, friet, mayonaise), prijsuitreiking
+
+:::tip
+### Inschrijven
+Inschrijven kan online via [reg.mikatiming.com/bobbahn-run/2027](https://reg.mikatiming.com/bobbahn-run/2027).
+:::
+
+*Bronvermelding beelden: Hoofd- en startfoto: **Sportfotograf Dietmar Reker**; evenementgrafiek en routekaart: BobbahnRun / VELTINS-EisArena.*
+
+:::contact
+### VELTINS-EisArena Winterberg – Contact & info
+* **Adres:** Kapperundweg, 59955 Winterberg
+* **Telefoon:** 02981 92600
+* **E-mail:** info@VELTINS-EisArena.de
+* **Website:** [www.veltins-eisarena.de](https://www.veltins-eisarena.de)
+* **Inschrijven:** [reg.mikatiming.com/bobbahn-run/2027](https://reg.mikatiming.com/bobbahn-run/2027)
+:::`,
+  },
+  {
     id: "der-kleine-lord-musical-gsg-winterberg-2026",
     slug: "der-kleine-lord-musical-gsg-winterberg-2026",
     slug_nl: "der-kleine-lord-musical-gsg-winterberg-2026",
