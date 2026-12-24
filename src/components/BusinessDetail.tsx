@@ -355,7 +355,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
             <a
               href={categoryUrl}
               onClick={handleCategoryClick}
-              className="bg-white/10 hover:bg-white/20 hover:text-white active:bg-white/25 text-white rounded px-2.5 py-1 text-[13px] transition-colors inline-flex items-center no-underline cursor-pointer"
+              className="bg-white/10 hover:bg-white/20 hover:text-white active:bg-white/25 text-white rounded px-2.5 py-1 text-[14.5px] transition-colors inline-flex items-center no-underline cursor-pointer"
               title={lang === 'nl' ? `Alle bedrijven in ${t(business.category)} bekijken` : `Alle Betriebe in ${t(business.category)} anzeigen`}
             >
               {t(business.category)}
@@ -364,7 +364,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
               <a
                 href={subcategoryUrl}
                 onClick={handleSubcategoryClick}
-                className="bg-white/10 hover:bg-white/20 hover:text-white active:bg-white/25 text-white rounded px-2.5 py-1 text-[13px] transition-colors inline-flex items-center no-underline cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 hover:text-white active:bg-white/25 text-white rounded px-2.5 py-1 text-[14.5px] transition-colors inline-flex items-center no-underline cursor-pointer"
                 title={lang === 'nl' ? `Alle bedrijven in ${t(business.subcategory)} bekijken` : `Alle Betriebe in ${t(business.subcategory)} anzeigen`}
               >
                 {t(business.subcategory)}
@@ -388,7 +388,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                       window.location.href = acUrl;
                     }
                   }}
-                  className="bg-white/10 hover:bg-white/20 hover:text-white active:bg-white/25 text-white rounded px-2.5 py-1 text-[13px] transition-colors inline-flex items-center no-underline cursor-pointer"
+                  className="bg-white/10 hover:bg-white/20 hover:text-white active:bg-white/25 text-white rounded px-2.5 py-1 text-[14.5px] transition-colors inline-flex items-center no-underline cursor-pointer"
                   title={lang === 'nl' ? `Alle bedrijven in ${t(ac.subcategory || ac.category)} bekijken` : `Alle Betriebe in ${t(ac.subcategory || ac.category)} anzeigen`}
                 >
                   {t(ac.subcategory || ac.category)}
@@ -396,10 +396,10 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
               );
             })}
             {business.isPremium && (
-              <span className="bg-[#F2761B] rounded px-2.5 py-1 text-[13px] font-semibold">Premium</span>
+              <span className="bg-[#F2761B] rounded px-2.5 py-1 text-[14.5px] font-semibold">Premium</span>
             )}
             {!business.isPremium && isClaimed && (
-              <span className="bg-emerald-500/20 border border-emerald-300/35 text-emerald-50 rounded px-2.5 py-1 text-[13px] font-semibold inline-flex items-center gap-1.5">
+              <span className="bg-emerald-500/20 border border-emerald-300/35 text-emerald-50 rounded px-2.5 py-1 text-[14.5px] font-semibold inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
                 <span>{lang === 'nl' ? 'Door eigenaar geverifieerd' : 'Vom Inhaber verifiziert'}</span>
               </span>
@@ -426,7 +426,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                   setInfoModalTopic('verified');
                   setIsInfoModalOpen(true);
                 }}
-                className="bg-white/10 hover:bg-white/20 transition-colors rounded px-2.5 py-1 text-[13px] inline-flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                className="bg-white/10 hover:bg-white/20 transition-colors rounded px-2.5 py-1 text-[14.5px] inline-flex items-center gap-1.5 cursor-pointer shadow-2xs"
                 title="Was bedeutet 'Verifiziert'? Hier klicken für Details"
               >
                 <span>{lang === 'nl' ? '✓ Geverifieerd' : '✓ Verifiziert'}</span>
@@ -434,7 +434,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
               </button>
             )}
             {openState && (
-              <span className={`rounded px-2.5 py-1 text-[13px] font-semibold ${openState.isOpen ? 'bg-[#E8F1EB] text-[#0F4C2E]' : 'bg-[#FFF1E4] text-[#D65F0C]'}`}>
+              <span className={`rounded px-2.5 py-1 text-[14.5px] font-semibold ${openState.isOpen ? 'bg-[#E8F1EB] text-[#0F4C2E]' : 'bg-[#FFF1E4] text-[#D65F0C]'}`}>
                 {openState.text}
               </span>
             )}
@@ -474,7 +474,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                   e.preventDefault();
                   document.getElementById('bewertungen')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1 rounded-md text-[13.5px] font-semibold transition-colors cursor-pointer text-white"
+                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1 rounded-md text-[14.5px] font-semibold transition-colors cursor-pointer text-white"
               >
                 <Star className="w-4 h-4 text-amber-300 fill-amber-300" />
                 <span>{lang === 'nl' ? 'Geef de eerste beoordeling' : 'Gebe die erste Bewertung ab'}</span>
@@ -491,9 +491,9 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                 {reviewUsps.map((usp, idx) => (
                   <span 
                     key={idx} 
-                    className="bg-white/20 backdrop-blur-xs text-white rounded-full px-3 py-0.5 text-[13px] font-semibold border border-white/25 flex items-center gap-1.5 shadow-xs"
+                    className="bg-white/20 text-white rounded-sm px-3 py-0.5 text-[14.5px] font-semibold border border-white/25 flex items-center gap-1.5 shadow-xs"
                   >
-                    <span className="text-[#F2761B] text-[12px] font-bold">✓</span>
+                    <span className="text-[#F2761B] text-[14px] font-bold">✓</span>
                     {usp}
                   </span>
                 ))}
@@ -506,7 +506,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
               {business.featureBadges.map((badge, bIdx) => (
                 <span 
                   key={bIdx}
-                  className="bg-white/15 backdrop-blur-xs text-white rounded-full px-3 py-1 text-[13px] font-medium border border-white/20 flex items-center gap-1.5 shadow-2xs"
+                  className="bg-white/15 text-white rounded-sm px-3 py-1 text-[14.5px] font-medium border border-white/20 flex items-center gap-1.5 shadow-2xs"
                 >
                   {badge}
                 </span>
@@ -521,12 +521,12 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
         />
       </div>
 
-      <div className="max-w-[1000px] mx-auto px-4 sm:px-6 py-[24px] sm:py-[40px] grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-[20px] sm:gap-[26px] items-start">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-[28px] sm:py-[44px] grid grid-cols-1 lg:grid-cols-[1fr_330px] gap-[24px] sm:gap-[36px] items-start">
         {/* Mobile Logo: Directly under header, above text section (Premium only) */}
         {business.isPremium && business.logoUrl && (
           <div className="block lg:hidden w-full">
             <div 
-              className="bg-white border border-[#EDE8E0] rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(27,33,29,0.06)] h-32 sm:h-40 w-full flex items-center justify-center p-4 transition-colors"
+              className="bg-white border border-[#E2DDD3] overflow-hidden h-32 sm:h-40 w-full flex items-center justify-center p-4"
               style={{ backgroundColor: business.logoBgColor || '#ffffff' }}
             >
               <img 
@@ -538,7 +538,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
           </div>
         )}
 
-        <div className="bg-white border border-[#EDE8E0] rounded-lg p-5 sm:p-7 shadow-[0_10px_30px_rgba(27,33,29,0.06)]">
+        <div className="bg-white border border-[#E2DDD3] p-5 sm:p-8">
           <h2 className="font-display text-[22px] font-semibold mb-3">{lang === 'nl' ? 'Over het bedrijf' : 'Über das Unternehmen'}</h2>
           <p className="text-[16.5px] leading-[1.7] text-[#4A544D] mb-6 whitespace-pre-wrap">{localized.description}</p>
           
@@ -561,7 +561,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                     <button
                       type="button"
                       onClick={() => setActiveGalleryTab('all')}
-                      className={`text-xs px-3 py-1 rounded-full font-medium transition-colors cursor-pointer ${
+                      className={`text-xs px-3 py-1 rounded-sm font-medium transition-colors cursor-pointer ${
                         activeGalleryTab === 'all'
                           ? 'bg-[#0F4C2E] text-white shadow-xs'
                           : 'bg-[#FAF8F5] text-[#5F6B63] hover:bg-[#E8F1EB] hover:text-[#0F4C2E] border border-[#EDE8E0]'
@@ -574,7 +574,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                         key={cat.id}
                         type="button"
                         onClick={() => setActiveGalleryTab(cat.id)}
-                        className={`text-xs px-3 py-1 rounded-full font-medium transition-colors cursor-pointer ${
+                        className={`text-xs px-3 py-1 rounded-sm font-medium transition-colors cursor-pointer ${
                           activeGalleryTab === cat.id
                             ? 'bg-[#0F4C2E] text-white shadow-xs'
                             : 'bg-[#FAF8F5] text-[#5F6B63] hover:bg-[#E8F1EB] hover:text-[#0F4C2E] border border-[#EDE8E0]'
@@ -609,11 +609,11 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                         <span className="text-white text-xs font-semibold truncate drop-shadow">
                           {titleText || altText}
                         </span>
-                        <span className="text-white/80 text-[11px] truncate">
+                        <span className="text-white/80 text-[14.5px] truncate">
                           {img.categoryName}
                         </span>
                       </div>
-                      <div className="absolute top-2 left-2 bg-black/40 backdrop-blur-xs text-white text-[10px] font-medium px-2 py-0.5 rounded shadow-xs opacity-90">
+                      <div className="absolute top-2 left-2 bg-black/40 text-white text-[14px] font-medium px-2 py-0.5 rounded shadow-xs opacity-90">
                         {img.categoryName}
                       </div>
                     </div>
@@ -625,14 +625,14 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
 
           {/* E-Commerce & Onlineshop Showcase (Premium) */}
           {business.isPremium && business.hasShop && business.shopUrl && shopHref && (
-            <div className="mb-[34px] bg-gradient-to-br from-[#FAF8F5] via-[#F4F9F6] to-[#EBF4EE] border border-[#CDE3D5] rounded-2xl p-5 md:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="mb-[34px] bg-gradient-to-br from-[#FAF8F5] via-[#F4F9F6] to-[#EBF4EE] border border-[#CDE3D5] rounded-sm p-5 md:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-start sm:items-center gap-4 min-w-0">
                 <div className="w-12 h-12 rounded-xl bg-[#0F4C2E] text-white flex items-center justify-center shrink-0 shadow-sm">
                   <ShoppingBag className="w-6 h-6 text-[#F2761B]" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F4C2E] bg-white border border-[#0F4C2E]/20 px-2.5 py-0.5 rounded-full shadow-2xs">
+                    <span className="text-[14.5px] font-bold uppercase tracking-wider text-[#0F4C2E] bg-white border border-[#0F4C2E]/20 px-2.5 py-0.5 rounded-sm shadow-2xs">
                       {t('officialOnlineShop')}
                     </span>
                   </div>
@@ -662,7 +662,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
               <div className="flex items-center justify-between mb-3.5">
                 <h2 className="font-display text-[22px] font-semibold">{lang === 'nl' ? 'Diensten & Services' : 'Leistungen & Services'}</h2>
                 {!business.isPremium && localized.services.length > 3 && (
-                  <span className="text-[12px] text-[#5F6B63] bg-[#FAF8F5] border border-[#EDE8E0] px-2.5 py-0.5 rounded">
+                  <span className="text-[14px] text-[#5F6B63] bg-[#FAF8F5] border border-[#EDE8E0] px-2.5 py-0.5 rounded">
                     {lang === 'nl' ? '3 van ' + localized.services.length + ' getoond (Basis)' : '3 von ' + localized.services.length + ' angezeigt (Basis)'}
                   </span>
                 )}
@@ -680,7 +680,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
               <div className="flex items-center justify-between mb-3.5">
                 <h2 className="font-display text-[22px] font-semibold">{lang === 'nl' ? 'Producten & Aanbod' : 'Produkte & Angebote'}</h2>
                 {!business.isPremium && localized.products.length > 3 && (
-                  <span className="text-[12px] text-[#5F6B63] bg-[#FAF8F5] border border-[#EDE8E0] px-2.5 py-0.5 rounded">
+                  <span className="text-[14px] text-[#5F6B63] bg-[#FAF8F5] border border-[#EDE8E0] px-2.5 py-0.5 rounded">
                     {lang === 'nl' ? '3 van ' + localized.products.length + ' getoond (Basis)' : '3 von ' + localized.products.length + ' angezeigt (Basis)'}
                   </span>
                 )}
@@ -764,7 +764,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                           <FileText className="w-5 h-5" />
                         </div>
                         <div className="min-w-0">
-                          <span className="inline-block text-[11px] font-bold text-[#0F4C2E] uppercase tracking-wider mb-0.5">
+                          <span className="inline-block text-[14.5px] font-bold text-[#0F4C2E] uppercase tracking-wider mb-0.5">
                             {typeLabel}
                           </span>
                           <h3 className="font-semibold text-[15px] text-[#1B211D] group-hover:text-[#0F4C2E] transition-colors line-clamp-1">
@@ -890,22 +890,22 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                           <div className="flex flex-wrap items-center gap-2 mb-1.5">
                             {group.isRecurring ? (
                               <>
-                                <span className="text-[12px] text-[#0F4C2E] font-bold bg-emerald-50 px-2.5 py-0.5 rounded flex items-center gap-1 border border-emerald-200">
+                                <span className="text-[14px] text-[#0F4C2E] font-bold bg-emerald-50 px-2.5 py-0.5 rounded flex items-center gap-1 border border-emerald-200">
                                   <Repeat className="w-3.5 h-3.5 text-[#0F4C2E]" />
                                   {group.recurrenceLabel || (lang === 'nl' ? 'Regelmatig' : 'Regelmäßig')}
                                 </span>
-                                <span className="text-[11px] text-[#4A544D] bg-[#F5F2EB] px-2 py-0.5 rounded flex items-center gap-1 border border-[#E7E2DA]">
+                                <span className="text-[14.5px] text-[#4A544D] bg-[#F5F2EB] px-2 py-0.5 rounded flex items-center gap-1 border border-[#E7E2DA]">
                                   <Calendar className="w-3 h-3 text-[#0F4C2E]" />
                                   {lang === 'nl' ? 'Volgende:' : 'Nächster Termin:'} {date}
                                 </span>
                               </>
                             ) : (
-                              <span className="text-[12px] text-[#0F4C2E] font-bold bg-emerald-50 px-2.5 py-0.5 rounded flex items-center gap-1 border border-emerald-100">
+                              <span className="text-[14px] text-[#0F4C2E] font-bold bg-emerald-50 px-2.5 py-0.5 rounded flex items-center gap-1 border border-emerald-100">
                                 <Calendar className="w-3.5 h-3.5" />
                                 {date}
                               </span>
                             )}
-                            <span className="bg-purple-100 text-purple-800 rounded-full px-2.5 py-0.5 text-[11px] font-semibold">
+                            <span className="bg-purple-100 text-purple-800 rounded-sm px-2.5 py-0.5 text-[14.5px] font-semibold">
                               {ev.category}
                             </span>
                           </div>
@@ -935,7 +935,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                           )}
                           
                           {description && (
-                            <p className="mt-2 text-[13.5px] text-[#4A544D] leading-[1.6] line-clamp-3">
+                            <p className="mt-2 text-[14.5px] text-[#4A544D] leading-[1.6] line-clamp-3">
                               {description}
                             </p>
                           )}
@@ -966,7 +966,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
 
                               {isExpanded && (
                                 <div className="mt-2.5 pt-2 border-t border-[#EDE8E0]/60">
-                                  <div className="text-[11px] font-bold text-[#8A958E] uppercase tracking-wider mb-2">
+                                  <div className="text-[14.5px] font-bold text-[#8A958E] uppercase tracking-wider mb-2">
                                     {lang === 'nl' ? 'Geplande datums:' : 'Geplante Termine:'}
                                   </div>
                                   <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto pr-1">
@@ -978,7 +978,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                                       return (
                                         <span
                                           key={item.id || idx}
-                                          className={`text-[11px] px-2 py-1 rounded-md border font-medium ${
+                                          className={`text-[14.5px] px-2 py-1 rounded-md border font-medium ${
                                             isNext 
                                               ? 'bg-emerald-100/70 border-emerald-300 text-emerald-900 font-bold' 
                                               : 'bg-white border-[#EDE8E0] text-[#5F6B63]'
@@ -1029,11 +1029,11 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                       </div>
                       <div className="flex items-center gap-2">
                         {j.source && (
-                          <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 border border-gray-200">
+                          <span className="text-[14.5px] font-medium px-2 py-0.5 rounded-sm bg-gray-100 text-gray-600 border border-gray-200">
                             {j.source}
                           </span>
                         )}
-                        <span className="bg-[#FFF1E4] text-[#D65F0C] rounded-full px-2.5 py-0.5 text-[12px] font-semibold">{j.type}</span>
+                        <span className="bg-[#FFF1E4] text-[#D65F0C] rounded-sm px-2.5 py-0.5 text-[14px] font-semibold">{j.type}</span>
                       </div>
                     </div>
                     <p className="mt-2 text-[14px] text-[#4A544D] leading-[1.55]">{j.description}</p>
@@ -1072,7 +1072,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="font-semibold text-[15px] text-[#1B211D]">{author}</span>
                             {r.source === 'google' && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                              <span className="inline-flex items-center gap-1 text-[14.5px] font-medium px-2 py-0.5 rounded-sm bg-blue-50 text-blue-700 border border-blue-200">
                                 <svg className="w-3 h-3" viewBox="0 0 24 24">
                                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                                   <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -1083,18 +1083,18 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                               </span>
                             )}
                             {r.source === 'provenexpert' && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                              <span className="inline-flex items-center gap-1 text-[14.5px] font-medium px-2 py-0.5 rounded-sm bg-amber-50 text-amber-800 border border-amber-200">
                                 ProvenExpert
                               </span>
                             )}
                             {r.source && r.source !== 'google' && r.source !== 'provenexpert' && r.source !== 'internal' && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 border border-gray-200">
+                              <span className="inline-flex items-center gap-1 text-[14.5px] font-medium px-2 py-0.5 rounded-sm bg-gray-100 text-gray-700 border border-gray-200">
                                 {r.source}
                               </span>
                             )}
                           </div>
                           {r.date && (
-                            <div className="text-[11.5px] text-[#8A928B]">
+                            <div className="text-[14.5px] text-[#8A928B]">
                               {new Date(r.date).toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'de-DE', { year: 'numeric', month: 'short', day: 'numeric' })}
                             </div>
                           )}
@@ -1149,7 +1149,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
           </div>
 
           {/* Transparenzhinweis zu Bewertungen (EU-Omnibus / § 5b UWG) */}
-          <div className="mt-3 p-3.5 rounded-lg bg-[#FAF8F5] border border-[#EDE8E0] text-[12px] leading-relaxed text-[#7A837C] flex items-start gap-2.5">
+          <div className="mt-3 p-3.5 rounded-lg bg-[#FAF8F5] border border-[#EDE8E0] text-[14px] leading-relaxed text-[#7A837C] flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-[#8A928B] shrink-0 mt-0.5" />
             <p className="m-0">
               {t("reviewsTransparencyNote")}
@@ -1183,7 +1183,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                         />
                       )}
                       <div className="p-4">
-                        <div className="text-[11.5px] text-[#8A928B] mb-2">
+                        <div className="text-[14.5px] text-[#8A928B] mb-2">
                           {new Date(article.publishedAt).toLocaleDateString(lang === 'nl' ? 'nl-NL' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}
                         </div>
                         <h3 className="font-display text-[17px] font-semibold text-[#1B211D] mb-2 group-hover:text-[#0F4C2E] transition-colors leading-snug">
@@ -1197,7 +1197,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                             href={article.externalLink.startsWith('http') ? article.externalLink : `https://${article.externalLink}`}
                             target="_blank"
                             rel={business.isPremium ? "noopener noreferrer" : "nofollow noopener noreferrer"}
-                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0F4C2E] hover:text-[#F2761B] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#0F4C2E] hover:text-[#F2761B] transition-colors"
                           >
                             {lang === 'nl' ? 'Meer lezen' : 'Mehr lesen'}
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -1218,7 +1218,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
           {/* Dedicated Logo Card (Desktop only, as mobile displays it above text - Premium only) */}
           {business.isPremium && business.logoUrl && (
             <div 
-              className="hidden lg:flex border border-[#EDE8E0] rounded-lg overflow-hidden shadow-[0_10px_30px_rgba(27,33,29,0.06)] h-36 sm:h-44 w-full items-center justify-center p-3 sm:p-4 transition-colors"
+              className="hidden lg:flex border border-[#EDE8E0] rounded-lg overflow-hidden h-36 sm:h-44 w-full items-center justify-center p-3 sm:p-4 transition-colors"
               style={{ backgroundColor: business.logoBgColor || '#ffffff' }}
             >
               <img 
@@ -1229,7 +1229,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
             </div>
           )}
 
-          <div className="bg-white border border-[#EDE8E0] rounded-lg p-6 shadow-[0_10px_30px_rgba(27,33,29,0.06)] flex flex-col gap-3">
+          <div className="bg-white border border-[#EDE8E0] rounded-lg p-6 flex flex-col gap-3">
             <div className="flex justify-between items-start mb-1">
               <div className="font-display text-[18px] font-semibold mt-1">{t("contact")}</div>
               {(!business.isPremium || !business.logoUrl) && (
@@ -1261,7 +1261,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                   </div>
                 )}
                 <div className="flex-1 min-w-0 p-3 flex flex-col justify-center">
-                  <div className="text-[10px] font-bold text-[#F2761B] uppercase tracking-wider flex items-center gap-1 mb-0.5 whitespace-nowrap">
+                  <div className="text-[14px] font-bold text-[#F2761B] uppercase tracking-wider flex items-center gap-1 mb-0.5 whitespace-nowrap">
                     <User className="w-3 h-3 shrink-0" />
                     <span>{lang === 'nl' ? 'Uw contactpersoon' : 'Ihr Ansprechpartner'}</span>
                   </div>
@@ -1308,7 +1308,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                 rel={business.customCta.url.startsWith('http') ? (business.isPremium ? 'noopener noreferrer' : 'nofollow noopener noreferrer') : undefined}
                 className={`w-full flex items-center justify-center gap-2 rounded-md py-3 px-4 text-[15px] font-bold shadow-sm transition-all duration-200 hover:scale-[1.02] text-center cursor-pointer ${
                   business.customCta.type === 'emergency'
-                    ? 'bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-red-500/20 animate-pulse'
+                    ? 'bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-red-500/20'
                     : business.customCta.type === 'table'
                     ? 'bg-[#D65F0C] hover:bg-[#B94F08] text-white shadow-orange-500/20'
                     : 'bg-[#0F4C2E] hover:bg-[#06301C] text-white shadow-emerald-900/20'
@@ -1381,7 +1381,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
           )}
           {/* Map for all businesses */}
           <Suspense fallback={
-            <div className="w-full h-[200px] bg-[#F0EDE7] rounded-lg flex items-center justify-center border border-[#EDE8E0] animate-pulse">
+            <div className="w-full h-[200px] bg-[#F0EDE7] rounded-lg flex items-center justify-center border border-[#EDE8E0]">
               <MapPin className="w-6 h-6 text-[#C5BFAF]" />
             </div>
           }>
@@ -1436,7 +1436,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
           {!isClaimed ? (
             <div className="mt-4 pt-4 border-t border-[#EDE8E0]">
               <div className="font-semibold text-[15px] mb-1">{t("isThisYourBusiness")}</div>
-              <p className="text-[13px] text-[#5F6B63] mb-3">{t("claimProfileDesc")}</p>
+              <p className="text-[14.5px] text-[#5F6B63] mb-3">{t("claimProfileDesc")}</p>
               <button 
                 type="button"
                 onClick={() => {
@@ -1456,10 +1456,10 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
               <div className="bg-[#F4F9F5] border border-[#C5DFCE] rounded-lg p-3.5 flex items-start gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#0F4C2E] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold text-[13.5px] text-[#0F4C2E] leading-snug">
+                  <div className="font-bold text-[14.5px] text-[#0F4C2E] leading-snug">
                     {lang === 'nl' ? 'Door eigenaar geclaimd' : 'Vom Inhaber beansprucht'}
                   </div>
-                  <p className="text-[12px] text-[#4A544D] mt-1 mb-0 leading-relaxed">
+                  <p className="text-[14px] text-[#4A544D] mt-1 mb-0 leading-relaxed">
                     {lang === 'nl'
                       ? 'Dit bedrijfsprofiel is al overgenomen en wordt beheerd door de eigenaar.'
                       : 'Dieses Unternehmensprofil wurde bereits übernommen und wird vom Inhaber verwaltet.'}
@@ -1473,7 +1473,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
             {!isReportingError && !reportSuccess && (
               <button 
                 onClick={() => setIsReportingError(true)}
-                className="w-full bg-transparent border-none text-[#5F6B63] hover:text-[#0F4C2E] underline text-[13px] cursor-pointer text-center"
+                className="w-full bg-transparent border-none text-[#5F6B63] hover:text-[#0F4C2E] underline text-[14.5px] cursor-pointer text-center"
               >
                 {lang === 'nl' ? 'Fout ontdekt?' : 'Fehler gefunden?'}
               </button>
@@ -1485,19 +1485,19 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                   value={errorReportText}
                   onChange={(e) => setErrorReportText(e.target.value)}
                   placeholder={lang === 'nl' ? 'Wat klopt er niet?' : 'Was ist nicht korrekt?'}
-                  className="w-full border border-[#E7E2DA] rounded-md p-3 text-[13px] bg-[#FAF8F5] focus:outline-none focus:border-[#0F4C2E] min-h-[80px]"
+                  className="w-full border border-[#E7E2DA] rounded-md p-3 text-[14.5px] bg-[#FAF8F5] focus:outline-none focus:border-[#0F4C2E] min-h-[80px]"
                 />
                 <div className="flex gap-2">
                   <button 
                     onClick={() => { setIsReportingError(false); setErrorReportText(''); }}
-                    className="flex-1 bg-white border border-[#E7E2DA] rounded-md py-2 text-[13px] font-semibold cursor-pointer hover:bg-[#FAF8F5]"
+                    className="flex-1 bg-white border border-[#E7E2DA] rounded-md py-2 text-[14.5px] font-semibold cursor-pointer hover:bg-[#FAF8F5]"
                   >
                     {lang === 'nl' ? 'Annuleren' : 'Abbrechen'}
                   </button>
                   <button 
                     onClick={handleReportError}
                     disabled={isSubmittingReport || !errorReportText.trim()}
-                    className="flex-1 bg-[#0F4C2E] text-white border-none rounded-md py-2 text-[13px] font-semibold cursor-pointer hover:bg-[#06301C] disabled:opacity-50"
+                    className="flex-1 bg-[#0F4C2E] text-white border-none rounded-md py-2 text-[14.5px] font-semibold cursor-pointer hover:bg-[#06301C] disabled:opacity-50"
                   >
                     {isSubmittingReport ? (lang === 'nl' ? 'Verzenden...' : 'Sendet...') : (lang === 'nl' ? 'Versturen' : 'Senden')}
                   </button>
@@ -1506,7 +1506,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
             )}
             
             {reportSuccess && (
-              <div className="text-center text-emerald-600 text-[13px] font-semibold py-2">
+              <div className="text-center text-emerald-600 text-[14.5px] font-semibold py-2">
                 {lang === 'nl' ? 'Hartelijk dank! Wij controleren het.' : 'Vielen Dank! Wir prüfen das.'}
               </div>
             )}
@@ -1534,7 +1534,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                   const basePath = getBusinessPath(b, lang);
                   const url = typeof window !== 'undefined' ? `${window.location.origin}${basePath}` : basePath;
                   window.location.href = url;
-                }} className="bg-white border border-[#EDE8E0] rounded-lg p-5 cursor-pointer shadow-[0_2px_10px_rgba(27,33,29,0.04)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(27,33,29,0.10)] transition-all">
+                }} className="bg-white border border-[#EDE8E0] rounded-lg p-5 cursor-pointer hover: transition-all">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-[12px] min-w-0">
                       {(b.isPremium && b.logoUrl) ? (
@@ -1550,11 +1550,11 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                       )}
                       <div className="min-w-0">
                         <div className="font-display text-[16.5px] font-semibold truncate">{b.name}</div>
-                        <div className="text-[13px] text-[#5F6B63] truncate">{b.district || 'Winterberg'}</div>
+                        <div className="text-[14.5px] text-[#5F6B63] truncate">{b.district || 'Winterberg'}</div>
                       </div>
                     </div>
                     {bAvg && (
-                      <div className="flex items-center gap-1 text-[12.5px] font-bold text-[#1B211D] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#EDE8E0] shrink-0">
+                      <div className="flex items-center gap-1 text-[14px] font-bold text-[#1B211D] bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#EDE8E0] shrink-0">
                         <span className="text-[#F2761B]">★</span>
                         <span>{bAvg}</span>
                       </div>
@@ -1563,8 +1563,8 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
                   {bUsps.length > 0 && (
                     <div className="flex items-center gap-1.5 flex-wrap mt-3 pt-2.5 border-t border-[#F3F0EA]">
                       {bUsps.slice(0, 2).map((u, i) => (
-                        <span key={i} className="bg-[#E8F1EB] text-[#0F4C2E] text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <span className="text-[#F2761B] text-[9.5px]">✓</span> {u}
+                        <span key={i} className="bg-[#E8F1EB] text-[#0F4C2E] text-[14.5px] font-semibold px-2 py-0.5 rounded-sm flex items-center gap-1">
+                          <span className="text-[#F2761B] text-[14px]">✓</span> {u}
                         </span>
                       ))}
                     </div>
@@ -1625,7 +1625,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[120] bg-black/92 backdrop-blur-md flex flex-col items-center justify-between p-4 sm:p-6 select-none"
+            className="fixed inset-0 z-[120] bg-black/92 flex flex-col items-center justify-between p-4 sm:p-6 select-none"
             onClick={() => setLightboxIndex(null)}
           >
             {/* Top Bar */}
@@ -1702,7 +1702,7 @@ export default function BusinessDetail({ business, onBack, theme, activeThemeKey
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4"
+            className="fixed inset-0 z-[120] bg-black/85 flex flex-col items-center justify-center p-4"
             onClick={() => setReviewImageModal(null)}
           >
             <button

@@ -197,7 +197,7 @@ export const KidsOnSkiPage: React.FC<KidsOnSkiPageProps> = ({
       </nav>
 
       {/* Header */}
-      <header className="rounded-2xl bg-slate-900 text-white p-6 sm:p-10 mb-8 border border-slate-800 shadow-sm">
+      <header className="rounded-sm bg-slate-900 text-white p-6 sm:p-10 mb-8 border border-slate-800 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-300">
             <Snowflake className="w-4 h-4" />
@@ -250,7 +250,7 @@ export const KidsOnSkiPage: React.FC<KidsOnSkiPageProps> = ({
 
       <div className="space-y-8">
         {/* 1. Worum geht's? */}
-        <section id="worum-gehts" className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
+        <section id="worum-gehts" className="bg-white dark:bg-gray-900 rounded-sm border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
           <div className="flex items-center gap-2.5 mb-3">
             <Info className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <h2 className="text-xl font-bold">{isNl ? '1. Waar gaat het over?' : '1. Worum geht’s?'}</h2>
@@ -270,7 +270,7 @@ export const KidsOnSkiPage: React.FC<KidsOnSkiPageProps> = ({
         </section>
 
         {/* 2. Für wen ist das Angebot? */}
-        <section id="fuer-wen" className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
+        <section id="fuer-wen" className="bg-white dark:bg-gray-900 rounded-sm border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
           <div className="flex items-center gap-2.5 mb-4">
             <Users className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <h2 className="text-xl font-bold">{isNl ? '2. Voor wie is het aanbod bedoeld?' : '2. Für wen ist das Angebot?'}</h2>
@@ -305,7 +305,7 @@ export const KidsOnSkiPage: React.FC<KidsOnSkiPageProps> = ({
         </section>
 
         {/* 3. Welche Leistungen sind inbegriffen? */}
-        <section id="leistungen" className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
+        <section id="leistungen" className="bg-white dark:bg-gray-900 rounded-sm border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
           <div className="flex items-center gap-2.5 mb-4">
             <CheckCircle2 className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <h2 className="text-xl font-bold">{isNl ? '3. Welke diensten zijn inbegrepen?' : '3. Welche Leistungen sind inbegriffen?'}</h2>
@@ -352,7 +352,7 @@ export const KidsOnSkiPage: React.FC<KidsOnSkiPageProps> = ({
         </section>
 
         {/* 4. In welchem Zeitraum ist das möglich? */}
-        <section id="zeitraum" className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
+        <section id="zeitraum" className="bg-white dark:bg-gray-900 rounded-sm border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
           <div className="flex items-center gap-2.5 mb-3">
             <Calendar className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <h2 className="text-xl font-bold">{isNl ? '4. In welke periode is dit mogelijk?' : '4. In welchem Zeitraum ist das möglich?'}</h2>
@@ -388,7 +388,7 @@ export const KidsOnSkiPage: React.FC<KidsOnSkiPageProps> = ({
         </section>
 
         {/* 5. Wer macht mit? */}
-        <section id="partner" className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
+        <section id="partner" className="bg-white dark:bg-gray-900 rounded-sm border border-gray-200 dark:border-gray-800 p-6 sm:p-8 scroll-mt-24">
           <div className="flex items-center gap-2.5 mb-3">
             <Building2 className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <h2 className="text-xl font-bold">{isNl ? '5. Wie doen er mee?' : '5. Wer macht mit?'}</h2>
@@ -488,7 +488,7 @@ export const KidsOnSkiPage: React.FC<KidsOnSkiPageProps> = ({
         </section>
 
         {/* 6. Wie kann ich mitmachen? */}
-        <section id="mitmachen" className="bg-white dark:bg-gray-900 rounded-2xl border-2 border-sky-500/40 dark:border-sky-500/40 p-6 sm:p-8 scroll-mt-24">
+        <section id="mitmachen" className="bg-white dark:bg-gray-900 rounded-sm border-2 border-sky-500/40 dark:border-sky-500/40 p-6 sm:p-8 scroll-mt-24">
           <div className="flex items-center gap-2.5 mb-4">
             <ClipboardList className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <h2 className="text-xl font-bold">

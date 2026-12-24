@@ -135,14 +135,14 @@ export function PushNotificationStatsCard() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#0F4C2E]/10">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-lg bg-[#0F4C2E] text-white flex items-center justify-center shadow-xs shrink-0">
-            <Bell className="w-5 h-5 animate-pulse" />
+            <Bell className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-base font-bold text-[#1B211D]">
                 Web-Push-Benachrichtigungen &amp; Abonnenten
               </h3>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-[#0F4C2E]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[14.5px] font-bold bg-emerald-100 text-[#0F4C2E]">
                 <Radio className="w-3 h-3 text-emerald-600 animate-ping" />
                 Live
               </span>
@@ -194,12 +194,12 @@ export function PushNotificationStatsCard() {
               <span className="text-2xl font-extrabold text-[#1B211D]">
                 {loading ? '...' : totalActive}
               </span>
-              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+              <span className="text-[14.5px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
                 Empfangsbereit
               </span>
             </div>
             {totalInactive > 0 && (
-              <div className="text-[10.5px] text-gray-400 mt-1">
+              <div className="text-[14px] text-gray-400 mt-1">
                 +{totalInactive} abgemeldet
               </div>
             )}
@@ -215,9 +215,9 @@ export function PushNotificationStatsCard() {
               <span className="text-2xl font-extrabold text-[#1B211D]">
                 {loading ? '...' : mobileCount}
               </span>
-              <span className="text-[11px] text-[#5F6B63]">Geräte</span>
+              <span className="text-[14.5px] text-[#5F6B63]">Geräte</span>
             </div>
-            <div className="text-[10.5px] text-[#5F6B63] mt-1 flex items-center gap-1.5">
+            <div className="text-[14px] text-[#5F6B63] mt-1 flex items-center gap-1.5">
               <span>iOS: <strong>{iosCount}</strong></span>
               <span>·</span>
               <span>Android: <strong>{androidCount}</strong></span>
@@ -234,9 +234,9 @@ export function PushNotificationStatsCard() {
               <span className="text-2xl font-extrabold text-[#1B211D]">
                 {loading ? '...' : desktopCount}
               </span>
-              <span className="text-[11px] text-[#5F6B63]">Browser</span>
+              <span className="text-[14.5px] text-[#5F6B63]">Browser</span>
             </div>
-            <div className="text-[10.5px] text-[#5F6B63] mt-1">
+            <div className="text-[14px] text-[#5F6B63] mt-1">
               Chrome, Edge, Safari
             </div>
           </div>
@@ -250,7 +250,7 @@ export function PushNotificationStatsCard() {
             <div className="text-xs font-bold text-[#1B211D] truncate mt-1">
               {loading ? '...' : lastSubDate}
             </div>
-            <div className="text-[10.5px] text-[#5F6B63] mt-1 truncate">
+            <div className="text-[14px] text-[#5F6B63] mt-1 truncate">
               {lastSub ? `${lastSub.platform || 'Web'} (${lastSub.topic || 'news'})` : 'Bisher keine Daten'}
             </div>
           </div>
@@ -275,7 +275,7 @@ export function PushNotificationStatsCard() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold text-gray-700 mb-1">Titel der Push-Nachricht</label>
+              <label className="block text-[14.5px] font-semibold text-gray-700 mb-1">Titel der Push-Nachricht</label>
               <input
                 type="text"
                 value={testTitle}
@@ -285,7 +285,7 @@ export function PushNotificationStatsCard() {
               />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-gray-700 mb-1">Nachrichtentext</label>
+              <label className="block text-[14.5px] font-semibold text-gray-700 mb-1">Nachrichtentext</label>
               <input
                 type="text"
                 value={testBody}
@@ -297,7 +297,7 @@ export function PushNotificationStatsCard() {
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <span className="text-[11px] text-gray-500">
+            <span className="text-[14.5px] text-gray-500">
               Klickt der Nutzer auf die Push-Meldung, öffnet sich die News-Seite.
             </span>
             <button
@@ -331,7 +331,7 @@ export function PushNotificationStatsCard() {
           {showDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           <span>{showDetails ? 'Geräteliste ausblenden' : `Registrierte Geräte anzeigen (${subscriptions.length})`}</span>
         </button>
-        <span className="text-[#8A928B] text-[11px]">
+        <span className="text-[#8A928B] text-[14.5px]">
           FCM Token-Verschlüsselung aktiv
         </span>
       </div>
@@ -358,26 +358,26 @@ export function PushNotificationStatsCard() {
                   </div>
                   <div className="min-w-0">
                     <div className="font-semibold text-gray-900 flex items-center gap-2">
-                      <span className="uppercase text-[10.5px] px-1.5 py-0.2 bg-gray-100 rounded text-gray-700">
+                      <span className="uppercase text-[14px] px-1.5 py-0.2 bg-gray-100 rounded text-gray-700">
                         {sub.platform || 'Web'}
                       </span>
-                      <span className="text-gray-400 font-mono text-[10px] truncate max-w-[140px] sm:max-w-[240px]">
+                      <span className="text-gray-400 font-mono text-[14px] truncate max-w-[140px] sm:max-w-[240px]">
                         {sub.token ? `${sub.token.slice(0, 16)}...${sub.token.slice(-8)}` : sub.id}
                       </span>
                     </div>
-                    <div className="text-[10.5px] text-[#5F6B63] truncate max-w-[280px] sm:max-w-[450px]">
+                    <div className="text-[14px] text-[#5F6B63] truncate max-w-[280px] sm:max-w-[450px]">
                       {sub.userAgent || 'Unbekannter Browser'}
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0 ml-3">
-                  <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  <span className={`inline-block px-1.5 py-0.5 rounded text-[14px] font-bold ${
                     sub.active !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'
                   }`}>
                     {sub.active !== false ? 'Aktiv' : 'Inaktiv'}
                   </span>
-                  <div className="text-[10px] text-gray-400 mt-0.5">
+                  <div className="text-[14px] text-gray-400 mt-0.5">
                     {sub.createdAt ? new Date(sub.createdAt).toLocaleDateString('de-DE') : '–'}
                   </div>
                 </div>

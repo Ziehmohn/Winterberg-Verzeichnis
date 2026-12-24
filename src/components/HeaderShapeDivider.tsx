@@ -420,6 +420,7 @@ export default function HeaderShapeDivider({
   customDividers,
   position = 'bottom'
 }: HeaderShapeDividerProps) {
+  return null;
   const containerRef = useRef<HTMLDivElement>(null);
 
   const isEnabled = Boolean(style && style !== 'none');

@@ -126,7 +126,7 @@ export const MegaMenuBestOf: React.FC<MegaMenuBestOfProps> = ({
                         <button
                           type="button"
                           onClick={() => openInfoModal('score')}
-                          className="text-[11px] font-bold bg-[#E8F1EB] hover:bg-[#D6E7DC] text-[#0F4C2E] px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer"
+                          className="text-[14.5px] font-bold bg-[#E8F1EB] hover:bg-[#D6E7DC] text-[#0F4C2E] px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer"
                           title="Wie wird der Score berechnet? Hier klicken"
                         >
                           <span>{isNl ? 'Klantrecensies' : 'Bewertungsbasiert'}</span>
@@ -187,7 +187,7 @@ export const MegaMenuBestOf: React.FC<MegaMenuBestOfProps> = ({
                               <h3 className="font-bold text-sm text-[#1B211D] group-hover:text-[#F2761B] transition-colors leading-tight">
                                 {meta.title}
                               </h3>
-                              <span className="text-[11px] text-[#8A928B] flex items-center gap-1 mt-0.5">
+                              <span className="text-[14.5px] text-[#8A928B] flex items-center gap-1 mt-0.5">
                                 <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
                                 {isNl ? 'Top gerangschikt' : 'Nach Kundenbewertungen'}
                               </span>
@@ -223,7 +223,7 @@ export const MegaMenuBestOf: React.FC<MegaMenuBestOfProps> = ({
                             onSelectBestOf(catGroup.name);
                             onClose();
                           }}
-                          className="mt-4 pt-2.5 border-t border-[#F3F0EA] text-[11px] font-bold text-[#0F4C2E] hover:text-[#D65F0C] flex items-center gap-1 transition-colors cursor-pointer"
+                          className="mt-4 pt-2.5 border-t border-[#F3F0EA] text-[14.5px] font-bold text-[#0F4C2E] hover:text-[#D65F0C] flex items-center gap-1 transition-colors cursor-pointer"
                         >
                           <span>{isNl ? `Alle ${catGroup.name} bekijken` : `Alle Top-${catGroup.name} ansehen`}</span>
                           <ArrowRight className="w-3 h-3" />

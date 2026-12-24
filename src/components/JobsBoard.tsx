@@ -157,95 +157,90 @@ export default function JobsBoard({
   const totalPositionsCount = totalBaCount + partnerJobs.length;
 
   return (
-    <main className="flex-1 w-full max-w-[1080px] mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-24">
-      {/* Back button */}
-      <div className="mb-4">
-        <button 
-          onClick={onBack} 
-          className="inline-flex items-center gap-1.5 bg-transparent border-none text-[#5F6B63] hover:text-[#0F4C2E] text-[13.5px] font-medium cursor-pointer transition-colors"
-        >
-          <span>←</span>
-          <span>{lang === 'nl' ? 'Terug naar overzicht' : 'Zurück zur Übersicht'}</span>
-        </button>
-      </div>
+    <div className="w-full">
+      {/* Vollflächiger Hero im einheitlichen Winterberg-Stil */}
+      <section className="relative bg-[#0F4C2E] text-white overflow-hidden">
+        <figure className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[48%] h-48 lg:h-full m-0 pointer-events-none z-0 overflow-hidden">
+          <img
+            src="/winterberg-hero-stefan-peters.jpg"
+            alt={lang === 'nl' ? 'Werken in Winterberg' : 'Jobs und Karriere in Winterberg'}
+            className="w-full h-full object-cover object-center hero-party-mask"
+          />
+        </figure>
 
-      {/* Hero Header */}
-      <div className="bg-gradient-to-br from-[#0F4C2E] to-[#15603A] text-white rounded-3xl p-6 sm:p-10 shadow-lg mb-8 relative overflow-hidden">
-        {/* Background decorative ring */}
-        <div className="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-white/5 pointer-events-none" />
-        <div className="absolute -right-4 -top-8 w-40 h-40 rounded-full bg-white/5 pointer-events-none" />
-
-        <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-white/90 text-xs font-semibold backdrop-blur-xs mb-3.5">
-            <Briefcase className="w-3.5 h-3.5 text-[#F2761B]" />
-            <span>{totalPositionsCount > 0 ? `${totalPositionsCount} ${lang === 'nl' ? 'vacatures beschikbaar' : 'Stellenangebote verfügbar'}` : (lang === 'nl' ? 'Vacatures Winterberg' : 'Jobs in Winterberg')}</span>
-          </div>
-
-          <h1 className="font-display text-[clamp(28px,4.5vw,42px)] font-extrabold tracking-tight leading-[1.15] mb-3 text-white">
-            {t("jobsTitle")}
-          </h1>
-
-          <p className="text-[15.5px] sm:text-[17px] leading-relaxed text-white/85 font-normal">
-            {t("jobsDesc")}
-          </p>
-        </div>
-      </div>
-
-      {/* 1. Featured Partner Jobs (Exclusively placed above the search mask) */}
-      {partnerJobs.length > 0 && (
-        <section className="mb-8" aria-label={t("jobsFeaturedTitle")}>
-          <div className="flex items-center justify-between mb-3.5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600">
-                <Sparkles className="w-4 h-4 text-[#F2761B]" />
-              </div>
-              <div>
-                <h2 className="font-display text-lg sm:text-xl font-bold text-[#1B211D] flex items-center gap-2">
-                  <span>{t("jobsFeaturedTitle")}</span>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#0F4C2E] border border-emerald-200">
-                    {lang === 'nl' ? 'Top-Werkgevers' : 'Top-Arbeitgeber'}
-                  </span>
-                </h2>
-                <p className="text-xs sm:text-[13px] text-[#5F6B63]">
-                  {t("jobsFeaturedSubtitle")}
-                </p>
-              </div>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14 relative z-10">
+          <div className="max-w-[650px]">
+            <div className="text-[13.5px] text-white/80 mb-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onBack}
+                className="bg-transparent border-0 p-0 text-white/85 hover:text-white hover:underline underline-offset-2 cursor-pointer font-medium"
+              >
+                Start
+              </button>
+              <span>/</span>
+              <span className="text-white font-medium">{t("jobsTitle")}</span>
             </div>
-            <span className="hidden sm:inline-flex text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-[#0F4C2E] border border-emerald-200">
+
+            <h1 className="font-display text-[32px] sm:text-[44px] font-bold tracking-tight leading-[1.08] m-0 mb-3 text-white">
+              {t("jobsTitle")}
+            </h1>
+
+            <p className="text-[16px] sm:text-[17px] leading-[1.6] text-white/88 m-0 mb-5">
+              {t("jobsDesc")}
+            </p>
+
+            {totalPositionsCount > 0 && (
+              <div className="pt-4 border-t border-white/20 text-[15px] text-white/90">
+                <strong className="text-white tabular-nums">{totalPositionsCount}</strong>{' '}
+                {lang === 'nl' ? 'vacatures beschikbaar in Winterberg en omgeving' : 'offene Stellenangebote in Winterberg und Umgebung'}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-10 pb-24">
+
+      {/* 1. Featured Partner Jobs: ruhiges Register mit grüner Oberkante */}
+      {partnerJobs.length > 0 && (
+        <section className="mb-12" aria-label={t("jobsFeaturedTitle")}>
+          <div className="flex items-baseline justify-between gap-4 mb-5 flex-wrap">
+            <div>
+              <h2 className="font-display text-[24px] sm:text-[26px] font-bold text-[#1B211D] m-0 mb-1">
+                {t("jobsFeaturedTitle")}
+              </h2>
+              <p className="text-[15px] text-[#525C55] m-0">
+                {t("jobsFeaturedSubtitle")}
+              </p>
+            </div>
+            <span className="text-[14px] font-semibold text-[#525C55] tabular-nums">
               {partnerJobs.length} {partnerJobs.length === 1 ? (lang === 'nl' ? 'top-vacature' : 'Top-Stelle') : (lang === 'nl' ? 'top-vacatures' : 'Top-Stellen')}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="border-t-2 border-t-[#0F4C2E] bg-white border-x border-x-[#E2DDD3] divide-y divide-[#E2DDD3]">
             {partnerJobs.map((job) => (
               <article
                 key={`featured-top-${job.id}`}
-                className="relative bg-gradient-to-br from-[#FAFBF9] to-white border-2 border-emerald-600/30 hover:border-emerald-600/60 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all group flex flex-col justify-between"
+                className="p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px] gap-5 items-center group"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F4C2E] text-white shadow-2xs">
-                        <Sparkles className="w-3 h-3 text-amber-300" />
-                        <span>{t("jobsFeaturedBadge")}</span>
-                      </span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${getTypeBadgeStyle(job.type)}`}>
-                        {job.type}
-                      </span>
-                    </div>
+                  <div className="flex items-baseline gap-3 flex-wrap mb-1.5 text-[13.5px]">
+                    <span className="font-bold uppercase tracking-wider text-[#D65F0C]">
+                      {t("jobsFeaturedBadge")}
+                    </span>
+                    <span className="font-semibold text-[#0F4C2E]">{job.type}</span>
                     {job.relativeDate && (
-                      <span className="text-[11.5px] text-[#8A958E] flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        <span>{job.relativeDate}</span>
-                      </span>
+                      <span className="text-[#707A73]">{job.relativeDate}</span>
                     )}
                   </div>
 
-                  <h3 className="font-display text-[17.5px] font-bold text-[#1B211D] group-hover:text-[#0F4C2E] transition-colors leading-snug">
+                  <h3 className="font-display text-[21px] font-bold text-[#1B211D] group-hover:text-[#0F4C2E] leading-snug m-0 mb-1.5">
                     {job.title}
                   </h3>
 
-                  <div className="flex items-center gap-2 text-[13.5px] text-[#5F6B63] mt-1.5 flex-wrap">
+                  <div className="flex items-baseline gap-2 text-[15px] text-[#525C55] flex-wrap mb-2">
                     {job.matchedBusiness ? (
                       <button
                         type="button"
@@ -253,35 +248,41 @@ export default function JobsBoard({
                           const found = businesses.find(b => b.id === job.matchedBusiness?.id);
                           if (found) onBusinessSelect(found);
                         }}
-                        className="font-bold text-[#0F4C2E] hover:underline flex items-center gap-1 cursor-pointer"
+                        className="bg-transparent border-0 p-0 font-bold text-[#0F4C2E] hover:underline underline-offset-2 cursor-pointer"
                       >
-                        <span>{job.company}</span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0F4C2E]" />
+                        {job.company}
                       </button>
                     ) : (
                       <span className="font-semibold text-[#1B211D]">{job.company}</span>
                     )}
-                    <span className="text-gray-300">·</span>
-                    <span className="flex items-center gap-1 text-[#6F7B73]">
-                      <MapPin className="w-3 h-3 text-[#8A958E]" />
-                      <span>{job.location}</span>
-                    </span>
+                    <span className="text-[#C9C2B6]">·</span>
+                    <span>{job.location}</span>
+                    {job.salary && (
+                      <>
+                        <span className="text-[#C9C2B6]">·</span>
+                        <span className="font-semibold text-[#1B211D]">{job.salary}</span>
+                      </>
+                    )}
                   </div>
 
                   {job.description && (
-                    <p className="mt-2 text-[13px] text-[#5F6B63] line-clamp-2 leading-relaxed">
+                    <p className="m-0 text-[15px] text-[#525C55] line-clamp-2 leading-[1.6]">
                       {job.description}
                     </p>
                   )}
-
-                  {job.salary && (
-                    <div className="mt-2 text-xs font-semibold text-[#0F4C2E] bg-emerald-50 inline-block px-2.5 py-0.5 rounded-md border border-emerald-100">
-                      💰 {job.salary}
-                    </div>
-                  )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#EDE8E0] flex items-center justify-between gap-2">
+                <div className="lg:border-l lg:border-[#E2DDD3] lg:pl-6 flex flex-row lg:flex-col items-center lg:items-start gap-3">
+                  {job.externalUrl && (
+                    <a
+                      href={job.externalUrl}
+                      target="_blank"
+                      rel={job.isPremium ? "noopener noreferrer" : "nofollow noopener noreferrer"}
+                      className="px-5 py-2.5 bg-[#F2761B] hover:bg-[#D65F0C] text-white text-[14.5px] font-bold rounded-sm transition-colors no-underline text-center w-full lg:w-auto"
+                    >
+                      {t("jobsApplyNow")}
+                    </a>
+                  )}
                   {job.matchedBusiness && (
                     <button
                       type="button"
@@ -289,21 +290,10 @@ export default function JobsBoard({
                         const found = businesses.find(b => b.id === job.matchedBusiness?.id);
                         if (found) onBusinessSelect(found);
                       }}
-                      className="text-xs font-semibold text-[#0F4C2E] hover:underline cursor-pointer"
+                      className="bg-transparent border-0 p-0 text-[14px] font-semibold text-[#0F4C2E] underline underline-offset-2 hover:text-[#D65F0C] cursor-pointer whitespace-nowrap"
                     >
                       {t("toCompanyProfile")} →
                     </button>
-                  )}
-                  {job.externalUrl && (
-                    <a
-                      href={job.externalUrl}
-                      target="_blank"
-                      rel={job.isPremium ? "noopener noreferrer" : "nofollow noopener noreferrer"}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0F4C2E] hover:bg-[#15603A] text-white text-xs font-bold shadow-xs transition-all ml-auto"
-                    >
-                      <span>{t("jobsApplyNow")}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
                   )}
                 </div>
               </article>
@@ -314,7 +304,7 @@ export default function JobsBoard({
 
       {/* Teaser for employers if no featured jobs are active yet */}
       {partnerJobs.length === 0 && (
-        <div className="mb-6 bg-gradient-to-r from-emerald-50/70 via-amber-50/40 to-[#FAF8F5] border border-emerald-200/80 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#1B211D]">
+        <div className="mb-6 bg-gradient-to-r from-emerald-50/70 via-amber-50/40 to-[#FAF8F5] border border-emerald-200/80 rounded-sm p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#1B211D]">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-[#0F4C2E] flex items-center justify-center text-white shrink-0 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -344,7 +334,7 @@ export default function JobsBoard({
       )}
 
       {/* Filter and Search Bar */}
-      <div className="bg-white border border-[#E7E2DA] rounded-2xl p-4 sm:p-5 shadow-xs mb-8 space-y-4">
+      <div className="bg-white border border-[#E7E2DA] rounded-sm p-4 sm:p-5 shadow-xs mb-8 space-y-4">
         {/* Search input */}
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#717E75]" />
@@ -388,7 +378,7 @@ export default function JobsBoard({
                   key={type}
                   type="button"
                   onClick={() => setSelectedType(type)}
-                  className={`px-3.5 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-[14.5px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     isActive
                       ? 'bg-[#0F4C2E] text-white shadow-xs'
                       : 'bg-[#F4F1EA] text-[#4A544D] hover:bg-[#EBE5DB]'
@@ -446,7 +436,7 @@ export default function JobsBoard({
           <button
             type="button"
             onClick={() => setOnlyLocalPartners(!onlyLocalPartners)}
-            className={`text-xs font-semibold px-2.5 py-1 rounded-full border transition-colors cursor-pointer flex items-center gap-1.5 ${
+            className={`text-xs font-semibold px-2.5 py-1 rounded-sm border transition-colors cursor-pointer flex items-center gap-1.5 ${
               onlyLocalPartners 
                 ? 'bg-emerald-50 text-emerald-800 border-emerald-300' 
                 : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
@@ -462,7 +452,7 @@ export default function JobsBoard({
       {isLoading && (
         <div className="space-y-3">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white border border-[#EDE8E0] rounded-2xl p-5 shadow-xs animate-pulse">
+            <div key={i} className="bg-white border border-[#EDE8E0] rounded-sm p-5 shadow-xs">
               <div className="flex justify-between items-start gap-4">
                 <div className="space-y-2.5 flex-1">
                   <div className="h-5 bg-gray-200 rounded-md w-3/4" />
@@ -479,7 +469,7 @@ export default function JobsBoard({
       {!isLoading && (
         <div className="space-y-3.5">
           {filteredJobs.length === 0 ? (
-            <div className="bg-white border border-dashed border-[#D8D2C8] rounded-2xl p-12 text-center text-[#5F6B63]">
+            <div className="bg-white border border-dashed border-[#D8D2C8] rounded-sm p-12 text-center text-[#5F6B63]">
               <Briefcase className="w-10 h-10 mx-auto text-[#8A958E] mb-3" />
               <p className="text-base font-semibold text-[#1B211D] mb-1">
                 {t("noJobsFound")}
@@ -510,7 +500,7 @@ export default function JobsBoard({
               return (
                 <article
                   key={job.id}
-                  className={`bg-white border rounded-2xl p-4 sm:p-5 transition-all shadow-[0_2px_10px_rgba(27,33,29,0.03)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(27,33,29,0.08)] ${
+                  className={`bg-white border rounded-sm p-4 sm:p-5 transition-all hover: ${
                     isPartner 
                       ? 'border-emerald-300 ring-1 ring-emerald-200/60 bg-emerald-50/20' 
                       : 'border-[#EDE8E0] hover:border-[#D8D2C8]'
@@ -522,12 +512,12 @@ export default function JobsBoard({
                       <div className="flex items-center gap-2 flex-wrap mb-1.5">
                         {/* Source Badge */}
                         {isPartner ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F1EB] text-[#0F4C2E] border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[14.5px] font-bold bg-[#E8F1EB] text-[#0F4C2E] border border-emerald-200">
                             <Sparkles className="w-3 h-3 text-[#0F4C2E]" />
                             <span>{t("jobsSourcePartner")}</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-700 border border-gray-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[14.5px] font-medium bg-gray-100 text-gray-700 border border-gray-200">
                             <Building2 className="w-3 h-3 text-gray-500" />
                             <span>{t("jobsSourceBA")}</span>
                           </span>
@@ -535,7 +525,7 @@ export default function JobsBoard({
 
                         {/* Relative Date */}
                         {job.relativeDate && (
-                          <span className="text-[11.5px] text-[#8A958E] flex items-center gap-1">
+                          <span className="text-[14.5px] text-[#8A958E] flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             <span>{job.relativeDate}</span>
                           </span>
@@ -548,7 +538,7 @@ export default function JobsBoard({
                       </h2>
 
                       {/* Company & Location */}
-                      <div className="flex items-center gap-2 text-[13.5px] text-[#5F6B63] mt-1.5 flex-wrap">
+                      <div className="flex items-center gap-2 text-[14.5px] text-[#5F6B63] mt-1.5 flex-wrap">
                         {hasDirectProfile ? (
                           <button
                             type="button"
@@ -573,7 +563,7 @@ export default function JobsBoard({
 
                       {/* Description snippet if present */}
                       {job.description && (
-                        <p className="mt-2 text-[13px] text-[#717E75] line-clamp-2 leading-relaxed">
+                        <p className="mt-2 text-[14.5px] text-[#717E75] line-clamp-2 leading-relaxed">
                           {job.description}
                         </p>
                       )}
@@ -582,7 +572,7 @@ export default function JobsBoard({
                     {/* Type Badge & Action */}
                     <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
                       {/* Job Type Badge */}
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${getTypeBadgeStyle(job.type)}`}>
+                      <span className={`px-2.5 py-0.5 rounded-sm text-xs font-bold border ${getTypeBadgeStyle(job.type)}`}>
                         {job.type}
                       </span>
 
@@ -625,7 +615,7 @@ export default function JobsBoard({
       )}
 
       {/* Employer CTA Box */}
-      <div className="mt-12 bg-[#FAF8F5] border border-[#E7E2DA] rounded-3xl p-6 sm:p-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+      <div className="mt-12 bg-[#FAF8F5] border border-[#E7E2DA] rounded-sm p-6 sm:p-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
         <div className="space-y-1.5 max-w-xl">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F2761B] uppercase tracking-wider">
             <TrendingUp className="w-3.5 h-3.5" />
@@ -650,12 +640,13 @@ export default function JobsBoard({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }}
-          className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0F4C2E] hover:bg-[#15603A] text-white text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer"
+          className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#0F4C2E] hover:bg-[#0A3721] text-white text-[15px] font-bold transition-colors cursor-pointer"
         >
           <span>{t("jobsEmployerCtaButton")}</span>
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
     </main>
+    </div>
   );
 }

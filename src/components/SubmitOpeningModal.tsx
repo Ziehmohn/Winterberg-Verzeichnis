@@ -124,7 +124,7 @@ export const SubmitOpeningModal: React.FC<SubmitOpeningModalProps> = ({ isOpen, 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#18201B] rounded-2xl shadow-2xl border border-gray-200 dark:border-white/10 overflow-hidden my-8">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#18201B] rounded-sm shadow-2xl border border-gray-200 dark:border-white/10 overflow-hidden my-8">
         
         {/* Header */}
         <div className="bg-gradient-to-r from-[#0B3B24] to-[#14532D] text-white p-5 sm:p-6 relative">
@@ -137,7 +137,7 @@ export const SubmitOpeningModal: React.FC<SubmitOpeningModalProps> = ({ isOpen, 
             <X className="w-5 h-5" />
           </button>
 
-          <div className="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-300/30 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2">
+          <div className="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-300/30 text-xs font-semibold px-2.5 py-0.5 rounded-sm mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isNl ? 'Gratis vermelding' : 'Kostenloser Service'}</span>
           </div>

@@ -130,9 +130,9 @@ export default function PricingTable({
 
         {/* Premium */}
         <div className={`bg-white border-2 rounded-lg p-7 relative transition-all ${
-          isOffer ? 'border-[#D65F0C] shadow-[0_18px_45px_rgba(214,95,12,0.18)]' : 'border-[#F2761B] shadow-[0_16px_40px_rgba(242,118,27,0.14)]'
+          isOffer ? 'border-[#D65F0C]' : 'border-[#F2761B]'
         }`}>
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#F2761B] text-white text-[11px] font-bold px-3 py-0.5 rounded uppercase tracking-wider shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#F2761B] text-white text-[14.5px] font-bold px-3 py-0.5 rounded uppercase tracking-wider shadow-sm flex items-center gap-1.5 whitespace-nowrap">
             {isOffer && activePricing.offerBadgeText ? (
               <>
                 <Sparkles className="w-3 h-3 text-amber-200" />
@@ -149,14 +149,14 @@ export default function PricingTable({
               <button
                 type="button"
                 onClick={() => setBillingCycle('monthly')}
-                className={`px-3 py-1.5 text-[13px] font-medium rounded transition-colors ${billingCycle === 'monthly' ? 'bg-white shadow text-[#0F4C2E]' : 'text-[#5F6B63] hover:text-[#0F4C2E]'}`}
+                className={`px-3 py-1.5 text-[14.5px] font-medium rounded transition-colors ${billingCycle === 'monthly' ? 'bg-white shadow text-[#0F4C2E]' : 'text-[#5F6B63] hover:text-[#0F4C2E]'}`}
               >
                 {t("pricingMonthly")}
               </button>
               <button
                 type="button"
                 onClick={() => setBillingCycle('yearly')}
-                className={`px-3 py-1.5 text-[13px] font-medium rounded transition-colors ${billingCycle === 'yearly' ? 'bg-white shadow text-[#0F4C2E]' : 'text-[#5F6B63] hover:text-[#0F4C2E]'}`}
+                className={`px-3 py-1.5 text-[14.5px] font-medium rounded transition-colors ${billingCycle === 'yearly' ? 'bg-white shadow text-[#0F4C2E]' : 'text-[#5F6B63] hover:text-[#0F4C2E]'}`}
               >
                 {t("pricingYearly")}
               </button>
@@ -177,13 +177,13 @@ export default function PricingTable({
                 </span>
                 <span className="text-[16px] font-semibold text-[#5F6B63]">/ {lang === 'nl' ? 'jaar' : 'Jahr'}</span>
               </div>
-              <div className="text-[12px] text-[#8A928B] font-medium mt-1">
+              <div className="text-[14px] text-[#8A928B] font-medium mt-1">
                 {lang === 'nl' ? 'netto excl. btw' : 'netto zzgl. MwSt.'}
               </div>
 
               {/* Offer period note */}
               {isOffer && (
-                <div className="text-[11.5px] text-[#5F6B63] mt-1.5 font-medium bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#EDE8E0] inline-block">
+                <div className="text-[14.5px] text-[#5F6B63] mt-1.5 font-medium bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#EDE8E0] inline-block">
                   {lang === 'nl'
                     ? `Geldt voor het 1e jaar, daarna regulier ${(parsePrice(activePricing.premiumYearly || '9,95 €') * 12).toFixed(2).replace('.', ',')} € / jaar`
                     : `Gilt für das 1. Jahr, danach regulär ${(parsePrice(activePricing.premiumYearly || '9,95 €') * 12).toFixed(2).replace('.', ',')} € / Jahr`}
@@ -193,11 +193,11 @@ export default function PricingTable({
               {/* Monthly Equivalent Breakdown */}
               <div className="mt-2 text-[14px] text-[#1B211D] font-medium flex items-center gap-1.5 flex-wrap">
                 <span>{lang === 'nl' ? 'Komt overeen met' : 'Entspricht nur'}</span>
-                <span className="font-bold text-[#0F4C2E] bg-[#E8F1EB] px-2 py-0.5 rounded text-[13.5px]">
+                <span className="font-bold text-[#0F4C2E] bg-[#E8F1EB] px-2 py-0.5 rounded text-[14.5px]">
                   {formattedMonthlyEquivalent} / {lang === 'nl' ? 'maand' : 'Monat'}
                 </span>
                 {strikethroughYearlyPerMonthNum > yearlyPerMonthNum && (
-                  <span className="text-[12px] text-[#8A928B]">
+                  <span className="text-[14px] text-[#8A928B]">
                     ({lang === 'nl' ? 'i.p.v.' : 'statt'} {strikethroughYearly})
                   </span>
                 )}
@@ -205,7 +205,7 @@ export default function PricingTable({
 
               {/* Dynamic Savings Badge */}
               {annualSavings > 0 && (
-                <div className="mt-2.5 inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-50 to-emerald-100/90 text-emerald-900 border border-emerald-300/80 px-3 py-1 rounded-md text-[12.5px] font-bold shadow-2xs">
+                <div className="mt-2.5 inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-50 to-emerald-100/90 text-emerald-900 border border-emerald-300/80 px-3 py-1 rounded-md text-[14px] font-bold shadow-2xs">
                   <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span>
                     {lang === 'nl'
@@ -229,13 +229,13 @@ export default function PricingTable({
                 </span>
                 <span className="text-[16px] font-semibold text-[#5F6B63]">/ {lang === 'nl' ? 'maand' : 'Monat'}</span>
               </div>
-              <div className="mt-1 text-[12px] text-[#8A928B] font-medium">
+              <div className="mt-1 text-[14px] text-[#8A928B] font-medium">
                 {lang === 'nl' ? 'netto excl. btw · maandelijks opzegbaar' : 'netto zzgl. MwSt. · monatlich kündbar'}
               </div>
 
               {/* Offer period note */}
               {isOffer && (
-                <div className="text-[11.5px] text-[#5F6B63] mt-1.5 font-medium bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#EDE8E0] inline-block">
+                <div className="text-[14.5px] text-[#5F6B63] mt-1.5 font-medium bg-[#FAF8F5] px-2 py-0.5 rounded border border-[#EDE8E0] inline-block">
                   {lang === 'nl'
                     ? `Geldt voor de 1e maand, daarna regulier ${activePricing.premiumMonthly || '12,95 €'} / maand`
                     : `Gilt für den 1. Monat, danach regulär ${activePricing.premiumMonthly || '12,95 €'} / Monat`}
@@ -265,7 +265,7 @@ export default function PricingTable({
             <button 
               type="button" 
               onClick={() => onSelect('premium')}
-              className="mt-[26px] w-full bg-[#F2761B] hover:bg-[#D65F0C] text-white border-none rounded-md py-3 text-[15px] font-semibold cursor-pointer transition-colors shadow-[0_4px_14px_rgba(242,118,27,0.3)]"
+              className="mt-[26px] w-full bg-[#F2761B] hover:bg-[#D65F0C] text-white border-none rounded-md py-3 text-[15px] font-semibold cursor-pointer transition-colors"
             >
               {t("pricingSelectPremium")}
             </button>
@@ -291,7 +291,7 @@ export default function PricingTable({
             <span className="bg-white/15 px-3 py-1 rounded text-emerald-300">{t("pricingBannerTier2")}: <strong>{activePricing.bannerTier2 || PRICING.bannerTier2} / Mo.</strong> ({activePricing.bannerTier2Discount || PRICING.bannerTier2Discount})</span>
             <span className="bg-white/15 px-3 py-1 rounded text-[#F2761B]">{t("pricingBannerTier3")}: <strong>{activePricing.bannerTier3 || PRICING.bannerTier3} / Mo.</strong> ({activePricing.bannerTier3Discount || PRICING.bannerTier3Discount})</span>
           </div>
-          <div className="text-[12px] text-white/60 mt-2">
+          <div className="text-[14px] text-white/60 mt-2">
             {t("pricingBannerCancel")}
           </div>
         </div>

@@ -1596,19 +1596,19 @@ export default function WinterbergFaq({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1 text-[13.5px] font-medium text-[#5F6B63] hover:text-[#0F4C2E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-[14.5px] font-medium text-[#5F6B63] hover:text-[#0F4C2E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           {isNl ? 'Terug naar het overzicht' : 'Zurück zum Verzeichnis'}
         </button>
         <span className="text-[#5F6B63]/40">/</span>
-        <span className="text-[13.5px] text-[#0F4C2E] font-semibold">
+        <span className="text-[14.5px] text-[#0F4C2E] font-semibold">
           {isNl ? 'Veelgestelde Vragen (FAQ)' : 'Winterberg FAQs'}
         </span>
       </div>
 
       {/* Page Header */}
-      <div className="bg-white border border-[#EDE8E0] rounded-lg p-6 md:p-10 shadow-[0_10px_30px_rgba(27,33,29,0.04)] mb-8">
+      <div className="bg-white border border-[#EDE8E0] rounded-lg p-6 md:p-10 mb-8">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#0F4C2E]/10 text-[#0F4C2E] text-xs font-bold tracking-wide uppercase mb-3">
           <Sparkles className="w-3.5 h-3.5 text-[#F2761B]" />
           {isNl ? 'Winterberg Gids & FAQ' : 'Winterberg Ratgeber & FAQ'}
@@ -1762,7 +1762,7 @@ export default function WinterbergFaq({
                 {isNewCategory && (
                   <div className="pt-7 pb-3">
                     <div className="w-full border-t-2 border-dotted border-[#D4CEBF] mb-4" />
-                    <div className="flex items-center gap-2.5 text-[#0F4C2E] font-bold text-[13.5px] tracking-wider uppercase">
+                    <div className="flex items-center gap-2.5 text-[#0F4C2E] font-bold text-[14.5px] tracking-wider uppercase">
                       <GroupIcon className="w-4 h-4 text-[#0F4C2E]" />
                       <span>{categoryLabel}</span>
                     </div>
@@ -1771,7 +1771,7 @@ export default function WinterbergFaq({
 
                 <div
                   id={faq.id}
-                  className="bg-white border border-[#EDE8E0] rounded-lg overflow-hidden transition-all duration-200 shadow-[0_2px_8px_rgba(27,33,29,0.03)] hover:border-[#0F4C2E]/40"
+                  className="bg-white border border-[#EDE8E0] rounded-lg overflow-hidden transition-all duration-200 hover:border-[#0F4C2E]/40"
                 >
                   {/* Header / Question Bar - Einzeilig */}
                   <button
@@ -1785,7 +1785,7 @@ export default function WinterbergFaq({
                     aria-expanded={isOpen}
                   >
                     <div className="flex items-center gap-2.5 md:gap-3 min-w-0 flex-1 overflow-hidden">
-                      <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-[#0F4C2E] bg-white border border-[#0F4C2E]/25 px-2.5 py-0.5 rounded shadow-2xs">
+                      <span className="shrink-0 text-[14.5px] font-bold uppercase tracking-wider text-[#0F4C2E] bg-white border border-[#0F4C2E]/25 px-2.5 py-0.5 rounded shadow-2xs">
                         {categoryLabel}
                       </span>
                       <h2 
@@ -1823,7 +1823,7 @@ export default function WinterbergFaq({
                       {/* Category Cross-Links */}
                       {content.relatedCategoryLinks && content.relatedCategoryLinks.length > 0 && (
                         <div className="bg-[#EBF3EE] border-t border-[#CBE0D3] px-5 md:px-7 py-4.5">
-                          <span className="text-[12px] font-bold uppercase tracking-wider text-[#0F4C2E] block mb-2.5">
+                          <span className="text-[14px] font-bold uppercase tracking-wider text-[#0F4C2E] block mb-2.5">
                             {isNl ? 'Relevante bedrijven in de gids:' : 'Passende Unternehmen im Verzeichnis:'}
                           </span>
                           <div className="flex flex-wrap gap-2">
@@ -1835,7 +1835,7 @@ export default function WinterbergFaq({
                                   e.preventDefault();
                                   onSelectCategory(link.category, link.subcategory);
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-[#0F4C2E] hover:text-white border border-[#BED7C7] hover:border-[#0F4C2E] text-[#0F4C2E] text-[13.5px] font-semibold transition-all shadow-2xs group"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white hover:bg-[#0F4C2E] hover:text-white border border-[#BED7C7] hover:border-[#0F4C2E] text-[#0F4C2E] text-[14.5px] font-semibold transition-all shadow-2xs group"
                               >
                                 <span>{link.label}</span>
                                 <ChevronRight className="w-3.5 h-3.5 text-[#0F4C2E] group-hover:text-white group-hover:translate-x-0.5 transition-all" />

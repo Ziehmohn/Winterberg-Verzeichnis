@@ -46,7 +46,7 @@ export const RankingBadge: React.FC<RankingBadgeProps> = ({
       <a
         href={targetPath}
         onClick={handleClick}
-        className={`relative inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-amber-950 font-display font-extrabold text-xs shadow-[0_4px_14px_rgba(245,158,11,0.35)] border border-yellow-200/90 select-none no-underline cursor-pointer hover:scale-105 hover:shadow-[0_6px_20px_rgba(245,158,11,0.5)] transition-all ${className}`}
+        className={`relative inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-sm bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-amber-950 font-display font-extrabold text-xs border border-yellow-200/90 select-none no-underline cursor-pointer hover:scale-105 hover: transition-all ${className}`}
         title={`${label} – ${subLabel} (Hier klicken zur Bestenliste)`}
       >
         {/* Golden Star Icon with sparkle */}
@@ -54,8 +54,8 @@ export const RankingBadge: React.FC<RankingBadgeProps> = ({
           <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-600" />
         </div>
         <div className="flex flex-col leading-tight">
-          <span className="font-bold text-[12px] tracking-wide text-amber-950 uppercase">{label}</span>
-          <span className="text-[9.5px] font-semibold text-amber-900/80 -mt-0.5">{subLabel}</span>
+          <span className="font-bold text-[14px] tracking-wide text-amber-950 uppercase">{label}</span>
+          <span className="text-[14px] font-semibold text-amber-900/80 -mt-0.5">{subLabel}</span>
         </div>
         <Sparkles className="w-3.5 h-3.5 text-amber-800 animate-spin-slow" />
       </a>
@@ -69,15 +69,15 @@ export const RankingBadge: React.FC<RankingBadgeProps> = ({
     let icon = <Award className="w-4 h-4" />;
 
     if (badge.tier === 'top3_gold') {
-      bgStyle = 'bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-400 border-amber-300/80 shadow-[0_4px_12px_rgba(245,158,11,0.25)] hover:shadow-[0_6px_16px_rgba(245,158,11,0.4)]';
+      bgStyle = 'bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-400 border-amber-300/80 hover:';
       textColor = 'text-amber-950';
       icon = <Trophy className="w-4 h-4 text-amber-800" />;
     } else if (badge.tier === 'top5_silver') {
-      bgStyle = 'bg-gradient-to-r from-slate-100 via-slate-200 to-gray-300 border-slate-300/90 shadow-[0_4px_12px_rgba(148,163,184,0.25)] hover:shadow-[0_6px_16px_rgba(148,163,184,0.4)]';
+      bgStyle = 'bg-gradient-to-r from-slate-100 via-slate-200 to-gray-300 border-slate-300/90 hover:';
       textColor = 'text-slate-900';
       icon = <Award className="w-4 h-4 text-slate-700" />;
     } else {
-      bgStyle = 'bg-gradient-to-r from-amber-100 via-orange-100 to-amber-200 border-amber-300/70 shadow-[0_4px_12px_rgba(217,119,6,0.20)] hover:shadow-[0_6px_16px_rgba(217,119,6,0.35)]';
+      bgStyle = 'bg-gradient-to-r from-amber-100 via-orange-100 to-amber-200 border-amber-300/70 hover:';
       textColor = 'text-amber-950';
       icon = <Award className="w-4 h-4 text-amber-800" />;
     }
@@ -86,15 +86,15 @@ export const RankingBadge: React.FC<RankingBadgeProps> = ({
       <a
         href={targetPath}
         onClick={handleClick}
-        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full ${bgStyle} ${textColor} border font-display font-extrabold text-xs select-none no-underline cursor-pointer hover:scale-105 transition-all ${className}`}
+        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-sm ${bgStyle} ${textColor} border font-display font-extrabold text-xs select-none no-underline cursor-pointer hover:scale-105 transition-all ${className}`}
         title={`${label} – ${subLabel} (Hier klicken zur Bestenliste)`}
       >
         <div className="w-4 h-4 flex items-center justify-center shrink-0">
           {icon}
         </div>
         <div className="flex flex-col leading-tight">
-          <span className="font-bold text-[12px] tracking-wide uppercase">{label}</span>
-          <span className="text-[9.5px] font-semibold opacity-75 -mt-0.5">{subLabel}</span>
+          <span className="font-bold text-[14px] tracking-wide uppercase">{label}</span>
+          <span className="text-[14px] font-semibold opacity-75 -mt-0.5">{subLabel}</span>
         </div>
       </a>
     );
@@ -122,7 +122,7 @@ export const RankingBadge: React.FC<RankingBadgeProps> = ({
     <a
       href={targetPath}
       onClick={handleClick}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ${badgeClasses} font-bold text-[11px] shadow-2xs border uppercase tracking-wider no-underline cursor-pointer hover:scale-105 transition-transform ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ${badgeClasses} font-bold text-[14.5px] shadow-2xs border uppercase tracking-wider no-underline cursor-pointer hover:scale-105 transition-transform ${className}`}
       title={`${label} – ${subLabel} (Hier klicken zur Bestenliste)`}
     >
       {badgeIcon}

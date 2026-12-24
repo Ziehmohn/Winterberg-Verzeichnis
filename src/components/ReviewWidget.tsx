@@ -228,10 +228,10 @@ export default function ReviewWidget({
           </div>
           <div className="min-w-0 pr-1">
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-[13.5px] truncate">{business.name}</span>
+              <span className="font-bold text-[14.5px] truncate">{business.name}</span>
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             </div>
-            <div className="text-[11.5px] flex items-center gap-1.5 mt-0.5">
+            <div className="text-[14.5px] flex items-center gap-1.5 mt-0.5">
               {reviewCount > 0 ? (
                 <>
                   <span className="font-bold text-[#F2761B]">{avgRating} ★</span>
@@ -249,7 +249,7 @@ export default function ReviewWidget({
             href={businessUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`mt-2 pt-1.5 border-t ${themeStyles.border} flex items-center justify-between text-[11px] font-medium ${themeStyles.linkText} group`}
+            className={`mt-2 pt-1.5 border-t ${themeStyles.border} flex items-center justify-between text-[14.5px] font-medium ${themeStyles.linkText} group`}
             title={`Profil von ${business.name} auf winterberg-verzeichnis.de aufrufen`}
           >
             <span className="inline-flex items-center gap-1">
@@ -276,7 +276,7 @@ export default function ReviewWidget({
               <span className="font-bold text-[15px] truncate leading-tight">{business.name}</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
             </div>
-            <div className={`text-[12px] ${themeStyles.textMuted} mt-0.5 truncate`}>
+            <div className={`text-[14px] ${themeStyles.textMuted} mt-0.5 truncate`}>
               {business.category} {business.district ? `· ${business.district}` : ''}
             </div>
           </div>
@@ -284,13 +284,13 @@ export default function ReviewWidget({
           <div className="text-right shrink-0 flex flex-col items-end">
             <div className="flex items-baseline gap-1">
               <span className="text-[20px] font-black tracking-tight text-[#F2761B]">{avgRating}</span>
-              <span className={`text-[12px] font-semibold ${themeStyles.textMuted}`}>/ 5</span>
+              <span className={`text-[14px] font-semibold ${themeStyles.textMuted}`}>/ 5</span>
             </div>
             {renderStars(Number(avgRating), 'w-3.5 h-3.5')}
           </div>
         </div>
 
-        <div className={`py-2 px-3 rounded-lg flex items-center justify-between text-[12px] ${themeStyles.badgeBg} border ${themeStyles.border}`}>
+        <div className={`py-2 px-3 rounded-lg flex items-center justify-between text-[14px] ${themeStyles.badgeBg} border ${themeStyles.border}`}>
           <span className="font-medium flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>Kundenbewertungen</span>
@@ -305,7 +305,7 @@ export default function ReviewWidget({
             href={businessUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`mt-2.5 pt-2 border-t ${themeStyles.border} flex items-center justify-between text-[11.5px] font-medium ${themeStyles.linkText} group transition-all`}
+            className={`mt-2.5 pt-2 border-t ${themeStyles.border} flex items-center justify-between text-[14.5px] font-medium ${themeStyles.linkText} group transition-all`}
             title={`Profil & Bewertungen von ${business.name} auf Winterberg-Verzeichnis.de öffnen`}
           >
             <span className="flex items-center gap-1.5 truncate">
@@ -326,17 +326,17 @@ export default function ReviewWidget({
     const featuredReview = approvedReviews.find(r => !!r.text) || approvedReviews[0] || null;
 
     return (
-      <div className={`font-sans antialiased p-5 rounded-2xl border transition-all max-w-[420px] w-full ${themeStyles.container}`}>
+      <div className={`font-sans antialiased p-5 rounded-sm border transition-all max-w-[420px] w-full ${themeStyles.container}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 mb-1.5 border border-emerald-500/20">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[14.5px] font-bold bg-emerald-500/10 text-emerald-600 mb-1.5 border border-emerald-500/20">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>{lang === 'nl' ? 'Klantbeoordelingen' : 'Kundenbewertungen'}</span>
             </div>
             <h3 className="font-bold text-[17px] leading-snug">{business.name}</h3>
-            <p className={`text-[12.5px] ${themeStyles.textMuted} mt-0.5`}>
+            <p className={`text-[14px] ${themeStyles.textMuted} mt-0.5`}>
               {business.category} {business.district ? `in ${business.district}` : 'in Winterberg'}
             </p>
           </div>
@@ -344,39 +344,39 @@ export default function ReviewWidget({
           <div className="text-right shrink-0 bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20">
             <div className="text-[22px] font-black text-[#F2761B] leading-none mb-1">{avgRating}</div>
             {renderStars(Number(avgRating), 'w-3.5 h-3.5')}
-            <div className="text-[10.5px] font-semibold text-[#5F6B63] mt-1">{reviewCount} Gesamt</div>
+            <div className="text-[14px] font-semibold text-[#5F6B63] mt-1">{reviewCount} Gesamt</div>
           </div>
         </div>
 
         {featuredReview ? (
           <div className={`p-3.5 rounded-xl border ${themeStyles.border} ${themeStyles.cardBg} mb-3`}>
             <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="font-semibold text-[13px]">{featuredReview.authorName || (lang === 'nl' ? 'Klant' : 'Kunde')}</span>
+              <span className="font-semibold text-[14.5px]">{featuredReview.authorName || (lang === 'nl' ? 'Klant' : 'Kunde')}</span>
               <div className="scale-90 origin-right">{renderStars(featuredReview.rating, 'w-3 h-3')}</div>
             </div>
             {featuredReview.text ? (
-              <p className={`text-[13px] leading-relaxed italic ${themeStyles.textMuted} line-clamp-3`}>
+              <p className={`text-[14.5px] leading-relaxed italic ${themeStyles.textMuted} line-clamp-3`}>
                 "{featuredReview.text}"
               </p>
             ) : (
-              <p className={`text-[12px] leading-relaxed italic ${themeStyles.textMuted}`}>
+              <p className={`text-[14px] leading-relaxed italic ${themeStyles.textMuted}`}>
                 ({lang === 'nl' ? 'Sterrebeoordeling zonder tekst' : 'Sterne-Bewertung ohne Textbericht'})
               </p>
             )}
             {featuredReview.ownerReply && (
-              <div className="mt-2 pt-2 border-t border-black/5 text-[11.5px] text-emerald-700 italic flex items-center gap-1">
+              <div className="mt-2 pt-2 border-t border-black/5 text-[14.5px] text-emerald-700 italic flex items-center gap-1">
                 <MessageSquare className="w-3 h-3 shrink-0" />
                 <span className="truncate">Inhaber hat geantwortet</span>
               </div>
             )}
           </div>
         ) : (
-          <div className={`p-3.5 rounded-xl border ${themeStyles.border} ${themeStyles.cardBg} mb-3 text-center text-[12.5px] ${themeStyles.textMuted}`}>
+          <div className={`p-3.5 rounded-xl border ${themeStyles.border} ${themeStyles.cardBg} mb-3 text-center text-[14px] ${themeStyles.textMuted}`}>
             Geprüfter Eintrag im Winterberg-Verzeichnis.
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-2 pt-2 border-t border-black/5 text-[12px]">
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-black/5 text-[14px]">
           <a
             href={businessUrl}
             target="_blank"
@@ -392,12 +392,12 @@ export default function ReviewWidget({
               href={baseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`text-[11px] ${themeStyles.textMuted} hover:underline`}
+              className={`text-[14.5px] ${themeStyles.textMuted} hover:underline`}
             >
               via <strong>Winterberg-Verzeichnis.de</strong>
             </a>
           ) : (
-            <span className={`text-[11px] ${themeStyles.textMuted}`}>Verifiziertes Siegel</span>
+            <span className={`text-[14.5px] ${themeStyles.textMuted}`}>Verifiziertes Siegel</span>
           )}
         </div>
       </div>
@@ -410,13 +410,13 @@ export default function ReviewWidget({
   const currentReview = approvedReviews[activeSlide] || null;
 
   return (
-    <div className={`font-sans antialiased p-5 rounded-2xl border transition-all max-w-[460px] w-full ${themeStyles.container}`}>
+    <div className={`font-sans antialiased p-5 rounded-sm border transition-all max-w-[460px] w-full ${themeStyles.container}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       
       {/* Header */}
       <div className="flex items-center justify-between gap-4 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 mb-1 border border-emerald-500/20">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-[14.5px] font-bold bg-emerald-500/10 text-emerald-600 mb-1 border border-emerald-500/20">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Kundenfeedback</span>
           </div>
@@ -432,7 +432,7 @@ export default function ReviewWidget({
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className={`text-[11.5px] px-1.5 font-semibold ${themeStyles.textMuted}`}>
+            <span className={`text-[14.5px] px-1.5 font-semibold ${themeStyles.textMuted}`}>
               {activeSlide + 1}/{approvedReviews.length}
             </span>
             <button
@@ -451,40 +451,40 @@ export default function ReviewWidget({
         <div className={`p-4 rounded-xl border ${themeStyles.border} ${themeStyles.cardBg} min-h-[110px] flex flex-col justify-between`}>
           <div>
             <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="font-bold text-[13.5px]">{currentReview.authorName || (lang === 'nl' ? 'Klant' : 'Kunde')}</span>
+              <span className="font-bold text-[14.5px]">{currentReview.authorName || (lang === 'nl' ? 'Klant' : 'Kunde')}</span>
               <div className="scale-90 origin-right">{renderStars(currentReview.rating, 'w-3.5 h-3.5')}</div>
             </div>
             {currentReview.text ? (
-              <p className={`text-[13.5px] leading-relaxed italic ${themeStyles.textMuted}`}>
+              <p className={`text-[14.5px] leading-relaxed italic ${themeStyles.textMuted}`}>
                 "{currentReview.text}"
               </p>
             ) : (
-              <p className={`text-[12px] leading-relaxed italic ${themeStyles.textMuted}`}>
+              <p className={`text-[14px] leading-relaxed italic ${themeStyles.textMuted}`}>
                 ({lang === 'nl' ? 'Sterrebeoordeling zonder tekst' : 'Sterne-Bewertung ohne Textbericht'})
               </p>
             )}
           </div>
 
           {currentReview.ownerReply && (
-            <div className="mt-3 pt-2.5 border-t border-black/10 text-[12px] text-emerald-700">
+            <div className="mt-3 pt-2.5 border-t border-black/10 text-[14px] text-emerald-700">
               <div className="font-semibold flex items-center gap-1 mb-0.5">
                 <MessageSquare className="w-3 h-3" />
                 <span>Antwort von {business.name}:</span>
               </div>
-              <p className="italic text-[12px] pl-4 border-l-2 border-emerald-500/40 opacity-90">
+              <p className="italic text-[14px] pl-4 border-l-2 border-emerald-500/40 opacity-90">
                 {currentReview.ownerReply}
               </p>
             </div>
           )}
         </div>
       ) : (
-        <div className={`p-6 rounded-xl border ${themeStyles.border} ${themeStyles.cardBg} text-center text-[13px] ${themeStyles.textMuted}`}>
+        <div className={`p-6 rounded-xl border ${themeStyles.border} ${themeStyles.cardBg} text-center text-[14.5px] ${themeStyles.textMuted}`}>
           Noch keine Kundenstimmen vorhanden — Jetzt auf Winterberg-Verzeichnis.de bewerten!
         </div>
       )}
 
       {/* Footer / Backlink */}
-      <div className="flex items-center justify-between gap-3 mt-3.5 pt-2.5 border-t border-black/5 text-[11.5px]">
+      <div className="flex items-center justify-between gap-3 mt-3.5 pt-2.5 border-t border-black/5 text-[14.5px]">
         <a
           href={businessUrl}
           target="_blank"

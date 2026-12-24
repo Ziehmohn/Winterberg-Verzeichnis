@@ -193,7 +193,7 @@ export default function BusinessMap({ business, lang }: BusinessMapProps) {
           className="absolute inset-0 z-[400] flex items-end justify-end p-2"
           title={lang === 'nl' ? 'Route plannen via Google Maps' : 'Route planen via Google Maps'}
         >
-          <span className="flex items-center gap-1.5 bg-white text-[#0F4C2E] text-[12px] font-semibold px-2.5 py-1.5 rounded-md shadow-md border border-[#EDE8E0] hover:bg-[#0F4C2E] hover:text-white transition-colors">
+          <span className="flex items-center gap-1.5 bg-white text-[#0F4C2E] text-[14px] font-semibold px-2.5 py-1.5 rounded-md shadow-md border border-[#EDE8E0] hover:bg-[#0F4C2E] hover:text-white transition-colors">
             <ExternalLink className="w-3 h-3" />
             {lang === 'nl' ? 'Route plannen' : 'Route planen'}
           </span>

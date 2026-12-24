@@ -166,7 +166,7 @@ export default function PwaInstallPrompt({ lang = 'de' }: { lang?: 'de' | 'nl' }
     <>
       {/* 1. Floating Bottom Banner (auto-prompt) */}
       {!isInstalled && showPrompt && !showGuideModal && (
-        <div className="fixed bottom-20 md:bottom-4 right-4 z-[99] max-w-sm w-[calc(100vw-2rem)] bg-white border border-[#E7E2DA] rounded-2xl shadow-2xl p-4 transition-all animate-in fade-in slide-in-from-bottom-5">
+        <div className="fixed bottom-20 md:bottom-4 right-4 z-[99] max-w-sm w-[calc(100vw-2rem)] bg-white border border-[#E7E2DA] rounded-sm shadow-2xl p-4 transition-all animate-in fade-in slide-in-from-bottom-5">
           <button 
             onClick={handleDismissLater}
             className="absolute top-2.5 right-2.5 text-gray-400 hover:text-gray-600 p-1 rounded-full cursor-pointer"
@@ -186,7 +186,7 @@ export default function PwaInstallPrompt({ lang = 'de' }: { lang?: 'de' | 'nl' }
               <h4 className="font-display font-bold text-[15px] text-[#1B211D] leading-tight mb-1">
                 {lang === 'nl' ? 'Als App installeren' : 'Als App installieren'}
               </h4>
-              <p className="text-[12.5px] text-[#5F6B63] leading-snug mb-3">
+              <p className="text-[14px] text-[#5F6B63] leading-snug mb-3">
                 {lang === 'nl' 
                   ? 'Installeer het Winterberg-overzicht direct op je telefoon voor supersnelle toegang en actuele informatie.'
                   : 'Nutzen Sie das Winterberg-Verzeichnis wie eine native App: Schneller Zugriff, Spritpreise & Notdienste direkt auf Ihrem Startbildschirm.'}
@@ -207,7 +207,7 @@ export default function PwaInstallPrompt({ lang = 'de' }: { lang?: 'de' | 'nl' }
                 </button>
                 <button
                   onClick={handleNeverAskAgain}
-                  className="text-[11px] text-[#8A928B] hover:text-[#DC2626] transition-colors cursor-pointer px-1 py-1 underline-offset-2 hover:underline"
+                  className="text-[14.5px] text-[#8A928B] hover:text-[#DC2626] transition-colors cursor-pointer px-1 py-1 underline-offset-2 hover:underline"
                 >
                   {lang === 'nl' ? 'Niet meer vragen' : 'Nicht mehr nachfragen'}
                 </button>
@@ -220,7 +220,7 @@ export default function PwaInstallPrompt({ lang = 'de' }: { lang?: 'de' | 'nl' }
       {/* 2. Manual Installation Guide Modal (opens when user clicks App Install button or on iOS/Safari) */}
       {showGuideModal && (
         <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-[#EDE8E0] max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-sm max-w-md w-full p-6 shadow-2xl relative border border-[#EDE8E0] max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setShowGuideModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-1 rounded-full cursor-pointer"
@@ -256,7 +256,7 @@ export default function PwaInstallPrompt({ lang = 'de' }: { lang?: 'de' | 'nl' }
                       ? 'Apple staat installaties in Safari alleen toe via het deel-menu van uw telefoon:'
                       : 'Apple erlaubt in Safari die Installation direkt über das iOS-Teilen-Menü Ihres iPhones:'}
                   </p>
-                  <ol className="space-y-3 text-[13.5px] leading-relaxed">
+                  <ol className="space-y-3 text-[14.5px] leading-relaxed">
                     <li className="flex items-start gap-2.5">
                       <span className="w-5 h-5 rounded-full bg-[#0F4C2E] text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
                       <span>Tippen Sie unten in der Safari-Menüleiste auf das <strong className="text-[#0F4C2E] inline-flex items-center gap-1 font-semibold"><Share className="w-4 h-4 inline text-[#0F4C2E]" /> Teilen-Symbol</strong>.</span>
@@ -288,7 +288,7 @@ export default function PwaInstallPrompt({ lang = 'de' }: { lang?: 'de' | 'nl' }
                     <Download className="w-4 h-4" />
                     <span>{lang === 'nl' ? 'Nu installeren' : 'Jetzt installieren'}</span>
                   </button>
-                  <div className="bg-[#FAF8F5] p-3 rounded-lg border border-[#EDE8E0] text-[12px] text-[#5F6B63] space-y-1.5">
+                  <div className="bg-[#FAF8F5] p-3 rounded-lg border border-[#EDE8E0] text-[14px] text-[#5F6B63] space-y-1.5">
                     <p className="font-semibold text-[#1B211D]">Falls Ihr Browser keinen Dialog anzeigt:</p>
                     <p>• <strong>Chrome / Android:</strong> Tippen Sie oben rechts auf die drei Punkte <strong>(⋮)</strong> und wählen Sie <strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong>.</p>
                     <p>• <strong>Desktop:</strong> Klicken Sie in der Browser-Adressleiste auf das Installieren-Symbol.</p>

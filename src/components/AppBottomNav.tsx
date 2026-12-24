@@ -56,7 +56,7 @@ export default function AppBottomNav({
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#0F4C2E] rounded-full" />
             )}
           </div>
-          <span className={`text-[10.5px] mt-1 font-medium leading-none ${isHomeActive ? 'font-bold text-[#0F4C2E]' : ''}`}>
+          <span className={`text-[14px] mt-1 font-medium leading-none ${isHomeActive ? 'font-bold text-[#0F4C2E]' : ''}`}>
             Start
           </span>
         </button>
@@ -75,7 +75,7 @@ export default function AppBottomNav({
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#0F4C2E] rounded-full" />
             )}
           </div>
-          <span className={`text-[10.5px] mt-1 font-medium leading-none ${isBusinessesActive ? 'font-bold text-[#0F4C2E]' : ''}`}>
+          <span className={`text-[14px] mt-1 font-medium leading-none ${isBusinessesActive ? 'font-bold text-[#0F4C2E]' : ''}`}>
             {lang === 'nl' ? 'Bedrijven' : 'Unternehmen'}
           </span>
         </button>
@@ -95,7 +95,7 @@ export default function AppBottomNav({
                 <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#DC2626] rounded-full" />
               )}
             </div>
-            <span className={`text-[10.5px] mt-1 font-medium leading-none ${isFuelActive || isEmergencyActive || liveMenuOpen ? 'font-bold text-[#DC2626]' : ''}`}>
+            <span className={`text-[14px] mt-1 font-medium leading-none ${isFuelActive || isEmergencyActive || liveMenuOpen ? 'font-bold text-[#DC2626]' : ''}`}>
               Live
             </span>
           </button>
@@ -103,7 +103,7 @@ export default function AppBottomNav({
           {liveMenuOpen && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setLiveMenuOpen(false)} />
-              <div className="absolute bottom-16 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-xl border border-gray-100 p-2 flex flex-col gap-1 w-56 z-50 animate-in fade-in slide-in-from-bottom-4 duration-200">
+              <div className="absolute bottom-16 left-1/2 -translate-x-1/2 bg-white rounded-sm shadow-xl border border-gray-100 p-2 flex flex-col gap-1 w-56 z-50 animate-in fade-in slide-in-from-bottom-4 duration-200">
                 <button 
                   onClick={() => { setLiveMenuOpen(false); onNavigateFuel(); }}
                   className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 rounded-xl transition-colors text-left"
@@ -146,7 +146,7 @@ export default function AppBottomNav({
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#0F4C2E] rounded-full" />
             )}
           </div>
-          <span className={`text-[10.5px] mt-1 font-medium leading-none ${isJobsActive ? 'font-bold text-[#0F4C2E]' : ''}`}>
+          <span className={`text-[14px] mt-1 font-medium leading-none ${isJobsActive ? 'font-bold text-[#0F4C2E]' : ''}`}>
             Jobs
           </span>
         </button>
@@ -158,7 +158,7 @@ export default function AppBottomNav({
           className="flex flex-col items-center justify-center h-full w-full py-1 text-[#717E75] hover:text-[#1B211D] transition-colors cursor-pointer"
         >
           <Menu className="w-5 h-5 stroke-2" />
-          <span className="text-[10.5px] mt-1 font-medium leading-none">
+          <span className="text-[14px] mt-1 font-medium leading-none">
             Menü
           </span>
         </button>

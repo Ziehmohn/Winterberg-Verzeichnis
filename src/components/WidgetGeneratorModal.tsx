@@ -74,7 +74,7 @@ export default function WidgetGeneratorModal({
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#EDE8E0] overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-sm max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#EDE8E0] overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#EDE8E0] bg-[#FAF8F5]">
@@ -86,16 +86,16 @@ export default function WidgetGeneratorModal({
               <h2 className="font-bold text-[18px] text-[#1B211D] leading-tight flex items-center gap-2">
                 <span>Bewertungs- & Trust-Siegel für Ihre Website</span>
                 {isPremium ? (
-                  <span className="bg-[#FFF1E4] text-[#D65F0C] text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                  <span className="bg-[#FFF1E4] text-[#D65F0C] text-[14.5px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                     Premium White-Label
                   </span>
                 ) : (
-                  <span className="bg-emerald-100 text-[#0F4C2E] text-[11px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-emerald-100 text-[#0F4C2E] text-[14.5px] font-bold px-2 py-0.5 rounded-full">
                     Kostenlos
                   </span>
                 )}
               </h2>
-              <p className="text-[12.5px] text-[#5F6B63]">
+              <p className="text-[14px] text-[#5F6B63]">
                 {business.name} {business.district ? `· ${business.district}` : ''}
               </p>
             </div>
@@ -117,7 +117,7 @@ export default function WidgetGeneratorModal({
             
             {/* 1. Layout Selection */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1B211D] uppercase tracking-wider mb-2">
+              <label className="block text-[14.5px] font-bold text-[#1B211D] uppercase tracking-wider mb-2">
                 1. Layout auswählen
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -137,11 +137,11 @@ export default function WidgetGeneratorModal({
                         : 'border-[#EDE8E0] bg-white hover:border-[#0F4C2E]/50 text-[#1B211D]'
                     }`}
                   >
-                    <div className="font-semibold text-[13.5px] flex items-center gap-1.5">
+                    <div className="font-semibold text-[14.5px] flex items-center gap-1.5">
                       <span>{item.icon}</span>
                       <span>{item.name}</span>
                     </div>
-                    <div className="text-[11.5px] text-[#5F6B63] mt-0.5">{item.desc}</div>
+                    <div className="text-[14.5px] text-[#5F6B63] mt-0.5">{item.desc}</div>
                   </button>
                 ))}
               </div>
@@ -149,7 +149,7 @@ export default function WidgetGeneratorModal({
 
             {/* 2. Theme Selection */}
             <div>
-              <label className="block text-[13px] font-bold text-[#1B211D] uppercase tracking-wider mb-2">
+              <label className="block text-[14.5px] font-bold text-[#1B211D] uppercase tracking-wider mb-2">
                 2. Farbschema
               </label>
               <div className="grid grid-cols-4 gap-2">
@@ -163,7 +163,7 @@ export default function WidgetGeneratorModal({
                     key={th.id}
                     type="button"
                     onClick={() => setTheme(th.id as WidgetTheme)}
-                    className={`p-2.5 rounded-lg border text-center transition-all cursor-pointer font-medium text-[12.5px] ${th.bg} ${
+                    className={`p-2.5 rounded-lg border text-center transition-all cursor-pointer font-medium text-[14px] ${th.bg} ${
                       theme === th.id ? 'ring-2 ring-[#0F4C2E] shadow-sm' : 'opacity-80 hover:opacity-100'
                     }`}
                   >
@@ -181,7 +181,7 @@ export default function WidgetGeneratorModal({
                     <span>White-Labeling (Ohne Verweis)</span>
                     {!isPremium && <Lock className="w-4 h-4 text-amber-600 shrink-0" />}
                   </div>
-                  <p className="text-[12px] text-[#5F6B63] mt-1 leading-relaxed">
+                  <p className="text-[14px] text-[#5F6B63] mt-1 leading-relaxed">
                     {isPremium 
                       ? 'Entfernt das Winterberg-Verzeichnis Branding und den Backlink für einen komplett neutralen Auftritt.' 
                       : 'Exklusiv für Premium-Einträge: Im Basiseintrag enthält das Siegel einen offiziellen Backlink zu Ihrem Winterberg-Profil.'}
@@ -202,7 +202,7 @@ export default function WidgetGeneratorModal({
                   <button
                     type="button"
                     onClick={onUpgrade || (() => window.open('/preise', '_blank'))}
-                    className="shrink-0 bg-[#F2761B] hover:bg-[#D65F0C] text-white text-[11px] font-bold px-2.5 py-1 rounded-md transition-colors shadow-sm"
+                    className="shrink-0 bg-[#F2761B] hover:bg-[#D65F0C] text-white text-[14.5px] font-bold px-2.5 py-1 rounded-md transition-colors shadow-sm"
                   >
                     Upgrade
                   </button>
@@ -210,7 +210,7 @@ export default function WidgetGeneratorModal({
               </div>
 
               {!isPremium && (
-                <div className="mt-3 pt-2.5 border-t border-[#E7E2DA] flex items-center justify-between text-[11.5px] text-[#0F4C2E] font-medium">
+                <div className="mt-3 pt-2.5 border-t border-[#E7E2DA] flex items-center justify-between text-[14.5px] text-[#0F4C2E] font-medium">
                   <span className="flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Das Basissiegel ist für Sie 100% kostenfrei nutzbar!</span>
@@ -227,12 +227,12 @@ export default function WidgetGeneratorModal({
             {/* Live Preview Card */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[13px] font-bold text-[#1B211D] uppercase tracking-wider">
+                <span className="text-[14.5px] font-bold text-[#1B211D] uppercase tracking-wider">
                   Live-Vorschau
                 </span>
                 
                 {/* Preview background selector */}
-                <div className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-md border border-[#EDE8E0] text-[11px]">
+                <div className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-md border border-[#EDE8E0] text-[14.5px]">
                   <button
                     type="button"
                     onClick={() => setPreviewBg('white')}
@@ -258,7 +258,7 @@ export default function WidgetGeneratorModal({
               </div>
 
               <div 
-                className={`p-6 rounded-2xl border border-[#EDE8E0] flex items-center justify-center min-h-[220px] transition-colors ${
+                className={`p-6 rounded-sm border border-[#EDE8E0] flex items-center justify-center min-h-[220px] transition-colors ${
                   previewBg === 'white' ? 'bg-white' : 
                   previewBg === 'dark' ? 'bg-[#141A16]' : 
                   'bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] bg-[#FAF8F5]'
@@ -282,7 +282,7 @@ export default function WidgetGeneratorModal({
                   <button
                     type="button"
                     onClick={() => setCodeType('iframe')}
-                    className={`px-2.5 py-1 text-[12px] rounded-md font-medium transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 text-[14px] rounded-md font-medium transition-colors cursor-pointer ${
                       codeType === 'iframe' ? 'bg-[#0F4C2E] text-white' : 'text-[#9AA69E] hover:text-white'
                     }`}
                   >
@@ -291,7 +291,7 @@ export default function WidgetGeneratorModal({
                   <button
                     type="button"
                     onClick={() => setCodeType('script')}
-                    className={`px-2.5 py-1 text-[12px] rounded-md font-medium transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 text-[14px] rounded-md font-medium transition-colors cursor-pointer ${
                       codeType === 'script' ? 'bg-[#0F4C2E] text-white' : 'text-[#9AA69E] hover:text-white'
                     }`}
                   >
@@ -300,7 +300,7 @@ export default function WidgetGeneratorModal({
                   <button
                     type="button"
                     onClick={() => setCodeType('link')}
-                    className={`px-2.5 py-1 text-[12px] rounded-md font-medium transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 text-[14px] rounded-md font-medium transition-colors cursor-pointer ${
                       codeType === 'link' ? 'bg-[#0F4C2E] text-white' : 'text-[#9AA69E] hover:text-white'
                     }`}
                   >
@@ -311,7 +311,7 @@ export default function WidgetGeneratorModal({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="bg-[#F2761B] hover:bg-[#D65F0C] text-white text-[12px] font-bold px-3 py-1.5 rounded-md flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                  className="bg-[#F2761B] hover:bg-[#D65F0C] text-white text-[14px] font-bold px-3 py-1.5 rounded-md flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -329,12 +329,12 @@ export default function WidgetGeneratorModal({
 
               {/* Snippet Display */}
               <div className="relative">
-                <pre className="text-[12px] font-mono text-[#E5EFEA] bg-[#0A0D0B] p-3 rounded-lg overflow-x-auto whitespace-pre-wrap break-all select-all max-h-[90px] border border-[#1E2620]">
+                <pre className="text-[14px] font-mono text-[#E5EFEA] bg-[#0A0D0B] p-3 rounded-lg overflow-x-auto whitespace-pre-wrap break-all select-all max-h-[90px] border border-[#1E2620]">
                   {currentCode}
                 </pre>
               </div>
 
-              <div className="text-[11px] text-[#9AA69E] flex items-center gap-1">
+              <div className="text-[14.5px] text-[#9AA69E] flex items-center gap-1">
                 <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>
                   {codeType === 'iframe' 
@@ -353,12 +353,12 @@ export default function WidgetGeneratorModal({
         {/* Integration Instructions */}
         <div className="border-t border-[#EDE8E0] bg-[#FAF8F5] px-6 py-3.5">
           <div className="flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex items-center gap-2 text-[12.5px] text-[#5F6B63]">
+            <div className="flex items-center gap-2 text-[14px] text-[#5F6B63]">
               <HelpCircle className="w-4 h-4 text-[#0F4C2E]" />
               <span><strong>Anleitung:</strong> Fügen Sie den iFrame-Code einfach in einen <em>HTML-Block</em> Ihrer Website ein.</span>
             </div>
 
-            <div className="flex items-center gap-2 text-[12px]">
+            <div className="flex items-center gap-2 text-[14px]">
               <a
                 href={embedUrl}
                 target="_blank"

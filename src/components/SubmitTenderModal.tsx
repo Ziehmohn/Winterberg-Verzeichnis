@@ -159,7 +159,7 @@ export default function SubmitTenderModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-[#E7E2DA] flex flex-col max-h-[92vh]">
+      <div className="relative bg-white rounded-sm shadow-2xl w-full max-w-2xl overflow-hidden border border-[#E7E2DA] flex flex-col max-h-[92vh]">
         
         {/* Modal Header */}
         <div className="bg-[#0F4C2E] text-white p-5 sm:p-6 relative">
@@ -171,7 +171,7 @@ export default function SubmitTenderModal({
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F2761B] text-white">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-[#F2761B] text-white">
               <Sparkles className="w-3.5 h-3.5" /> Kostenlos & Unverbindlich
             </span>
             <span className="text-xs text-white/70">Winterberger Auftragsbörse</span>
@@ -196,7 +196,7 @@ export default function SubmitTenderModal({
                   <div className={`h-1.5 rounded-full transition-all duration-300 ${
                     step >= st.s ? 'bg-[#F2761B]' : 'bg-white/20'
                   }`} />
-                  <span className={`text-[10px] hidden sm:block ${
+                  <span className={`text-[14px] hidden sm:block ${
                     step === st.s ? 'text-white font-bold' : 'text-white/60'
                   }`}>
                     {st.s}. {st.label}
@@ -246,7 +246,7 @@ export default function SubmitTenderModal({
                   maxLength={100}
                   className="w-full px-3.5 py-2.5 bg-white border border-[#CCD4CF] rounded-xl text-sm text-[#1B211D] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]"
                 />
-                <span className="text-[11px] text-[#5F6B63] mt-1 block">
+                <span className="text-[14.5px] text-[#5F6B63] mt-1 block">
                   Mindestens 5 Zeichen ({title.length}/100)
                 </span>
               </div>
@@ -262,7 +262,7 @@ export default function SubmitTenderModal({
                   onChange={(e) => setDescription(e.target.value)}
                   className="w-full px-3.5 py-2.5 bg-white border border-[#CCD4CF] rounded-xl text-sm text-[#1B211D] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]"
                 />
-                <span className="text-[11px] text-[#5F6B63] mt-1 block">
+                <span className="text-[14.5px] text-[#5F6B63] mt-1 block">
                   Je genauer die Angaben, desto passender können sich Betriebe vorbereiten. ({description.length} Zeichen)
                 </span>
               </div>
@@ -312,7 +312,7 @@ export default function SubmitTenderModal({
                       }`}
                     >
                       <div className="font-semibold text-xs text-[#1B211D]">{item.label}</div>
-                      <div className="text-[11px] text-[#5F6B63] mt-0.5">{item.desc}</div>
+                      <div className="text-[14.5px] text-[#5F6B63] mt-0.5">{item.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -354,7 +354,7 @@ export default function SubmitTenderModal({
                   <label className="border-2 border-dashed border-[#CCD4CF] hover:border-[#0F4C2E] rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#F7F5F0]">
                     <Upload className="w-8 h-8 text-[#0F4C2E] mb-2" />
                     <span className="text-xs font-bold text-[#1B211D]">Fotos auswählen oder hier ablegen</span>
-                    <span className="text-[11px] text-[#5F6B63] mt-0.5">JPG, PNG, WebP</span>
+                    <span className="text-[14.5px] text-[#5F6B63] mt-0.5">JPG, PNG, WebP</span>
                     <input 
                       type="file" 
                       accept="image/*" 
@@ -432,7 +432,7 @@ export default function SubmitTenderModal({
                       className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#CCD4CF] rounded-xl text-sm text-[#1B211D] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]"
                     />
                   </div>
-                  <span className="text-[10px] text-[#5F6B63] mt-1 block">Für Status-Updates & Bestätigung</span>
+                  <span className="text-[14px] text-[#5F6B63] mt-1 block">Für Status-Updates & Bestätigung</span>
                 </div>
 
                 <div>
@@ -449,7 +449,7 @@ export default function SubmitTenderModal({
                       className="w-full pl-10 pr-3.5 py-2.5 bg-white border border-[#CCD4CF] rounded-xl text-sm text-[#1B211D] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]"
                     />
                   </div>
-                  <span className="text-[10px] text-[#5F6B63] mt-1 block">Für schnelle telefonische Rückfragen</span>
+                  <span className="text-[14px] text-[#5F6B63] mt-1 block">Für schnelle telefonische Rückfragen</span>
                 </div>
               </div>
 
@@ -513,7 +513,7 @@ export default function SubmitTenderModal({
                   <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E]">
                     Ihr persönlicher Verwaltungscode
                   </span>
-                  <span className="text-[11px] text-[#5F6B63]">Auch per E-Mail gesendet</span>
+                  <span className="text-[14.5px] text-[#5F6B63]">Auch per E-Mail gesendet</span>
                 </div>
                 <div className="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-[#E7E2DA]">
                   <code className="text-sm font-mono font-bold text-[#1B211D] flex-1">
@@ -528,7 +528,7 @@ export default function SubmitTenderModal({
                     {copiedLink ? 'Kopiert!' : 'Link kopieren'}
                   </button>
                 </div>
-                <p className="text-[11px] text-[#5F6B63]">
+                <p className="text-[14.5px] text-[#5F6B63]">
                   Mit diesem Link oder Code können Sie den Auftrag jederzeit mit einem Klick schließen, sobald Sie einen Handwerker gefunden haben.
                 </p>
               </div>

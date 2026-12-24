@@ -169,7 +169,7 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
     return (
       <article
         key={item.id}
-        className="w-full bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col lg:flex-row group"
+        className="w-full bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-sm shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col lg:flex-row group"
       >
         {/* Left Column: Image / Flyer Preview */}
         <div className="lg:w-[360px] xl:w-[400px] shrink-0 bg-gradient-to-br from-[#F8F6F0] to-[#EFEADF] dark:from-[#1E2721] dark:to-[#151D18] relative flex items-center justify-center p-4 sm:p-6 overflow-hidden border-b lg:border-b-0 lg:border-r border-[#E7E0D3] dark:border-white/10">
@@ -188,7 +188,7 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
 
             {/* Top Badges */}
             <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap z-10">
-              <span className={`inline-flex items-center gap-1 ${isRecent ? 'bg-[#0F4C2E]' : 'bg-[#F2761B]'} text-white text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow-xs`}>
+              <span className={`inline-flex items-center gap-1 ${isRecent ? 'bg-[#0F4C2E]' : 'bg-[#F2761B]'} text-white text-[14px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow-xs`}>
                 <Sparkles className="w-2.5 h-2.5" />
                 <span>{isNl ? item.badgeNl : item.badgeDe}</span>
               </span>
@@ -210,10 +210,10 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
             {/* Top Meta Line: Category & Ortsteil */}
             <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800/60">
+                <span className="text-[14.5px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800/60">
                   {item.category} • {item.subcategory}
                 </span>
-                <span className="text-[11px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-white/10 px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                <span className="text-[14.5px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-white/10 px-2.5 py-0.5 rounded-md flex items-center gap-1">
                   <MapPin className="w-3 h-3 text-[#F2761B]" />
                   <span>{item.district}</span>
                 </span>
@@ -235,14 +235,14 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
                   <Calendar className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-amber-900/80 dark:text-amber-300/80">
+                  <div className="text-[14px] font-bold uppercase tracking-wider text-amber-900/80 dark:text-amber-300/80">
                     {isNl ? 'Openingsdatum' : 'Eröffnungsdatum'}
                   </div>
                   <div className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white">
                     {isNl ? item.openingDateFormattedNl : item.openingDateFormattedDe}
                   </div>
                   {(item.openingTimeDe || item.openingTimeNl) && (
-                    <div className="text-[11px] text-gray-600 dark:text-gray-400 font-medium flex items-center gap-1 mt-0.5">
+                    <div className="text-[14.5px] text-gray-600 dark:text-gray-400 font-medium flex items-center gap-1 mt-0.5">
                       <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                       <span>{isNl ? item.openingTimeNl : item.openingTimeDe}</span>
                     </div>
@@ -255,13 +255,13 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-900/80 dark:text-emerald-300/80">
+                  <div className="text-[14px] font-bold uppercase tracking-wider text-emerald-900/80 dark:text-emerald-300/80">
                     {isNl ? 'Locatie & Gebied' : 'Adresse & Standort'}
                   </div>
                   <div className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white">
                     {item.address}
                   </div>
-                  <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
+                  <div className="text-[14.5px] text-gray-500 dark:text-gray-400 mt-0.5">
                     {locationLabel}
                   </div>
                 </div>
@@ -270,14 +270,14 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
 
             {/* Focus Areas / Services Chips */}
             <div className="mb-4">
-              <div className="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
+              <div className="text-[14.5px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
                 {isNl ? 'Diensten & Specialisaties' : 'Schwerpunkte & Leistungen'}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {(isNl ? item.focusAreasNl : item.focusAreasDe).map((area, idx) => (
                   <span
                     key={idx}
-                    className="text-[11.5px] font-semibold bg-[#F2F7F4] dark:bg-[#202923] text-[#0F4C2E] dark:text-emerald-300 px-2.5 py-1 rounded-lg border border-[#D9E6DD] dark:border-white/5 flex items-center gap-1"
+                    className="text-[14.5px] font-semibold bg-[#F2F7F4] dark:bg-[#202923] text-[#0F4C2E] dark:text-emerald-300 px-2.5 py-1 rounded-lg border border-[#D9E6DD] dark:border-white/5 flex items-center gap-1"
                   >
                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     <span>{area}</span>
@@ -386,7 +386,7 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
             style={{ objectPosition: 'center 40%' }}
           />
           <div className="absolute top-3 right-3 lg:top-4 lg:right-6 flex items-center gap-1.5 z-10 pointer-events-none flex-wrap justify-end">
-            <span className="text-[10px] leading-none font-semibold text-white/90 bg-black/60 backdrop-blur-xs px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1 shadow-xs">
+            <span className="text-[14px] leading-none font-semibold text-white/90 bg-black/60 px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1 shadow-xs">
               <Sparkles className="w-2.5 h-2.5 text-[#F2761B]" />
               <span>{isNl ? 'Afbeelding AI-gegenereerd' : 'Bild KI-generiert'}</span>
             </span>
@@ -398,11 +398,11 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
           <div className="max-w-2xl xl:max-w-3xl">
             
             {/* Breadcrumb Navigation */}
-            <nav className="text-[12px] sm:text-[13px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
+            <nav className="text-[14px] sm:text-[14.5px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
               <button
                 type="button"
                 onClick={onBack}
-                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[12px] sm:text-[13px] text-white/75"
+                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[14px] sm:text-[14.5px] text-white/75"
               >
                 {isNl ? 'Startpagina' : 'Startseite'}
               </button>
@@ -459,7 +459,7 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
       <main className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         
         {/* Filter & Search Bar */}
-        <div className="bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-sm p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             
             {/* Search Input */}
@@ -510,7 +510,7 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
         </div>
 
         {upcomingOpenings.length === 0 && recentOpenings.length === 0 ? (
-          <div className="text-center py-16 bg-white dark:bg-[#1A221E] rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
+          <div className="text-center py-16 bg-white dark:bg-[#1A221E] rounded-sm border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
             <Store className="w-12 h-12 text-gray-400 mx-auto mb-3" />
             <h3 className="text-base font-bold text-gray-800 dark:text-gray-200 mb-1">
               {isNl ? 'Geen openingen gevonden' : 'Keine passenden Neueröffnungen gefunden'}
@@ -578,9 +578,9 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
         )}
 
         {/* Call-to-Action Box for Business Owners */}
-        <section className="mt-14 bg-gradient-to-br from-[#0F4C2E] via-[#14532D] to-[#0A331E] rounded-2xl p-6 sm:p-10 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 border border-emerald-800">
+        <section className="mt-14 bg-gradient-to-br from-[#0F4C2E] via-[#14532D] to-[#0A331E] rounded-sm p-6 sm:p-10 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 border border-emerald-800">
           <div className="max-w-xl text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-amber-300 mb-3">
+            <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-sm text-xs font-semibold text-amber-300 mb-3">
               <Sparkles className="w-3 h-3 text-amber-300" />
               <span>{isNl ? 'Ondernemer in Winterberg?' : 'Eröffnest du demnächst in Winterberg?'}</span>
             </div>
@@ -619,11 +619,11 @@ export const OpeningsThemePage: React.FC<OpeningsThemePageProps> = ({
       {previewImage && (
         <div 
           onClick={() => setPreviewImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xs cursor-pointer"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 cursor-pointer"
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-2xl max-h-[90vh] bg-white dark:bg-[#18201B] rounded-2xl overflow-hidden shadow-2xl p-2 cursor-default flex flex-col"
+            className="relative max-w-2xl max-h-[90vh] bg-white dark:bg-[#18201B] rounded-sm overflow-hidden shadow-2xl p-2 cursor-default flex flex-col"
           >
             <div className="flex items-center justify-between p-3 border-b border-gray-100 dark:border-white/10">
               <span className="text-sm font-bold text-gray-900 dark:text-white truncate">

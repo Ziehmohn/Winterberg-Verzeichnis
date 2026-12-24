@@ -204,7 +204,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
       </nav>
 
       {/* Hero Header */}
-      <section className="relative rounded-2xl overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#2C4A3E] via-[#24533F] to-[#123023] p-6 sm:p-10">
+      <section className="relative rounded-sm overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#2C4A3E] via-[#24533F] to-[#123023] p-6 sm:p-10">
         <div className="relative z-10 max-w-3xl">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-300 mb-3 drop-shadow-xs">
             <Truck className="w-3.5 h-3.5" />
@@ -375,9 +375,9 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
 
       {/* NEXT COLLECTION SPOTLIGHT CARD */}
       {nextUpcoming && (
-        <div className="mb-8 bg-gradient-to-r from-emerald-50 via-teal-50/50 to-emerald-50 dark:from-[#17261E] dark:to-[#172D24] border-2 border-emerald-500/30 dark:border-emerald-500/20 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div className="mb-8 bg-gradient-to-r from-emerald-50 via-teal-50/50 to-emerald-50 dark:from-[#17261E] dark:to-[#172D24] border-2 border-emerald-500/30 dark:border-emerald-500/20 rounded-sm p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <div className="w-14 h-14 rounded-sm bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
               <Calendar className="w-7 h-7" />
             </div>
             <div>
@@ -392,7 +392,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
                   return (
                     <span 
                       key={item.id} 
-                      className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${cfg.colorBadge} shadow-xs`}
+                      className={`text-[14.5px] font-bold px-2.5 py-0.5 rounded-sm ${cfg.colorBadge} shadow-xs`}
                     >
                       {isNl ? cfg.label_nl : cfg.label}
                     </span>
@@ -409,7 +409,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
                   {formatDate(nextUpcoming.date)}
                 </span>
                 <span className="text-gray-400">•</span>
-                <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-100/70 dark:bg-emerald-950/40 px-2 py-0.5 rounded">
+                <span className="text-[14.5px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-100/70 dark:bg-emerald-950/40 px-2 py-0.5 rounded">
                   KW {getISOWeek(nextUpcoming.date)}
                 </span>
                 <span className="text-gray-400">•</span>
@@ -421,7 +421,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
           <div className="shrink-0 bg-white dark:bg-[#1E2621] px-5 py-3 rounded-xl border border-emerald-200 dark:border-emerald-800 shadow-sm text-center min-w-[120px] self-stretch sm:self-center">
             {nextUpcoming.isPast ? (
               <>
-                <span className="text-[11px] text-gray-500 block uppercase font-bold">
+                <span className="text-[14.5px] text-gray-500 block uppercase font-bold">
                   {isNl ? 'Status' : 'Status'}
                 </span>
                 <span className="text-sm font-black text-gray-500">
@@ -430,7 +430,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
               </>
             ) : (
               <>
-                <span className="text-[11px] text-gray-500 block uppercase font-bold">
+                <span className="text-[14.5px] text-gray-500 block uppercase font-bold">
                   {getDaysRemaining(nextUpcoming.date) === 0 ? (isNl ? 'Status' : 'Termin') : (isNl ? 'Resterend' : 'Noch')}
                 </span>
                 <span className="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-400">
@@ -452,7 +452,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
           <button
             type="button"
             onClick={() => setSelectedBinType('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
               selectedBinType === 'all'
                 ? 'bg-[#0F4C2E] text-white shadow-sm'
                 : 'bg-gray-100 dark:bg-[#252E28] text-gray-700 dark:text-gray-300 hover:bg-gray-200'
@@ -467,7 +467,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
                 key={t}
                 type="button"
                 onClick={() => setSelectedBinType(t)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   selectedBinType === t
                     ? 'bg-[#0F4C2E] text-white shadow-sm'
                     : 'bg-gray-100 dark:bg-[#252E28] text-gray-700 dark:text-gray-300 hover:bg-gray-200'
@@ -492,7 +492,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
       </div>
 
       {/* SCHEDULE TABLE / GRID */}
-      <div className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 shadow-sm overflow-hidden mb-12">
+      <div className="bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 shadow-sm overflow-hidden mb-12">
         <div className="p-4 sm:p-5 border-b border-gray-100 dark:border-gray-800 flex flex-wrap justify-between items-center gap-2">
           <h3 className="font-bold text-sm sm:text-base text-gray-900 dark:text-white flex items-center gap-2">
             <Trash2 className="w-4 h-4 text-[#0F4C2E] dark:text-emerald-400" />
@@ -571,7 +571,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
                         ? 'bg-emerald-600 text-white shadow-xs' 
                         : 'bg-gray-100 dark:bg-[#151B17]'
                     }`}>
-                      <span className={`text-[10px] uppercase font-bold block ${isToday ? 'text-emerald-100' : 'text-gray-400'}`}>
+                      <span className={`text-[14px] uppercase font-bold block ${isToday ? 'text-emerald-100' : 'text-gray-400'}`}>
                         {itemDate.toLocaleDateString(isNl ? 'nl-NL' : 'de-DE', { weekday: 'short' })}
                       </span>
                       <span className={`text-base font-black ${isToday ? 'text-white' : 'text-gray-800 dark:text-gray-200'}`}>
@@ -581,10 +581,10 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
 
                     <div>
                       <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <span className={`px-2.5 py-0.5 rounded text-[11px] font-bold ${cfg.colorBadge}`}>
+                        <span className={`px-2.5 py-0.5 rounded text-[14.5px] font-bold ${cfg.colorBadge}`}>
                           {isNl ? cfg.label_nl : cfg.label}
                         </span>
-                        <span className="text-[10px] font-bold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-zinc-800 px-2 py-0.5 rounded">
+                        <span className="text-[14px] font-bold text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-zinc-800 px-2 py-0.5 rounded">
                           KW {itemKw}
                         </span>
                       </div>
@@ -622,7 +622,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
       </div>
 
       {/* RECYCLING CENTER INFO BOX */}
-      <section className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 p-6 sm:p-8 shadow-sm">
+      <section className="bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col lg:flex-row gap-8 justify-between">
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F4C2E] dark:text-emerald-400 mb-2">
@@ -680,7 +680,7 @@ export const WasteCalendarPage: React.FC<WasteCalendarPageProps> = ({
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-800 text-[11px] text-gray-500">
+            <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-800 text-[14.5px] text-gray-500">
               {isNl ? 'Telefonische vragen:' : 'Telefonische Auskunft:'} <span className="font-semibold">{RECYCLING_CENTER_INFO.phone}</span>
             </div>
           </div>

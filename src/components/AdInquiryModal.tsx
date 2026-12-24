@@ -203,7 +203,7 @@ export default function AdInquiryModal({ isOpen, onClose, initialCategory = 'All
                 <Megaphone className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#D65F0C] flex items-center gap-1">
+                <span className="text-[14.5px] font-bold uppercase tracking-wider text-[#D65F0C] flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> {t('adInquiryBadge')}
                 </span>
                 <h2 className="font-display text-2xl font-bold text-gray-900 leading-tight">
@@ -212,7 +212,7 @@ export default function AdInquiryModal({ isOpen, onClose, initialCategory = 'All
               </div>
             </div>
 
-            <p className="text-[13px] text-[#5F6B63] mb-4 leading-relaxed">
+            <p className="text-[14.5px] text-[#5F6B63] mb-4 leading-relaxed">
               {t('adInquiryDesc')}
             </p>
 
@@ -223,21 +223,21 @@ export default function AdInquiryModal({ isOpen, onClose, initialCategory = 'All
               </div>
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div className={`p-2.5 rounded-md border transition-colors ${categoryCount < 3 ? 'bg-white border-[#0F4C2E] shadow-sm font-semibold' : 'bg-white/60 border-[#EDE8E0] text-gray-600'}`}>
-                  <div className="text-[10.5px] text-[#8A928B]">{t('adInquiryTier1')}</div>
+                  <div className="text-[14px] text-[#8A928B]">{t('adInquiryTier1')}</div>
                   <div className="text-[15px] font-bold text-[#0F4C2E] mt-0.5">24,95 €</div>
-                  <div className="text-[10px] text-gray-500">/ {lang === 'nl' ? 'cat. / maand' : 'Kat. / Monat'}</div>
+                  <div className="text-[14px] text-gray-500">/ {lang === 'nl' ? 'cat. / maand' : 'Kat. / Monat'}</div>
                 </div>
 
                 <div className={`p-2.5 rounded-md border transition-colors relative ${categoryCount >= 3 && categoryCount < 5 ? 'bg-white border-[#F2761B] shadow-sm font-semibold' : 'bg-white/60 border-[#EDE8E0] text-gray-600'}`}>
-                  <div className="text-[10.5px] text-[#8A928B]">{t('adInquiryTier2')}</div>
+                  <div className="text-[14px] text-[#8A928B]">{t('adInquiryTier2')}</div>
                   <div className="text-[15px] font-bold text-[#D65F0C] mt-0.5">19,95 €</div>
-                  <div className="text-[10px] text-emerald-700 font-bold">{t('adInquirySave20')}</div>
+                  <div className="text-[14px] text-emerald-700 font-bold">{t('adInquirySave20')}</div>
                 </div>
 
                 <div className={`p-2.5 rounded-md border transition-colors relative ${categoryCount >= 5 ? 'bg-white border-[#0F4C2E] shadow-sm font-semibold' : 'bg-white/60 border-[#EDE8E0] text-gray-600'}`}>
-                  <div className="text-[10.5px] text-[#8A928B]">{t('adInquiryTier3')}</div>
+                  <div className="text-[14px] text-[#8A928B]">{t('adInquiryTier3')}</div>
                   <div className="text-[15px] font-bold text-[#0F4C2E] mt-0.5">14,95 €</div>
-                  <div className="text-[10px] text-emerald-700 font-bold">{t('adInquirySave40')}</div>
+                  <div className="text-[14px] text-emerald-700 font-bold">{t('adInquirySave40')}</div>
                 </div>
               </div>
             </div>
@@ -316,10 +316,10 @@ export default function AdInquiryModal({ isOpen, onClose, initialCategory = 'All
                         <button
                           type="button"
                           onClick={() => toggleMainCategoryGroup(group.name)}
-                          className="text-gray-400 hover:text-gray-700 p-1 rounded hover:bg-gray-100 transition-colors flex items-center gap-1 text-[11px] font-medium"
+                          className="text-gray-400 hover:text-gray-700 p-1 rounded hover:bg-gray-100 transition-colors flex items-center gap-1 text-[14.5px] font-medium"
                           title={lang === 'nl' ? 'Subcategorieën uitklappen' : 'Unterkategorien aufklappen'}
                         >
-                          <span className="text-[10.5px] text-gray-500">{group.subcategories.length} {lang === 'nl' ? 'subcat.' : 'Unterkat.'}</span>
+                          <span className="text-[14px] text-gray-500">{group.subcategories.length} {lang === 'nl' ? 'subcat.' : 'Unterkat.'}</span>
                           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                         </button>
                       </div>
@@ -334,7 +334,7 @@ export default function AdInquiryModal({ isOpen, onClose, initialCategory = 'All
                                 key={sub}
                                 type="button"
                                 onClick={() => toggleCategory(sub)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-md border transition-all flex items-center gap-1.5 cursor-pointer ${
+                                className={`text-[14.5px] font-medium px-2.5 py-1 rounded-md border transition-all flex items-center gap-1.5 cursor-pointer ${
                                   isSubSelected
                                     ? 'bg-[#0F4C2E] text-white border-[#0F4C2E] shadow-xs'
                                     : 'bg-[#FAF8F5] text-gray-700 border-[#E7E2DA] hover:border-[#0F4C2E]/40 hover:bg-white'
@@ -359,7 +359,7 @@ export default function AdInquiryModal({ isOpen, onClose, initialCategory = 'All
                 <div className="text-xs font-bold text-gray-800">
                   {categoryCount} {lang === 'nl' ? (categoryCount === 1 ? 'categorie gekozen' : 'categorieën gekozen') : (categoryCount === 1 ? 'Kategorie / Unterkategorie' : 'Kategorien & Unterkategorien')} ({pricePerCategory.toFixed(2).replace('.', ',')} € / {lang === 'nl' ? 'cat.' : 'Kat.'})
                 </div>
-                <div className="text-[11px] text-[#5F6B63] mt-0.5">
+                <div className="text-[14.5px] text-[#5F6B63] mt-0.5">
                   {t('adInquiryCancelTerm')}
                 </div>
               </div>
@@ -368,7 +368,7 @@ export default function AdInquiryModal({ isOpen, onClose, initialCategory = 'All
                   {totalMonthlyPrice} € <span className="text-xs text-gray-600 font-normal">/ {lang === 'nl' ? 'maand excl. btw' : 'Monat netto'}</span>
                 </div>
                 {discountLabel && (
-                  <div className="text-[11px] font-bold text-[#D65F0C]">
+                  <div className="text-[14.5px] font-bold text-[#D65F0C]">
                     ✓ {discountLabel} ({lang === 'nl' ? `U bespaart ${monthlySavings} €/mnd.` : `Sie sparen ${monthlySavings} €/Mo.`})
                   </div>
                 )}

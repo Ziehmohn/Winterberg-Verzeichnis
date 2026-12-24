@@ -58,13 +58,15 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
   const heroConfig = getEffectiveHomeHeroConfig(designSettings);
   const isNl = lang === 'nl';
   const style = heroConfig.style;
-  const imageSrc = heroConfig.imageUrl || '/winterberg-hero-stefan-peters.jpg';
-  const objectPos = heroConfig.objectPosition || 'center 40%';
+  const imageSrc = heroConfig.imageUrl && heroConfig.imageUrl !== '/winterberg-hero-stefan-peters.jpg'
+    ? heroConfig.imageUrl
+    : '/winterberg-hero-winter-stefan-peters.jpg';
+  const objectPos = heroConfig.objectPosition || 'center 48%';
   const creditText = heroConfig.credit || 'Ferienwelt Winterberg / Stefan Peters';
 
-  // Search box component to reuse across styles
-  const renderSearchBox = (isGlass = false) => (
-    <div className={`${isGlass ? 'bg-white/95 backdrop-blur-md border border-white/40' : 'bg-white'} rounded-xl p-2.5 flex flex-col md:flex-row gap-2.5 items-center w-full max-w-4xl shadow-2xl relative z-40 transition-all`}>
+  // Search box component: flach, ehrlich, ohne Schatten-Turm
+  const renderSearchBox = (_isGlass = false) => (
+    <div className="bg-white border border-black/10 rounded-sm p-1.5 flex flex-col md:flex-row gap-1.5 items-center w-full max-w-2xl relative z-40">
       <div className="flex items-center gap-3 w-full flex-1 min-w-0 px-3 relative">
         <Search className="w-5 h-5 text-gray-400 shrink-0" />
         <input 
@@ -105,7 +107,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
                   <Sparkles className="w-3.5 h-3.5 text-[#0F4C2E]" />
                   <span>{isNl ? 'Smarte KI-zoekopdracht:' : 'Smarte KI-Suche:'} <em>„{homeSearchInput}“</em></span>
                 </span>
-                <span className="text-[11px] font-normal text-[#5F6B63]">
+                <span className="text-[14.5px] font-normal text-[#5F6B63]">
                   {homeSuggestionsMatches.length} {isNl ? 'treffers' : 'Treffer'}
                 </span>
               </div>
@@ -155,37 +157,37 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
                               <span className="text-gray-400 text-xs truncate">· {s.district}</span>
                             )}
                             {reason?.type === 'service' && (
-                              <span className="text-[#0F4C2E] bg-[#E8F1EB] text-[11px] font-semibold px-1.5 py-0.5 rounded truncate">
+                              <span className="text-[#0F4C2E] bg-[#E8F1EB] text-[14.5px] font-semibold px-1.5 py-0.5 rounded truncate">
                                 🏷️ {reason.text}
                               </span>
                             )}
                             {reason?.type === 'product' && (
-                              <span className="text-[#D65F0C] bg-[#FFF8F1] border border-[#FBD9BC] text-[11px] font-semibold px-1.5 py-0.5 rounded truncate">
+                              <span className="text-[#D65F0C] bg-[#FFF8F1] border border-[#FBD9BC] text-[14.5px] font-semibold px-1.5 py-0.5 rounded truncate">
                                 📦 {reason.text}
                               </span>
                             )}
                             {reason?.type === 'document' && (
-                              <span className="text-[#146C82] bg-[#EAF5F8] text-[11px] font-semibold px-1.5 py-0.5 rounded truncate">
+                              <span className="text-[#146C82] bg-[#EAF5F8] text-[14.5px] font-semibold px-1.5 py-0.5 rounded truncate">
                                 📋 {reason.text}
                               </span>
                             )}
                             {reason?.type === 'review' && (
-                              <span className="text-[#7E22CE] bg-[#F5EFFB] text-[11px] font-semibold px-1.5 py-0.5 rounded truncate">
+                              <span className="text-[#7E22CE] bg-[#F5EFFB] text-[14.5px] font-semibold px-1.5 py-0.5 rounded truncate">
                                 ⭐ {reason.text}
                               </span>
                             )}
                             {reason?.type === 'semantic' && (
-                              <span className="text-[#0F4C2E] bg-[#E8F1EB] text-[11px] font-semibold px-1.5 py-0.5 rounded truncate">
+                              <span className="text-[#0F4C2E] bg-[#E8F1EB] text-[14.5px] font-semibold px-1.5 py-0.5 rounded truncate">
                                 💡 {reason.text}
                               </span>
                             )}
                             {reason?.type === 'event' && (
-                              <span className="text-[#7E22CE] bg-[#F5EFFB] text-[11px] font-semibold px-1.5 py-0.5 rounded truncate">
+                              <span className="text-[#7E22CE] bg-[#F5EFFB] text-[14.5px] font-semibold px-1.5 py-0.5 rounded truncate">
                                 📅 {reason.text}
                               </span>
                             )}
                             {reason?.type === 'job' && (
-                              <span className="text-[#D65F0C] bg-[#FFF8F1] text-[11px] font-semibold px-1.5 py-0.5 rounded truncate">
+                              <span className="text-[#D65F0C] bg-[#FFF8F1] text-[14.5px] font-semibold px-1.5 py-0.5 rounded truncate">
                                 💼 {reason.text}
                               </span>
                             )}
@@ -239,13 +241,13 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
     </div>
   );
 
-  // Popular searches pill bar
+  // Popular searches: ruhige unterstrichene Links statt Pillen
   const renderPopularSearches = () => {
     if (!heroConfig.showPopularSearches || popularSearches.length === 0) return null;
     return (
-      <div className="mt-4 flex items-center gap-2 flex-wrap text-xs text-white/90 relative z-30">
-        <span className="font-semibold text-white flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-[#F2761B]" /> {t("popularSearches")}:
+      <div className="mt-4 flex items-center gap-x-3.5 gap-y-1.5 flex-wrap text-[14.5px] text-white/80 relative z-30">
+        <span className="font-semibold text-white">
+          {t("popularSearches")}:
         </span>
         {popularSearches.map(term => (
           <button
@@ -255,7 +257,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
               setHomeSearchInput(term);
               setTimeout(() => onSearchSubmit(), 50);
             }}
-            className="bg-white/15 hover:bg-white/30 text-white px-3 py-1 rounded-full border border-white/20 transition-all cursor-pointer font-medium"
+            className="bg-transparent border-0 p-0 text-white underline decoration-white/40 underline-offset-[3px] hover:decoration-[#F2761B] transition-colors cursor-pointer font-medium"
           >
             {t(term)}
           </button>
@@ -264,35 +266,34 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
     );
   };
 
-  // Stats Counters
+  // Stats Counters: ruhige Faktenleiste mit feiner Trennlinie
   const renderStats = () => {
     if (!heroConfig.showStats) return null;
     return (
-      <div className="flex gap-8 mt-10 md:mt-12 flex-wrap relative z-30">
+      <div className="flex gap-9 mt-9 pt-5 border-t border-white/20 flex-wrap relative z-30">
         <div>
-          <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">{businesses.length}</div>
-          <div className="text-xs sm:text-sm text-white/75 mt-0.5">{isNl ? 'Bedrijven' : 'Unternehmen'}</div>
+          <div className="font-display text-3xl font-bold tracking-tight text-white tabular-nums">{businesses.length}</div>
+          <div className="text-[14.5px] text-white/75 mt-0.5">{isNl ? 'Bedrijven' : 'Unternehmen'}</div>
         </div>
         <div>
-          <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">{categories.length}</div>
-          <div className="text-xs sm:text-sm text-white/75 mt-0.5">{isNl ? 'Categorieën' : 'Kategorien'}</div>
+          <div className="font-display text-3xl font-bold tracking-tight text-white tabular-nums">{categories.length}</div>
+          <div className="text-[14.5px] text-white/75 mt-0.5">{isNl ? 'Categorieën' : 'Kategorien'}</div>
         </div>
         <div>
-          <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">14</div>
-          <div className="text-xs sm:text-sm text-white/75 mt-0.5">{isNl ? 'Dorpen & Wijken' : 'Ortsteile'}</div>
+          <div className="font-display text-3xl font-bold tracking-tight text-white tabular-nums">14</div>
+          <div className="text-[14.5px] text-white/75 mt-0.5">{isNl ? 'Dorpen & Wijken' : 'Ortsteile'}</div>
         </div>
       </div>
     );
   };
 
-  // Photo Credit Badge
+  // Photo Credit: schlichte Bildunterschrift ohne Pille
   const renderCreditBadge = (extraClasses = '') => {
     if (!heroConfig.showCredit) return null;
     return (
-      <div className={`flex items-center gap-1.5 z-20 pointer-events-none ${extraClasses}`}>
-        <span className="text-[11px] leading-none font-medium text-white/95 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 shadow-lg">
-          <Camera className="w-3 h-3 text-[#F2761B] shrink-0" />
-          <span>Foto: {creditText}</span>
+      <div className={`z-20 pointer-events-none ${extraClasses}`}>
+        <span className="text-[14.5px] leading-tight font-medium text-white/92 bg-[#0A2014]/55 px-2 py-1 inline-block">
+          Foto: {creditText}
         </span>
       </div>
     );
@@ -330,9 +331,9 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
   // ==========================================
   if (style === 'split-gradient-badge') {
     return (
-      <section className="relative text-white w-full z-30 bg-gradient-to-br from-[#0B3B24] via-[#0F4C2E] to-[#176239] overflow-hidden">
-        {/* Prominent Right Image Banner with soft hero-party-mask */}
-        <figure className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[48%] xl:w-[46%] 2xl:w-[45%] h-64 sm:h-80 md:h-96 lg:h-full m-0 z-0 overflow-hidden pointer-events-none">
+      <section className="relative text-white w-full z-30 bg-[#0F4C2E] overflow-hidden">
+        {/* Right Panorama with soft opacity fade */}
+        <figure className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[52%] h-64 sm:h-80 lg:h-full m-0 z-0 overflow-hidden pointer-events-none">
           <img
             src={imageSrc}
             alt={heroConfig.imageAlt || 'Winterberg Panorama'}
@@ -343,12 +344,12 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
             className="w-full h-full object-cover hero-party-mask"
             style={{ objectPosition: objectPos }}
           />
-          {renderCreditBadge('absolute top-4 right-4 lg:top-6 lg:right-8')}
+          {renderCreditBadge('absolute bottom-3 right-4')}
         </figure>
 
         {/* Left Content Area */}
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 md:pt-[70px] pb-[88px] relative z-30">
-          <div className="max-w-2xl xl:max-w-3xl">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 md:pt-[64px] pb-[60px] relative z-30">
+          <div className="max-w-[640px]">
             {renderTitle()}
             {renderSearchBox()}
             {renderPopularSearches()}
@@ -384,8 +385,8 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
 
             {/* Right Column: Floating Photo Card with Glow */}
             <div className="lg:col-span-5 xl:col-span-5 relative mt-4 lg:mt-0">
-              <div className="relative rounded-3xl p-2.5 bg-gradient-to-b from-white/20 via-white/10 to-transparent border border-white/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] backdrop-blur-md group">
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/11]">
+              <div className="relative rounded-sm p-2.5 bg-gradient-to-b from-white/20 via-white/10 to-transparent border border-white/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] backdrop-blur-md group">
+                <div className="relative rounded-sm overflow-hidden aspect-[4/3] sm:aspect-[16/11]">
                   <img
                     src={imageSrc}
                     alt={heroConfig.imageAlt || 'Winterberg Panorama'}
@@ -523,7 +524,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
                     <Compass className="w-3.5 h-3.5 text-[#F2761B]" />
                     <span>Ferienwelt Winterberg</span>
                   </span>
-                  <span className="text-[11px] text-gray-500 font-normal">Foto: {creditText}</span>
+                  <span className="text-[14.5px] text-gray-500 font-normal">Foto: {creditText}</span>
                 </div>
               </div>
             </div>
@@ -627,7 +628,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
         {renderCreditBadge('absolute top-4 right-4 sm:top-6 sm:right-8 z-30')}
 
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 relative z-30">
-          <div className="max-w-3xl bg-[#062617]/85 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <div className="max-w-3xl bg-[#062617]/85 backdrop-blur-xl border border-white/20 rounded-sm p-6 sm:p-10 shadow-2xl">
             {renderTitle()}
             {renderSearchBox(true)}
             {renderPopularSearches()}

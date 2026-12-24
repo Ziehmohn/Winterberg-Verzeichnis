@@ -117,7 +117,7 @@ export default function UnsubscribeModal({
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
-        className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#EDE8E0] relative"
+        className="bg-white rounded-sm max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#EDE8E0] relative"
       >
         <button
           onClick={onClose}

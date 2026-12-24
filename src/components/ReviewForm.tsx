@@ -283,7 +283,7 @@ export default function ReviewForm({ business, onReviewSubmit }: { business: Bus
                     >
                       <X className="w-3 h-3" />
                     </button>
-                    <span className="absolute bottom-1 left-1 bg-black/60 text-white text-[9px] px-1 py-0.5 rounded font-mono">
+                    <span className="absolute bottom-1 left-1 bg-black/60 text-white text-[14px] px-1 py-0.5 rounded font-mono">
                       {idx + 1}/3
                     </span>
                   </div>
@@ -305,7 +305,7 @@ export default function ReviewForm({ business, onReviewSubmit }: { business: Bus
                 </span>
               </button>
             )}
-            <p className="text-[11.5px] text-[#8A928B] mt-1.5 mb-0">
+            <p className="text-[14.5px] text-[#8A928B] mt-1.5 mb-0">
               {t("photosHint")}
             </p>
           </div>

@@ -63,23 +63,23 @@ export const FuelPriceWidget: React.FC<FuelPriceWidgetProps> = ({
               {lang === 'nl' ? 'Actuele brandstofprijzen' : 'Aktuelle Spritpreise'}
               {isLive ? (
                 station?.isOpen ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="inline-flex items-center gap-1 text-[14.5px] font-bold text-emerald-700 bg-emerald-100/90 px-2 py-0.5 rounded-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     {lang === 'nl' ? 'Nu geopend' : 'Jetzt geöffnet'}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[14.5px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-sm">
                     {lang === 'nl' ? 'Gesloten' : 'Geschlossen'}
                   </span>
                 )
               ) : (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[14.5px] font-bold text-amber-900 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-sm">
                   <Clock className="w-3 h-3 text-amber-700" />
                   {lang === 'nl' ? 'Binnenkort live' : 'In Kürze live'}
                 </span>
               )}
             </h3>
-            <span className="text-[11.5px] text-[#8A928B]">
+            <span className="text-[14.5px] text-[#8A928B]">
               {isLive
                 ? (lang === 'nl' ? 'Live via Tankerkönig / MTS-K' : 'Live via Markttransparenzstelle (MTS-K)')
                 : (lang === 'nl' ? 'Koppeling in voorbereiding' : 'Schnittstelle in Vorbereitung')}
@@ -105,7 +105,7 @@ export const FuelPriceWidget: React.FC<FuelPriceWidgetProps> = ({
         <div className="bg-white border border-[#EDE8E0] rounded-lg p-3.5 flex flex-col justify-between shadow-2xs">
           <div className="flex justify-between items-center mb-1">
             <span className="font-bold text-xs text-[#5F6B63] uppercase tracking-wider">Diesel</span>
-            <span className="text-[10px] bg-amber-50 text-amber-900 font-semibold px-1.5 py-0.5 rounded border border-amber-200/60">B7</span>
+            <span className="text-[14px] bg-amber-50 text-amber-900 font-semibold px-1.5 py-0.5 rounded border border-amber-200/60">B7</span>
           </div>
           <div className="flex items-baseline gap-0.5 mt-1">
             <span className="font-display text-[26px] font-extrabold text-[#1B211D] leading-none">
@@ -122,7 +122,7 @@ export const FuelPriceWidget: React.FC<FuelPriceWidgetProps> = ({
         <div className="bg-white border border-[#EDE8E0] rounded-lg p-3.5 flex flex-col justify-between shadow-2xs">
           <div className="flex justify-between items-center mb-1">
             <span className="font-bold text-xs text-[#5F6B63] uppercase tracking-wider">Super E10</span>
-            <span className="text-[10px] bg-emerald-50 text-emerald-900 font-semibold px-1.5 py-0.5 rounded border border-emerald-200/60">E10</span>
+            <span className="text-[14px] bg-emerald-50 text-emerald-900 font-semibold px-1.5 py-0.5 rounded border border-emerald-200/60">E10</span>
           </div>
           <div className="flex items-baseline gap-0.5 mt-1">
             <span className="font-display text-[26px] font-extrabold text-[#1B211D] leading-none">
@@ -139,7 +139,7 @@ export const FuelPriceWidget: React.FC<FuelPriceWidgetProps> = ({
         <div className="bg-white border border-[#EDE8E0] rounded-lg p-3.5 flex flex-col justify-between shadow-2xs">
           <div className="flex justify-between items-center mb-1">
             <span className="font-bold text-xs text-[#5F6B63] uppercase tracking-wider">Super E5</span>
-            <span className="text-[10px] bg-blue-50 text-blue-900 font-semibold px-1.5 py-0.5 rounded border border-blue-200/60">E5</span>
+            <span className="text-[14px] bg-blue-50 text-blue-900 font-semibold px-1.5 py-0.5 rounded border border-blue-200/60">E5</span>
           </div>
           <div className="flex items-baseline gap-0.5 mt-1">
             <span className="font-display text-[26px] font-extrabold text-[#1B211D] leading-none">
@@ -164,7 +164,7 @@ export const FuelPriceWidget: React.FC<FuelPriceWidgetProps> = ({
           <button
             type="button"
             onClick={onNavigateToFuelPrices}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0F4C2E] hover:bg-[#155D38] text-white rounded-md font-bold text-[12px] shadow-2xs transition-colors cursor-pointer border-none whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0F4C2E] hover:bg-[#155D38] text-white rounded-md font-bold text-[14px] shadow-2xs transition-colors cursor-pointer border-none whitespace-nowrap"
           >
             <Fuel className="w-3.5 h-3.5" />
             <span>{lang === 'nl' ? 'Spritpreis-Vergleich & Rechner' : 'Live-Vergleich & Tankrechner'}</span>

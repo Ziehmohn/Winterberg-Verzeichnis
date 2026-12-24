@@ -2195,8 +2195,8 @@ export default function App() {
           />
         )}
 
-        {/* Header (Claude Design) */}
-        <header style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(255,255,255,0.96)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #E7E2DA' }}>
+        {/* Header */}
+        <header style={{ position: 'sticky', top: 0, zIndex: 100, background: '#FFFFFF', borderBottom: '1px solid #E2DDD3' }}>
           <div className="w-full max-w-[1240px] mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
             <div 
               onClick={(e) => {
@@ -2265,18 +2265,8 @@ export default function App() {
                   resetToDirectory(); 
                   setIsSkiThemeMode(true); 
                 }} 
-                style={{ 
-                  color: '#0284C7', 
-                  backgroundColor: '#F0F9FF', 
-                  border: '1px solid #BAE6FD', 
-                  borderRadius: '6px', 
-                  padding: '3px 9px', 
-                  fontSize: '13.5px', 
-                  fontWeight: 600, 
-                  textDecoration: 'none',
-                  whiteSpace: 'nowrap'
-                }} 
-                className="hover:bg-sky-100 hover:text-sky-800 hover:border-sky-300 transition-all cursor-pointer"
+                style={{ color: '#0F4C2E', textDecoration: 'none', fontWeight: 500, whiteSpace: 'nowrap' }} 
+                className="hover:text-[#D65F0C] transition-colors cursor-pointer"
               >
                 {lang === 'nl' ? 'Skiën' : 'Skifahren'}
               </a>
@@ -2292,8 +2282,8 @@ export default function App() {
                   window.history.pushState(null, '', getPath('/eintragen'));
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }} 
-                className="hover:-translate-y-0.5 transition-transform cursor-pointer"
-                style={{ background: '#F2761B', color: '#fff', border: 'none', borderRadius: '6px', padding: '7px 13px', fontSize: '13.5px', fontWeight: 600, boxShadow: '0 3px 10px rgba(242,118,27,0.22)', whiteSpace: 'nowrap' }}
+                className="hover:bg-[#D65F0C] transition-colors cursor-pointer"
+                style={{ background: '#F2761B', color: '#fff', border: 'none', borderRadius: '3px', padding: '7px 14px', fontSize: '13.5px', fontWeight: 600, whiteSpace: 'nowrap' }}
               >
                 {t("createEntry")}
               </button>
@@ -2302,13 +2292,13 @@ export default function App() {
               <button 
                 type="button"
                 onClick={() => setIsFavoritesOpen(true)}
-                className="relative w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#FAF8F5] border border-[#E7E2DA] transition-colors cursor-pointer"
+                className="relative w-8 h-8 rounded-sm flex items-center justify-center hover:bg-[#FAF8F5] border border-[#E2DDD3] transition-colors cursor-pointer"
                 title={lang === 'nl' ? 'Mijn favorieten bekijken' : 'Meine Favoriten ansehen'}
                 aria-label={lang === 'nl' ? 'Mijn favorieten' : 'Meine Favoriten'}
               >
                 <Heart className={`w-4 h-4 transition-colors ${favoriteCount > 0 ? 'text-red-500 fill-red-500' : 'text-[#0F4C2E] hover:text-red-500'}`} />
                 {favoriteCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center shadow-xs">
+                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[14px] font-bold rounded-sm min-w-[16px] h-4 px-1 flex items-center justify-center">
                     {favoriteCount > 9 ? '9+' : favoriteCount}
                   </span>
                 )}
@@ -2321,45 +2311,46 @@ export default function App() {
                 title={currentUser ? 'Dashboard' : t("adminLogin")}
               >
                 {currentUser ? (
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-[13px] tracking-wider ${isAdminMode ? 'bg-[#0F4C2E] shadow-inner' : 'bg-[#F2761B] shadow-md hover:bg-[#D65F0C]'} transition-colors`}>
+                  <div className={`w-8 h-8 rounded-sm flex items-center justify-center text-white font-bold text-[14px] tracking-wider ${isAdminMode ? 'bg-[#0F4C2E]' : 'bg-[#F2761B] hover:bg-[#D65F0C]'} transition-colors`}>
                     {currentUser.email ? currentUser.email.substring(0, 2).toUpperCase() : 'A'}
                   </div>
                 ) : (
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#FAF8F5] border border-[#E7E2DA] transition-colors">
-                    <User className={`w-4 h-4 ${isAdminMode ? 'text-[#F2761B]' : 'text-[#0F4C2E] hover:text-orange-500'}`} />
+                  <div className="w-8 h-8 rounded-sm flex items-center justify-center hover:bg-[#FAF8F5] border border-[#E2DDD3] transition-colors">
+                    <User className={`w-4 h-4 ${isAdminMode ? 'text-[#F2761B]' : 'text-[#0F4C2E] hover:text-[#D65F0C]'}`} />
                   </div>
                 )}
               </button>
 
-              <div className="w-[1px] h-[18px] bg-[#E7E2DA] mx-0.5"></div>
+              <div className="w-[1px] h-[18px] bg-[#E2DDD3] mx-0.5"></div>
 
-              {/* Länderschieber (Sprachumschalter ganz rechts) */}
-              <div className="flex items-center bg-[#F3F0EA] p-1 rounded-full border border-[#E7E2DA] shadow-inner select-none gap-1">
+              {/* Sprachumschalter schlicht als DE | NL */}
+              <div className="flex items-center gap-1.5 text-[14.5px] select-none">
                 <button 
                   type="button" 
                   onClick={() => switchLanguage('de')} 
-                  className={`w-7 h-7 rounded-full text-[15px] flex items-center justify-center transition-all cursor-pointer ${
+                  className={`bg-transparent border-0 p-0 cursor-pointer transition-colors ${
                     lang === 'de' 
-                      ? 'bg-white shadow-sm ring-1 ring-black/10 scale-105' 
-                      : 'opacity-50 hover:opacity-100 hover:scale-105'
+                      ? 'text-[#0F4C2E] font-bold underline underline-offset-4 decoration-[#F2761B]' 
+                      : 'text-[#707A73] hover:text-[#1B211D] font-medium'
                   }`}
                   title="Deutsch"
                   aria-label="Deutsch"
                 >
-                  <GermanFlag className="w-[18px] h-[18px]" />
+                  DE
                 </button>
+                <span className="text-[#C9C2B6]" aria-hidden="true">|</span>
                 <button 
                   type="button" 
                   onClick={() => switchLanguage('nl')} 
-                  className={`w-7 h-7 rounded-full text-[15px] flex items-center justify-center transition-all cursor-pointer ${
+                  className={`bg-transparent border-0 p-0 cursor-pointer transition-colors ${
                     lang === 'nl' 
-                      ? 'bg-white shadow-sm ring-1 ring-black/10 scale-105' 
-                      : 'opacity-50 hover:opacity-100 hover:scale-105'
+                      ? 'text-[#0F4C2E] font-bold underline underline-offset-4 decoration-[#F2761B]' 
+                      : 'text-[#707A73] hover:text-[#1B211D] font-medium'
                   }`}
                   title="Nederlands"
                   aria-label="Nederlands"
                 >
-                  <DutchFlag className="w-[18px] h-[18px]" />
+                  NL
                 </button>
               </div>
             </nav>
@@ -2369,13 +2360,13 @@ export default function App() {
               <button 
                 type="button"
                 onClick={() => setIsFavoritesOpen(true)}
-                className="relative w-7 h-7 rounded-full flex items-center justify-center bg-[#FAF8F5] border border-[#EDE8E0] active:bg-[#E8F1EB] transition-colors cursor-pointer"
+                className="relative w-7 h-7 rounded-sm flex items-center justify-center bg-[#FAF8F5] border border-[#E2DDD3] active:bg-[#E8F1EB] transition-colors cursor-pointer"
                 title={lang === 'nl' ? 'Favorieten' : 'Favoriten'}
                 aria-label="Favorites"
               >
-                <Heart className={`w-3.5 h-3.5 ${favoriteCount > 0 ? 'text-red-500 fill-red-500' : 'text-[#717E75]'}`} />
+                <Heart className={`w-3.5 h-3.5 ${favoriteCount > 0 ? 'text-red-500 fill-red-500' : 'text-[#0F4C2E]'}`} />
                 {favoriteCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-bold rounded-full min-w-[14px] h-3.5 px-0.5 flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[14px] font-bold rounded-sm min-w-[14px] h-3.5 px-0.5 flex items-center justify-center">
                     {favoriteCount}
                   </span>
                 )}
@@ -2384,35 +2375,36 @@ export default function App() {
               <button 
                 type="button" 
                 onClick={() => window.dispatchEvent(new CustomEvent('open-pwa-install'))}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#EDE8E0] bg-[#FAF8F5] active:bg-[#E8F1EB] text-[#0F4C2E] text-xs font-semibold shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-sm border border-[#E2DDD3] bg-[#FAF8F5] text-[#0F4C2E] text-xs font-semibold cursor-pointer"
                 title={lang === 'nl' ? 'Winterberg App installeren' : 'Winterberg App installieren'}
               >
                 <Smartphone className="w-3.5 h-3.5 text-[#F2761B]" />
                 <span>App</span>
               </button>
 
-              <div className="flex items-center bg-[#F3F0EA] p-0.5 rounded-full border border-[#E7E2DA] gap-0.5">
+              <div className="flex items-center gap-1 text-[14px] pl-1 border-l border-[#E2DDD3]">
                 <button 
                   type="button" 
                   onClick={() => switchLanguage('de')} 
-                  className={`w-7 h-7 rounded-full text-[14px] flex items-center justify-center transition-all cursor-pointer ${
-                    lang === 'de' ? 'bg-white shadow-xs scale-105' : 'opacity-50'
+                  className={`bg-transparent border-0 p-0 cursor-pointer ${
+                    lang === 'de' ? 'text-[#0F4C2E] font-bold underline underline-offset-4 decoration-[#F2761B]' : 'text-[#707A73]'
                   }`}
                   title="Deutsch"
                   aria-label="Deutsch"
                 >
-                  <GermanFlag className="w-4 h-4" />
+                  DE
                 </button>
+                <span className="text-[#C9C2B6]">|</span>
                 <button 
                   type="button" 
                   onClick={() => switchLanguage('nl')} 
-                  className={`w-7 h-7 rounded-full text-[14px] flex items-center justify-center transition-all cursor-pointer ${
-                    lang === 'nl' ? 'bg-white shadow-xs scale-105' : 'opacity-50'
+                  className={`bg-transparent border-0 p-0 cursor-pointer ${
+                    lang === 'nl' ? 'text-[#0F4C2E] font-bold underline underline-offset-4 decoration-[#F2761B]' : 'text-[#707A73]'
                   }`}
                   title="Nederlands"
                   aria-label="Nederlands"
                 >
-                  <DutchFlag className="w-4 h-4" />
+                  NL
                 </button>
               </div>
             </div>
@@ -3207,66 +3199,82 @@ export default function App() {
                   getPath={getPath}
                 />
                 
-                {/* Claude Home Sections */}
-                <div className="max-w-[1180px] mx-auto px-6 pt-[68px] pb-[20px]">
-                  <h2 className="font-display text-[34px] font-bold m-0 mb-[6px]">{lang === 'nl' ? 'Categorieën' : 'Kategorien'}</h2>
-                  <p className="text-[16px] text-[#5F6B63] m-0 mb-[30px]">
-                    {lang === 'nl' 
-                      ? `${categories.length} hoofdsectoren, ${categories.reduce((acc, cat) => acc + cat.subcategories.length, 0)} branches — vind precies wat u zoekt.`
-                      : `${categories.length} Bereiche, ${categories.reduce((acc, cat) => acc + cat.subcategories.length, 0)} Branchen — such dir aus, was du brauchst.`}
-                  </p>
-                  
-                  <div className="mb-16">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+                {/* Home Sections */}
+                <div className="w-full">
+                  <div className="max-w-[1200px] mx-auto px-6 py-[64px]">
+                    <div className="flex items-end justify-between gap-4 flex-wrap mb-7">
+                      <div>
+                        <h2 className="font-display text-[32px] font-bold m-0 mb-1.5 leading-tight">{lang === 'nl' ? 'Categorieën' : 'Kategorien'}</h2>
+                        <p className="text-[15.5px] text-[#525C55] m-0">
+                          {lang === 'nl' 
+                            ? `${categories.length} hoofdsectoren, ${categories.reduce((acc, cat) => acc + cat.subcategories.length, 0)} branches — vind precies wat u zoekt.`
+                            : `${categories.length} Bereiche, ${categories.reduce((acc, cat) => acc + cat.subcategories.length, 0)} Branchen — such dir aus, was du brauchst.`}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 bg-white border-t-2 border-t-[#0F4C2E] border-l border-l-[#E2DDD3]">
                       {categories.map(cat => (
                         <div 
                           key={cat.name}
                           onClick={() => { setActiveCategory(cat.name); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                          className="group bg-white border border-[#EDE8E0] rounded-lg p-6 cursor-pointer shadow-[0_2px_10px_rgba(27,33,29,0.04)] hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(27,33,29,0.10)] transition-all"
+                          className="group p-6 border-r border-b border-[#E2DDD3] cursor-pointer hover:bg-[#FBF9F5] transition-colors flex items-start gap-4"
                         >
-                          <div className="flex items-center gap-[14px]">
-                            <div className="w-[52px] h-[52px] rounded-lg overflow-hidden shrink-0 border border-[#EDE8E0] shadow-sm bg-[#FAF8F5]">
-                              <img 
-                                src={cat.image || categoryImageMap[cat.name] || '/categories/hotels-und-unterkuenfte.jpg'} 
-                                alt={t(cat.name)}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                loading="lazy"
-                              />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="font-display text-[21px] font-semibold text-gray-900 leading-tight group-hover:text-[#0F4C2E] transition-colors">{t(cat.name)}</div>
-                              <div className="text-[14px] text-[#5F6B63]">{businesses.filter(b => b.category === cat.name || b.subcategory === cat.name).length} {lang === 'nl' ? 'bedrijven' : 'Betriebe'}</div>
-                            </div>
-                            <ChevronRight className="w-5 h-5 text-[#B9B2A8] group-hover:text-[#0F4C2E] group-hover:translate-x-0.5 transition-all shrink-0" />
+                          <div className="w-[64px] h-[64px] overflow-hidden shrink-0 bg-[#F3F0EA]">
+                            <img 
+                              src={cat.image || categoryImageMap[cat.name] || '/categories/hotels-und-unterkuenfte.jpg'} 
+                              alt={t(cat.name)}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                            />
                           </div>
-                          <div className="mt-[16px] text-[14px] text-[#5F6B63] leading-[1.6]">
-                            {cat.subcategories.map(s => t(s)).join(', ')}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <div className="font-display text-[19px] font-bold text-[#1B211D] leading-tight group-hover:text-[#0F4C2E] group-hover:underline underline-offset-2 transition-colors">{t(cat.name)}</div>
+                              <div className="text-[14.5px] font-semibold text-[#707A73] tabular-nums shrink-0">{businesses.filter(b => b.category === cat.name || b.subcategory === cat.name).length}</div>
+                            </div>
+                            <div className="mt-1.5 text-[14.5px] text-[#525C55] leading-[1.45]">
+                              {cat.subcategories.map(s => t(s)).join(', ')}
+                            </div>
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="mb-16">
-                    <div className="flex flex-wrap gap-[10px]">
-                      {availableLocations.map(d => (
-                        <button 
-                          key={d}
-                          onClick={() => { setActiveLocation(d); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                          className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-md px-4 py-2 text-[14.5px] font-medium text-[#1B211D] cursor-pointer inline-flex items-center gap-2 hover:border-[#0F4C2E] transition-colors"
-                        >
-                          {d}
-                          <span className="bg-[#F3F0EA] rounded px-2 py-0.5 text-[12px] font-semibold text-[#5F6B63]">
-                            {businesses.filter(b => extractLocation(b) === d).length}
-                          </span>
-                        </button>
-                      ))}
+                  {/* Ortsteile: ruhiges Verzeichnis statt Chip-Wolke */}
+                  <div className="bg-[#F3F0EA] border-y border-[#E2DDD3]">
+                    <div className="max-w-[1200px] mx-auto px-6 py-[60px] grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
+                      <div className="border-l-[3px] border-l-[#F2761B] pl-4">
+                        <h2 className="font-display text-[26px] font-bold m-0 mb-2 leading-tight">{lang === 'nl' ? 'Dorpen & wijken' : 'Betriebe nach Ortsteil'}</h2>
+                        <p className="text-[15px] text-[#525C55] m-0 leading-relaxed">
+                          {lang === 'nl'
+                            ? 'Filter direct op het centrum of een van de omliggende dorpen van Winterberg.'
+                            : 'Filtern nach der Kernstadt Winterberg oder gezielt in einem der umliegenden Dörfer.'}
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-[#C9C2B6]">
+                        {availableLocations.map(d => (
+                          <button 
+                            key={d}
+                            type="button"
+                            onClick={() => { setActiveLocation(d); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                            className={`bg-transparent border-0 border-b border-[#E2DDD3] py-3 px-0 text-[15px] text-left cursor-pointer flex items-baseline justify-between gap-2 group transition-colors ${d === 'Winterberg' ? 'font-bold text-[#0F4C2E]' : 'font-medium text-[#1B211D]'}`}
+                          >
+                            <span className="group-hover:text-[#0F4C2E] group-hover:underline underline-offset-2">{d}</span>
+                            <span className="text-[14.5px] text-[#707A73] tabular-nums font-normal">
+                              {businesses.filter(b => extractLocation(b) === d).length}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  <div>
-                    <div className="flex items-baseline justify-between gap-4 flex-wrap mb-[22px]">
-                      <h2 className="font-display text-[34px] font-bold m-0 leading-tight">
+                  {/* Empfohlene Unternehmen */}
+                  <div className="max-w-[1200px] mx-auto px-6 py-[64px]">
+                    <div className="flex items-baseline justify-between gap-4 flex-wrap mb-7">
+                      <h2 className="font-display text-[32px] font-bold m-0 leading-tight">
                         {lang === 'nl' ? 'Aanbevolen bedrijven' : 'Empfohlene Unternehmen'}
                       </h2>
                       <a 
@@ -3281,40 +3289,99 @@ export default function App() {
                           setIsAllMode(true); 
                           window.scrollTo({ top: 0, behavior: 'smooth' }); 
                         }} 
-                        className="font-semibold text-[15px] text-[#0F4C2E] hover:text-[#F2761B] transition-colors"
+                        className="font-bold text-[14.5px] text-[#0F4C2E] underline decoration-[#F2761B] decoration-2 underline-offset-4 hover:text-[#D65F0C] transition-colors"
                       >
                         {lang === 'nl' ? `Bekijk alle ${businesses.length} →` : `Alle ${businesses.length} ansehen →`}
                       </a>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {businesses.filter(b => b.isPremium).slice(0, 6).map(b => (
-                        <BusinessCard
-                          key={b.id}
-                          business={b}
-                          lang={lang}
-                          allBusinesses={businesses}
-                          layout={designSettings?.cardLayout}
-                          onClick={() => { 
-                            setSelectedBusiness(b); 
-                            window.history.pushState(null, '', getPath(getBusinessPath(b, lang)));
-                            window.scrollTo({ top: 0, behavior: 'smooth' }); 
-                          }}
-                        />
-                      ))}
-                    </div>
+                    {(() => {
+                      const featured = businesses.filter(b => b.isPremium).slice(0, 7);
+                      const lead = featured[0];
+                      const rest = featured.slice(1, 7);
+                      const leadImg = lead ? (lead.headerImage || lead.uploadedImage || lead.imageLink || (Array.isArray(lead.gallery) && lead.gallery[0]) || null) : null;
+                      return (
+                        <>
+                          {lead && (
+                            <a
+                              href={getPath(getBusinessPath(lead, lang))}
+                              onClick={(e) => {
+                                if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                                  e.preventDefault();
+                                  setSelectedBusiness(lead);
+                                  window.history.pushState(null, '', getPath(getBusinessPath(lead, lang)));
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }
+                              }}
+                              className="group grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] bg-white border border-[#E2DDD3] hover:border-[#0F4C2E] mb-8 no-underline text-inherit transition-colors"
+                            >
+                              <div className="min-h-[260px] lg:min-h-[300px] overflow-hidden bg-[#F3F0EA]">
+                                {leadImg ? (
+                                  <img
+                                    src={leadImg}
+                                    alt={lead.name}
+                                    className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                                    loading="lazy"
+                                  />
+                                ) : (
+                                  <div className="w-full h-full bg-[#0F4C2E]" />
+                                )}
+                              </div>
+                              <div className="p-6 sm:p-8 flex flex-col justify-center">
+                                <div className="text-[14.5px] font-bold uppercase tracking-wider text-[#D65F0C] mb-2">
+                                  {t(lead.category)}{lead.district ? ` · ${lead.district}` : ''}
+                                </div>
+                                <h3 className="font-display text-[26px] sm:text-[28px] font-bold text-[#1B211D] leading-tight mb-3 group-hover:text-[#0F4C2E] transition-colors">
+                                  {lead.name}
+                                </h3>
+                                {lead.description && (
+                                  <p className="text-[15px] text-[#525C55] leading-relaxed mb-5 line-clamp-4">
+                                    {lead.description}
+                                  </p>
+                                )}
+                                <div className="mt-auto pt-3.5 border-t border-[#E2DDD3] flex flex-wrap items-baseline justify-between gap-3 text-[14.5px] text-[#707A73]">
+                                  <span>{lead.address || lead.district || 'Winterberg'}</span>
+                                  <span className="font-bold text-[#0F4C2E] group-hover:underline underline-offset-2">
+                                    {lang === 'nl' ? 'Profiel openen →' : 'Profil öffnen →'}
+                                  </span>
+                                </div>
+                              </div>
+                            </a>
+                          )}
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {rest.map(b => (
+                              <BusinessCard
+                                key={b.id}
+                                business={b}
+                                lang={lang}
+                                allBusinesses={businesses}
+                                layout="default"
+                                onClick={() => { 
+                                  setSelectedBusiness(b); 
+                                  window.history.pushState(null, '', getPath(getBusinessPath(b, lang)));
+                                  window.scrollTo({ top: 0, behavior: 'smooth' }); 
+                                }}
+                              />
+                            ))}
+                          </div>
+                        </>
+                      );
+                    })()}
                   </div>
 
-                  {/* Footer CTA */}
-                  <div className="mt-[62px] mb-[14px] bg-gradient-to-br from-[#0F4C2E] to-[#06301C] rounded-xl p-8 md:p-10 text-white flex flex-col md:flex-row gap-8 items-center justify-between">
-                    <div className="max-w-[46ch]">
-                      <h2 className="font-display text-[34px] font-bold m-0 mb-[12px]">{t("bannerMissingBusinessTitle")}</h2>
-                      <p className="text-[17px] leading-[1.6] text-white/85 m-0">
-                        {t("bannerMissingBusinessText")}
-                      </p>
-                    </div>
-                    <div className="flex gap-[12px] flex-wrap">
-                      <button type="button" onClick={() => setIsSubmitMode(true)} className="bg-[#F2761B] text-white border-none rounded-md px-6 py-3 text-[15px] font-semibold cursor-pointer hover:bg-[#D65F0C] transition-colors">{t("bannerRegisterNow")}</button>
-                      <button type="button" onClick={() => setIsPricingMode(true)} className="bg-transparent text-white border border-white/40 rounded-md px-6 py-3 text-[15px] font-semibold cursor-pointer hover:bg-white/10 transition-colors">{t("bannerViewPricing")}</button>
+                  {/* Vollflächiger CTA-Streifen */}
+                  <div className="bg-[#0F4C2E] border-t-4 border-t-[#F2761B] text-white">
+                    <div className="max-w-[1200px] mx-auto px-6 py-14 flex flex-col md:flex-row gap-8 items-center justify-between">
+                      <div className="max-w-[52ch]">
+                        <h2 className="font-display text-[32px] font-bold m-0 mb-2 leading-tight">{t("bannerMissingBusinessTitle")}</h2>
+                        <p className="text-[16px] leading-[1.6] text-white/85 m-0">
+                          {t("bannerMissingBusinessText")}
+                        </p>
+                      </div>
+                      <div className="flex gap-3 flex-wrap shrink-0">
+                        <button type="button" onClick={() => setIsSubmitMode(true)} className="bg-[#F2761B] text-white border-none rounded-sm px-6 py-3 text-[15px] font-bold cursor-pointer hover:bg-[#D65F0C] transition-colors">{t("bannerRegisterNow")}</button>
+                        <button type="button" onClick={() => setIsPricingMode(true)} className="bg-transparent text-white border border-white/50 rounded-sm px-6 py-3 text-[15px] font-semibold cursor-pointer hover:border-white hover:bg-white/10 transition-colors">{t("bannerViewPricing")}</button>
+                      </div>
                     </div>
                   </div>
 
@@ -3328,7 +3395,7 @@ export default function App() {
               const categoryHeader = getCategoryHeader(activeCategory, activeGroup?.name, designSettings?.categoryHeaders);
 
               return (
-              <div className="w-full bg-gradient-to-br from-[#0B3B24] via-[#0F4C2E] to-[#176239] text-white relative overflow-hidden">
+              <div className="w-full bg-[#0F4C2E] text-white relative overflow-hidden">
                 {/* Hero Image (Geht bis an den rechten Rand und über die volle Höhe durch, damit der ShapeDivider das Bild am unteren Rand sauber abschrägt) */}
                 {categoryHeader && (
                   <figure className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[50%] xl:w-[47%] 2xl:w-[44%] h-36 sm:h-48 md:h-56 lg:h-full m-0 z-0 overflow-hidden pointer-events-none">
@@ -3344,13 +3411,13 @@ export default function App() {
                     />
                     <div className="absolute top-3 right-3 lg:top-4 lg:right-6 flex items-center gap-1.5 z-10 pointer-events-none flex-wrap justify-end">
                       {categoryHeader.isAiGenerated && (
-                        <span className="text-[10px] leading-none font-semibold text-white/90 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-md border border-white/10 flex items-center gap-1 shadow-xs">
+                        <span className="text-[14px] leading-none font-semibold text-white/90 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-md border border-white/10 flex items-center gap-1 shadow-xs">
                           <Sparkles className="w-2.5 h-2.5 text-[#F2761B]" />
                           {lang === 'nl' ? 'Afbeelding AI-gegenereerd' : 'Bild KI-generiert'}
                         </span>
                       )}
                       {categoryHeader.credit && (
-                        <figcaption className="text-[10px] leading-none text-white/85 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-md shadow-xs">
+                        <figcaption className="text-[14px] leading-none text-white/85 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-md shadow-xs">
                           {categoryHeader.credit}
                         </figcaption>
                       )}
@@ -3360,7 +3427,7 @@ export default function App() {
 
                 <div className="max-w-[1180px] mx-auto px-4 sm:px-6 pt-4 sm:pt-8 lg:pt-16 pb-14 sm:pb-20 lg:pb-28 relative z-10">
                   <div className={`relative ${categoryHeader ? 'max-w-2xl xl:max-w-3xl' : ''}`}>
-                    <div className="text-[12px] sm:text-[13.5px] text-white/75 mb-1.5 sm:mb-3 flex items-center gap-1.5 flex-wrap">
+                    <div className="text-[14px] sm:text-[14.5px] text-white/75 mb-1.5 sm:mb-3 flex items-center gap-1.5 flex-wrap">
                       <a href={getPath('/')} onClick={(e) => { e.preventDefault(); window.history.pushState(null, '', getPath('/')); resetToDirectory(); }} className="text-white/80 hover:text-white transition-colors">Start</a>
                       <span>/</span>
                       {activeCategory !== 'Alle' && (
@@ -3439,8 +3506,8 @@ export default function App() {
                       </p>
                     ) : null}
 
-                    {/* Prominent Search Bar on Category Banner (2-Tier Architecture) */}
-                    <div className="bg-white rounded-xl overflow-hidden max-w-4xl shadow-2xl my-2 sm:my-4 text-[#1B211D] border border-[#E5DFD5]">
+                    {/* Search Bar on Category Banner */}
+                    <div className="bg-white rounded-sm overflow-hidden max-w-4xl my-3 text-[#1B211D] border border-black/10">
                       {/* Row 1: Generous Search Input & Search Action Button */}
                       <div className="p-2.5 sm:p-3 flex items-center gap-2">
                         <div className="flex items-center gap-2.5 sm:gap-3 w-full flex-1 min-w-0 px-2 sm:px-3 relative">
@@ -3487,19 +3554,19 @@ export default function App() {
                       </div>
 
                       {/* Row 2: Secondary Filter Controls (Visually distinct filter tray) */}
-                      <div className="bg-[#FAF8F5] border-t border-[#EAE5DC] px-3 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs sm:text-[13px]">
+                      <div className="bg-[#FAF8F5] border-t border-[#EAE5DC] px-3 py-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs sm:text-[14.5px]">
                         {/* Category / Subcategory Dropdown */}
                         <div className="flex items-center gap-2 w-full sm:flex-1 min-w-0">
-                          <span className="text-[#3F4842] font-bold w-[62px] sm:w-auto shrink-0 text-[12.5px] sm:text-[13px]">
+                          <span className="text-[#3F4842] font-bold w-[62px] sm:w-auto shrink-0 text-[14px] sm:text-[14.5px]">
                             {lang === 'nl' ? 'Branche:' : 'Branche:'}
                           </span>
                           <select
                             value={activeCategory}
                             onChange={(e) => handleCategoryChange(e.target.value)}
-                            className="flex-1 w-full border border-[#D5D0C5] rounded-md px-2.5 sm:px-3 py-1.5 text-[13px] sm:text-[13.5px] font-medium text-[#1B211D] bg-white hover:border-[#0F4C2E]/50 focus:outline-none focus:ring-2 focus:ring-[#F2761B]/20 cursor-pointer transition-colors shadow-2xs truncate"
+                            className="flex-1 w-full border border-[#D5D0C5] rounded-md px-2.5 sm:px-3 py-1.5 text-[14.5px] sm:text-[14.5px] font-medium text-[#1B211D] bg-white hover:border-[#0F4C2E]/50 focus:outline-none focus:ring-2 focus:ring-[#F2761B]/20 cursor-pointer transition-colors shadow-2xs truncate"
                             title={lang === 'nl' ? 'Branche kiezen' : 'Branche wählen'}
                           >
-                            <option value="Alle">{lang === 'nl' ? '🌐 Alle categorieën' : '🌐 Alle Kategorien'}</option>
+                            <option value="Alle">{lang === 'nl' ? 'Alle categorieën' : 'Alle Kategorien'}</option>
                             {categories.map(c => (
                               <optgroup key={c.name} label={t(c.name)}>
                                 <option value={c.name}>{lang === 'nl' ? `Alle in ${t(c.name)}` : `Alle in ${t(c.name)}`}</option>
@@ -3513,7 +3580,7 @@ export default function App() {
 
                         {/* Location Dropdown */}
                         <div className="flex items-center gap-2 w-full sm:flex-1 min-w-0">
-                          <span className="text-[#3F4842] font-bold w-[62px] sm:w-auto shrink-0 text-[12.5px] sm:text-[13px]">
+                          <span className="text-[#3F4842] font-bold w-[62px] sm:w-auto shrink-0 text-[14px] sm:text-[14.5px]">
                             {lang === 'nl' ? 'Plaats:' : 'Ort:'}
                           </span>
                           <select
@@ -3533,7 +3600,7 @@ export default function App() {
                                 window.history.pushState(null, '', loc !== 'Alle' ? `${url}?ort=${encodeURIComponent(loc)}` : url);
                               }
                             }}
-                            className="flex-1 w-full border border-[#D5D0C5] rounded-md px-2.5 sm:px-3 py-1.5 text-[13px] sm:text-[13.5px] font-medium text-[#1B211D] bg-white hover:border-[#0F4C2E]/50 focus:outline-none focus:ring-2 focus:ring-[#F2761B]/20 cursor-pointer transition-colors shadow-2xs truncate"
+                            className="flex-1 w-full border border-[#D5D0C5] rounded-md px-2.5 sm:px-3 py-1.5 text-[14.5px] sm:text-[14.5px] font-medium text-[#1B211D] bg-white hover:border-[#0F4C2E]/50 focus:outline-none focus:ring-2 focus:ring-[#F2761B]/20 cursor-pointer transition-colors shadow-2xs truncate"
                           >
                             <option value="Alle">{t("allTowns")}</option>
                             {availableLocations.map(d => (
@@ -3553,7 +3620,7 @@ export default function App() {
                                 handleCategoryChange('Alle');
                               }
                             }}
-                            className="text-[12px] text-[#5F6B63] hover:text-[#0F4C2E] font-medium underline transition-colors cursor-pointer shrink-0 self-end sm:self-center sm:ml-auto"
+                            className="text-[14px] text-[#5F6B63] hover:text-[#0F4C2E] font-medium underline transition-colors cursor-pointer shrink-0 self-end sm:self-center sm:ml-auto"
                           >
                             {lang === 'nl' ? 'Reset' : 'Filter zurücksetzen'}
                           </button>
@@ -3571,7 +3638,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => handleCategoryChange('Alle')}
-                            className="inline-flex items-center gap-1.5 text-[12.5px] bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full backdrop-blur-xs transition-colors cursor-pointer border border-white/20"
+                            className="inline-flex items-center gap-1.5 text-[14px] bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-sm transition-colors cursor-pointer border border-white/25"
                           >
                             <Building2 className="w-3 h-3 opacity-80" />
                             <span>
@@ -3587,7 +3654,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setOnlySundayOpenFilter(!onlySundayOpenFilter)}
-                          className={`inline-flex items-center gap-1.5 text-[12.5px] px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer border ${
+                          className={`inline-flex items-center gap-1.5 text-[14px] px-3 py-1.5 rounded-md font-semibold transition-all cursor-pointer border ${
                             onlySundayOpenFilter 
                               ? 'bg-amber-400 text-amber-950 border-amber-300 shadow-sm' 
                               : 'bg-white/15 hover:bg-white/25 text-white border-white/20'
@@ -3599,8 +3666,8 @@ export default function App() {
                         </button>
 
                         <div className="flex bg-white/12 rounded-md p-1">
-                          <button type="button" onClick={() => setViewMode('list')} className={`border-none rounded px-3 py-1.5 text-[13px] font-semibold cursor-pointer ${viewMode === 'list' ? 'bg-white text-[#1B211D]' : 'bg-transparent text-white hover:bg-white/10'}`}>{t("viewList")}</button>
-                          <button type="button" onClick={() => setViewMode('map')} className={`border-none rounded px-3 py-1.5 text-[13px] font-semibold cursor-pointer ${viewMode === 'map' ? 'bg-white text-[#1B211D]' : 'bg-transparent text-white hover:bg-white/10'}`}>{t("viewMap")}</button>
+                          <button type="button" onClick={() => setViewMode('list')} className={`border-none rounded px-3 py-1.5 text-[14.5px] font-semibold cursor-pointer ${viewMode === 'list' ? 'bg-white text-[#1B211D]' : 'bg-transparent text-white hover:bg-white/10'}`}>{t("viewList")}</button>
+                          <button type="button" onClick={() => setViewMode('map')} className={`border-none rounded px-3 py-1.5 text-[14.5px] font-semibold cursor-pointer ${viewMode === 'map' ? 'bg-white text-[#1B211D]' : 'bg-transparent text-white hover:bg-white/10'}`}>{t("viewMap")}</button>
                         </div>
                       </div>
                     </div>
@@ -3629,7 +3696,7 @@ export default function App() {
               </button>
 
               <div className={`${isMobileSidebarFilterOpen ? 'block' : 'hidden lg:block'}`}>
-                <div className="font-display text-[13px] font-semibold tracking-[0.08em] uppercase text-[#8A928B] mb-[11px]">{lang === 'nl' ? 'Categorie' : 'Kategorie'}</div>
+                <div className="font-display text-[14.5px] font-semibold tracking-[0.08em] uppercase text-[#8A928B] mb-[11px]">{lang === 'nl' ? 'Categorie' : 'Kategorie'}</div>
                 <div className="flex flex-col gap-1 mb-[24px]">
                   <button
                     type="button"
@@ -3645,7 +3712,7 @@ export default function App() {
                       <Building2 className="w-4 h-4 opacity-70" />
                       {t("allCompanies")}
                     </span>
-                    <span className={activeCategory === 'Alle' ? 'text-white/70 text-[13px]' : 'text-[#8A928B] text-[13px]'}>
+                    <span className={activeCategory === 'Alle' ? 'text-white/70 text-[14.5px]' : 'text-[#8A928B] text-[14.5px]'}>
                       {initialBusinesses.filter(b => b.status !== 'pending' && !isBusinessDeactivated(b)).length}
                     </span>
                   </button>
@@ -3669,7 +3736,7 @@ export default function App() {
                         className={`text-left border-none rounded-md px-3 py-2 text-[14.5px] cursor-pointer flex justify-between gap-2 transition-colors ${isActive ? 'bg-[#0F4C2E] text-white font-semibold' : 'bg-transparent text-[#1B211D] font-medium hover:bg-[#F3F0EA]'}`}
                       >
                         <span>{t(group.name)}</span>
-                        <span className={isActive ? 'text-white/70 text-[13px]' : 'text-[#8A928B] text-[13px]'}>{count}</span>
+                        <span className={isActive ? 'text-white/70 text-[14.5px]' : 'text-[#8A928B] text-[14.5px]'}>{count}</span>
                       </button>
                     )
                   })}
@@ -3680,7 +3747,7 @@ export default function App() {
                   if (activeGroup && activeGroup.subcategories.length > 0) {
                     return (
                       <>
-                        <div className="font-display text-[13px] font-semibold tracking-[0.08em] uppercase text-[#8A928B] mb-[11px]">{lang === 'nl' ? 'Branche' : 'Branche'}</div>
+                        <div className="font-display text-[14.5px] font-semibold tracking-[0.08em] uppercase text-[#8A928B] mb-[11px]">{lang === 'nl' ? 'Branche' : 'Branche'}</div>
                         <div className="flex gap-[7px] flex-wrap mb-[24px]">
                           {activeGroup.subcategories.map(sub => {
                             const isSubActive = activeCategory === sub;
@@ -3697,7 +3764,7 @@ export default function App() {
                                   if(isMobileSidebarFilterOpen) setIsMobileSidebarFilterOpen(false);
                                   window.scrollTo({top: 0, behavior: 'smooth'});
                                 }}
-                                className={`border rounded-md px-3 py-1.5 text-[13px] font-medium cursor-pointer transition-colors ${isSubActive ? 'border-[#0F4C2E] bg-[#0F4C2E] text-white' : 'border-[#E7E2DA] bg-transparent text-[#1B211D] hover:border-[#0F4C2E]'}`}
+                                className={`border rounded-md px-3 py-1.5 text-[14.5px] font-medium cursor-pointer transition-colors ${isSubActive ? 'border-[#0F4C2E] bg-[#0F4C2E] text-white' : 'border-[#E7E2DA] bg-transparent text-[#1B211D] hover:border-[#0F4C2E]'}`}
                               >
                                 {t(sub)}
                               </button>
@@ -3710,7 +3777,7 @@ export default function App() {
                   return null;
                 })()}
 
-                <div className="font-display text-[13px] font-semibold tracking-[0.08em] uppercase text-[#8A928B] mb-[11px]">{lang === 'nl' ? 'Dorp / Wijk' : 'Ortsteil'}</div>
+                <div className="font-display text-[14.5px] font-semibold tracking-[0.08em] uppercase text-[#8A928B] mb-[11px]">{lang === 'nl' ? 'Dorp / Wijk' : 'Ortsteil'}</div>
                 <div className="flex gap-[7px] flex-wrap mb-[24px]">
                   {['Alle', ...availableLocations].map(d => {
                     const isDistActive = activeLocation === d;
@@ -3734,7 +3801,7 @@ export default function App() {
                           }
                           if(isMobileSidebarFilterOpen) setIsMobileSidebarFilterOpen(false);
                         }}
-                        className={`border rounded-md px-3 py-1.5 text-[13px] font-medium cursor-pointer transition-colors ${isDistActive ? 'border-[#0F4C2E] bg-[#0F4C2E] text-white' : 'border-[#E7E2DA] bg-transparent text-[#1B211D] hover:border-[#0F4C2E]'}`}
+                        className={`border rounded-md px-3 py-1.5 text-[14.5px] font-medium cursor-pointer transition-colors ${isDistActive ? 'border-[#0F4C2E] bg-[#0F4C2E] text-white' : 'border-[#E7E2DA] bg-transparent text-[#1B211D] hover:border-[#0F4C2E]'}`}
                       >
                         {d === 'Alle' ? t("allTowns") : d}
                       </button>
@@ -3810,7 +3877,7 @@ export default function App() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
-                    className="bg-transparent border-none text-[13.5px] font-semibold text-[#1B211D] focus:outline-none cursor-pointer pr-1"
+                    className="bg-transparent border-none text-[14.5px] font-semibold text-[#1B211D] focus:outline-none cursor-pointer pr-1"
                   >
                     <option value="featured">{t("sortFeatured")}</option>
                     <option value="rating">{t("sortRating")}</option>
@@ -3866,12 +3933,12 @@ export default function App() {
                           <span className="font-bold text-sm text-white block leading-tight">
                             {lang === 'nl' ? 'Actuele brandstofprijzen' : 'Aktuelle Spritpreise'}
                           </span>
-                          <span className="text-[10px] bg-emerald-400/25 text-emerald-200 font-bold px-1.5 py-0.2 rounded border border-emerald-300/30 inline-flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="text-[14px] bg-emerald-400/25 text-emerald-200 font-bold px-1.5 py-0.2 rounded border border-emerald-300/30 inline-flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                             {lang === 'nl' ? 'Live data' : 'Live-Preise'}
                           </span>
                         </div>
-                        <span className="text-[11.5px] text-emerald-100/80 block mt-0.5">
+                        <span className="text-[14.5px] text-emerald-100/80 block mt-0.5">
                           {lang === 'nl' ? 'Live tankstations & calculator' : 'Live Diesel, E10 & E5 vergleichen'}
                         </span>
                       </div>
@@ -3903,11 +3970,11 @@ export default function App() {
                           <span className="font-bold text-sm text-white block leading-tight">
                             {lang === 'nl' ? 'Nooddiensten' : 'Notdienste & Notruf'}
                           </span>
-                          <span className="text-[10px] bg-red-400/30 text-red-200 font-bold px-1.5 py-0.2 rounded border border-red-300/30">
+                          <span className="text-[14px] bg-red-400/30 text-red-200 font-bold px-1.5 py-0.2 rounded border border-red-300/30">
                             24/7 Live
                           </span>
                         </div>
-                        <span className="text-[11.5px] text-red-100/90 block mt-0.5">
+                        <span className="text-[14.5px] text-red-100/90 block mt-0.5">
                           {lang === 'nl' ? 'Apotheek-spoeddienst & ziekenhuizen' : 'Apotheken-Notdienst, Notaufnahmen & 112'}
                         </span>
                       </div>
@@ -4094,10 +4161,10 @@ export default function App() {
                                 >
                                   <div>
                                     <div className="font-semibold text-[#1B211D] text-[15.5px] mb-1 leading-tight">{bus.name}</div>
-                                    <div className="text-[13px] text-[#5F6B63]">{extractLocation(bus)}</div>
+                                    <div className="text-[14.5px] text-[#5F6B63]">{extractLocation(bus)}</div>
                                   </div>
                                   <div className="mt-3">
-                                    <span className="inline-flex items-center gap-1.5 bg-[#E8F1EB] text-[#0F4C2E] px-2.5 py-1 rounded-md text-[12px] font-semibold">
+                                    <span className="inline-flex items-center gap-1.5 bg-[#E8F1EB] text-[#0F4C2E] px-2.5 py-1 rounded-md text-[14px] font-semibold">
                                       <span className="w-1.5 h-1.5 rounded-full bg-[#0F4C2E]"></span>
                                       Jetzt geöffnet
                                     </span>
@@ -4168,89 +4235,61 @@ export default function App() {
 
               {/* Special Spritpreise CTA Card under advertisement */}
               {(activeCategory === 'Tankstellen' || activeCategory === 'Mobilität & KFZ' || activeCategory === 'Einzelhandel') && (
-                <div className="w-full rounded-2xl bg-gradient-to-b from-[#0F4C2E] via-[#0D4429] to-[#082C1A] text-white p-5 text-center shadow-lg border border-[#0F4C2E] flex flex-col gap-3 transition-all relative overflow-hidden group">
-                  {/* Subtle decorative glow */}
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#F2761B]/20 rounded-full blur-2xl pointer-events-none -mr-8 -mt-8" />
-                  
-                  <div className="relative z-10 flex flex-col items-center">
-                    <div className="inline-flex items-center gap-1.5 bg-emerald-500/25 backdrop-blur-sm text-emerald-200 border border-emerald-400/40 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase mb-3 shadow-xs">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      {lang === 'nl' ? 'Live data' : 'Live-Preise'}
-                    </div>
-
-                    <div className="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-md text-white border border-white/25 flex items-center justify-center mb-2.5 shadow-sm group-hover:scale-105 transition-transform">
-                      <Fuel className="w-6 h-6 text-white" />
-                    </div>
-
-                    <h4 className="font-display font-bold text-[17px] text-white mb-1.5 leading-snug">
-                      {lang === 'nl' ? 'Actuele brandstofprijzen' : 'Aktuelle Spritpreise'}
-                    </h4>
-
-                    <p className="text-[12.5px] text-emerald-100/90 mb-4 leading-relaxed max-w-[210px] mx-auto">
-                      {lang === 'nl'
-                        ? 'Live prijzen van alle tankstations in Winterberg vergelijken en tankkosten berekenen.'
-                        : 'Live Diesel-, E10- & E5-Preise vergleichen und Tankkosten berechnen.'}
-                    </p>
-
-                    <a
-                      href={getPath(lang === 'nl' ? '/actuele-brandstofprijzen' : '/aktuelle-spritpreise')}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        resetToDirectory();
-                        setIsFuelPricesMode(true);
-                        window.history.pushState(null, '', getPath(lang === 'nl' ? '/actuele-brandstofprijzen' : '/aktuelle-spritpreise'));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[#F2761B] hover:bg-[#D65F0C] text-white py-3 px-4 rounded-xl font-bold text-[13.5px] shadow-md hover:shadow-lg transition-all cursor-pointer no-underline group-hover:translate-y-[-1px]"
-                    >
-                      <Fuel className="w-4 h-4" />
-                      <span>{lang === 'nl' ? 'Spritpreise ansehen →' : 'Spritpreise ansehen →'}</span>
-                    </a>
+                <div className="w-full bg-[#0F4C2E] text-white p-5 border-t-[3px] border-t-[#F2761B] flex flex-col gap-3">
+                  <div className="text-[14.5px] font-bold tracking-wider uppercase text-[#FFB37A]">
+                    {lang === 'nl' ? 'Live data' : 'Live-Preise'}
                   </div>
+                  <h4 className="font-display font-bold text-[18px] text-white m-0 leading-snug">
+                    {lang === 'nl' ? 'Actuele brandstofprijzen' : 'Aktuelle Spritpreise'}
+                  </h4>
+                  <p className="text-[14.5px] text-white/80 m-0 leading-relaxed">
+                    {lang === 'nl'
+                      ? 'Live prijzen van alle tankstations in Winterberg vergelijken.'
+                      : 'Live Diesel-, E10- & E5-Preise in Winterberg vergleichen.'}
+                  </p>
+                  <a
+                    href={getPath(lang === 'nl' ? '/actuele-brandstofprijzen' : '/aktuelle-spritpreise')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      resetToDirectory();
+                      setIsFuelPricesMode(true);
+                      window.history.pushState(null, '', getPath(lang === 'nl' ? '/actuele-brandstofprijzen' : '/aktuelle-spritpreise'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="w-full inline-flex items-center justify-center bg-[#F2761B] hover:bg-[#D65F0C] text-white py-2.5 px-4 rounded-sm font-bold text-[14.5px] transition-colors cursor-pointer no-underline mt-1"
+                  >
+                    {lang === 'nl' ? 'Brandstofprijzen bekijken →' : 'Spritpreise ansehen →'}
+                  </a>
                 </div>
               )}
 
               {/* Special Notdienste CTA Card under advertisement */}
               {(activeCategory === 'Apotheken' || activeCategory === 'Ärzte & Praxen' || activeCategory === 'Zahnärzte' || activeCategory === 'Gesundheit & Medizin') && (
-                <div className="w-full rounded-2xl bg-gradient-to-b from-[#991B1B] via-[#7F1D1D] to-[#450A0A] text-white p-5 text-center shadow-lg border border-red-700 flex flex-col gap-3 transition-all relative overflow-hidden group">
-                  {/* Subtle decorative glow */}
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/20 rounded-full blur-2xl pointer-events-none -mr-8 -mt-8" />
-                  
-                  <div className="relative z-10 flex flex-col items-center">
-                    <div className="inline-flex items-center gap-1.5 bg-red-500/25 backdrop-blur-sm text-red-200 border border-red-400/40 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase mb-3 shadow-xs">
-                      <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
-                      {lang === 'nl' ? '24/7 Spoedhulp' : '24/7 Notfall-Auskunft'}
-                    </div>
-
-                    <div className="w-12 h-12 rounded-xl bg-white/15 backdrop-blur-md text-white border border-white/25 flex items-center justify-center mb-2.5 shadow-sm group-hover:scale-105 transition-transform">
-                      <Siren className="w-6 h-6 text-white" />
-                    </div>
-
-                    <h4 className="font-display font-bold text-[17px] text-white mb-1.5 leading-snug">
-                      {lang === 'nl' ? 'Nooddiensten & Notfall' : 'Notdienste & Notfallnummern'}
-                    </h4>
-
-                    <p className="text-[12.5px] text-red-100/90 mb-4 leading-relaxed max-w-[210px] mx-auto">
-                      {lang === 'nl'
-                        ? 'Actuele apotheek-spoeddienst, ziekenhuizen met spoedopname en 112 leidraad.'
-                        : 'Tagesaktueller Apotheken-Notdienst, Notaufnahmen im Sauerland & Notruf-Leitfaden.'}
-                    </p>
-
-                    <a
-                      href={getPath(lang === 'nl' ? '/nooddiensten' : '/notdienste')}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        resetToDirectory();
-                        setIsEmergencyMode(true);
-                        window.history.pushState(null, '', getPath(lang === 'nl' ? '/nooddiensten' : '/notdienste'));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-red-50 text-red-700 py-3 px-4 rounded-xl font-bold text-[13.5px] shadow-md hover:shadow-lg transition-all cursor-pointer no-underline group-hover:translate-y-[-1px]"
-                    >
-                      <Siren className="w-4 h-4" />
-                      <span>{lang === 'nl' ? 'Nooddiensten openen →' : 'Notdienste ansehen →'}</span>
-                    </a>
+                <div className="w-full bg-[#7F1D1D] text-white p-5 border-t-[3px] border-t-white/80 flex flex-col gap-3">
+                  <div className="text-[14.5px] font-bold tracking-wider uppercase text-red-200">
+                    {lang === 'nl' ? '24/7 Spoedhulp' : '24/7 Notfall-Auskunft'}
                   </div>
+                  <h4 className="font-display font-bold text-[18px] text-white m-0 leading-snug">
+                    {lang === 'nl' ? 'Nooddiensten & Notfall' : 'Notdienste & Notfallnummern'}
+                  </h4>
+                  <p className="text-[14.5px] text-red-100/85 m-0 leading-relaxed">
+                    {lang === 'nl'
+                      ? 'Actuele apotheek-spoeddienst, ziekenhuizen en 112 leidraad.'
+                      : 'Tagesaktueller Apotheken-Notdienst, Notaufnahmen & Notruf-Leitfaden.'}
+                  </p>
+                  <a
+                    href={getPath(lang === 'nl' ? '/nooddiensten' : '/notdienste')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      resetToDirectory();
+                      setIsEmergencyMode(true);
+                      window.history.pushState(null, '', getPath(lang === 'nl' ? '/nooddiensten' : '/notdienste'));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="w-full inline-flex items-center justify-center bg-white hover:bg-red-50 text-red-800 py-2.5 px-4 rounded-sm font-bold text-[14.5px] transition-colors cursor-pointer no-underline mt-1"
+                  >
+                    {lang === 'nl' ? 'Nooddiensten openen →' : 'Notdienste ansehen →'}
+                  </a>
                 </div>
               )}
             </div>
@@ -4493,7 +4532,7 @@ export default function App() {
                   <div className="flex items-center gap-1.5">
                     <span>{lang === 'nl' ? 'Opdrachten' : 'Auftragsbörse'}</span>
                   </div>
-                  <span className="text-[10px] text-[#5F6B63] font-normal">Handwerk & Bau</span>
+                  <span className="text-[14px] text-[#5F6B63] font-normal">Handwerk & Bau</span>
                 </div>
               </a>
 
@@ -4563,7 +4602,7 @@ export default function App() {
                         }`}
                       >
                         <span>{t(group.name)}</span>
-                        <span className={`text-[11.5px] font-bold px-2 py-0.5 rounded ${activeCategory === group.name ? 'bg-white/20 text-white' : 'bg-[#FAF8F5] text-[#5F6B63]'}`}>
+                        <span className={`text-[14.5px] font-bold px-2 py-0.5 rounded ${activeCategory === group.name ? 'bg-white/20 text-white' : 'bg-[#FAF8F5] text-[#5F6B63]'}`}>
                           {count}
                         </span>
                       </a>
@@ -4595,7 +4634,7 @@ export default function App() {
                               setIsMobileNavOpen(false);
                               window.scrollTo({ top: 0, behavior: 'smooth' });
                             }}
-                            className={`block w-full text-left px-3 py-2 text-[13.5px] font-medium rounded-md transition-colors ${
+                            className={`block w-full text-left px-3 py-2 text-[14.5px] font-medium rounded-md transition-colors ${
                               activeCategory === sub ? 'bg-[#0F4C2E] text-white' : 'text-[#5F6B63] hover:bg-black/5'
                             }`}
                           >
@@ -4650,7 +4689,7 @@ export default function App() {
             >
               {currentUser ? (
                 <>
-                  <div className="w-5 h-5 rounded-full flex items-center justify-center bg-[#F2761B] text-white text-[10px]">
+                  <div className="w-5 h-5 rounded-full flex items-center justify-center bg-[#F2761B] text-white text-[14px]">
                     {currentUser.email ? currentUser.email.substring(0, 2).toUpperCase() : 'A'}
                   </div>
                   Account Dashboard
@@ -4667,7 +4706,7 @@ export default function App() {
       )}
 
       <footer 
-        className="relative overflow-hidden" 
+        className="relative overflow-hidden border-t-[3px] border-t-[#F2761B]" 
         style={{ background: '#06301C', color: 'rgba(255,255,255,0.78)', marginTop: 'auto' }}
       >
         <HeaderShapeDivider
@@ -4690,12 +4729,12 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' }); 
               }}
             >
-              <span className="font-display text-[13px] font-medium text-white/70">{lang === 'nl' ? 'De' : 'Das'}</span>
+              <span className="font-display text-[14.5px] font-medium text-white/70">{lang === 'nl' ? 'De' : 'Das'}</span>
               <span className="font-display text-[22px] font-extrabold tracking-widest text-white block leading-tight">WINTERBERG</span>
               <svg viewBox="0 0 200 10" preserveAspectRatio="none" className="w-full h-[7px] block mt-0.5">
                 <path d="M3 7C38 2 78 1 118 4c28 2 52 5 79 1" stroke="#F2761B" strokeWidth="3.4" fill="none" strokeLinecap="round"/>
               </svg>
-              <span className="font-display text-[12px] font-semibold tracking-[0.32em] text-white/90 block mt-1">{lang === 'nl' ? 'BEDRIJVENGIDS' : 'VERZEICHNIS'}</span>
+              <span className="font-display text-[14px] font-semibold tracking-[0.32em] text-white/90 block mt-1">{lang === 'nl' ? 'BEDRIJVENGIDS' : 'VERZEICHNIS'}</span>
             </div>
             <p className="text-[14.5px] leading-relaxed mt-4 max-w-[52ch]">
               {lang === 'nl' 
@@ -4708,10 +4747,10 @@ export default function App() {
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="Winterberg Verzeichnis auf Instagram"
-                className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-[#F2761B] text-white text-[13.5px] font-medium transition-all group border border-white/10 shadow-xs"
+                className="inline-flex items-center gap-2 text-white underline decoration-[#F2761B] underline-offset-4 hover:text-[#FFB37A] text-[14px] font-semibold transition-colors"
               >
-                <Instagram className="w-4 h-4 text-[#F2761B] group-hover:text-white transition-colors" />
-                <span>Instagram: <span className="text-white/90 group-hover:text-white">@winterberg.verzeichnis</span></span>
+                <Instagram className="w-4 h-4 text-[#F2761B]" />
+                <span>Instagram: @winterberg.verzeichnis</span>
               </a>
             </div>
           </div>
@@ -5117,7 +5156,7 @@ export default function App() {
           </div>
         </div>
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.12)' }}>
-          <div className="max-w-[1180px] mx-auto px-6 py-4 text-[13px] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="max-w-[1180px] mx-auto px-6 py-4 text-[14.5px] flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>© {new Date().getFullYear()} {lang === 'nl' ? 'De Winterberg Bedrijvengids' : 'Das Winterberg Verzeichnis'} · {t("projectBy")} <a href="https://sichtbar-online.com" target="_blank" rel="noopener noreferrer" className="hover:text-orange-500 transition-colors">SICHTBAR SEO Simon Kräling</a></span>
             <a 
               href="https://www.instagram.com/winterberg.verzeichnis/" 
@@ -5178,7 +5217,7 @@ export default function App() {
               <Bell className="w-5 h-5 animate-bounce" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-[11px] font-bold text-[#0F4C2E] uppercase tracking-wider mb-0.5">
+              <div className="text-[14.5px] font-bold text-[#0F4C2E] uppercase tracking-wider mb-0.5">
                 Eilmeldung
               </div>
               <div className="text-sm font-bold text-gray-900 truncate">
@@ -5713,7 +5752,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                 <label className="block text-xs font-bold text-[#0F4C2E] uppercase tracking-wider">
                   Überschrift (Niederländisch) 🇳🇱
                 </label>
-                <span className="text-[11px] text-gray-500">Wird für NL-Besucher angezeigt (leer = automatische Übersetzung)</span>
+                <span className="text-[14.5px] text-gray-500">Wird für NL-Besucher angezeigt (leer = automatische Übersetzung)</span>
               </div>
               <input 
                 type="text" 
@@ -5951,7 +5990,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                   <span className="text-xs font-bold text-[#0F4C2E] flex items-center gap-1.5">
                     <Bell className="w-3.5 h-3.5" /> Push-Benachrichtigung an alle Abonnenten senden
                   </span>
-                  <span className="text-[11px] text-[#5F6B63] block">
+                  <span className="text-[14.5px] text-[#5F6B63] block">
                     Informiert alle angemeldeten Smartphones und Desktop-Nutzer sofort beim Veröffentlichen.
                   </span>
                 </div>
@@ -5995,7 +6034,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                       <div className="relative rounded-md overflow-hidden border border-[#E7E2DA] bg-[#FAF8F5] h-[110px]">
                         <img src={item.imageUrl} alt="Preview" className="w-full h-full object-cover" />
                         {item.isAiGenerated && (
-                          <span className="absolute top-1.5 right-1.5 bg-black/75 backdrop-blur-xs text-white text-[9.5px] font-semibold px-1.5 py-0.5 rounded">
+                          <span className="absolute top-1.5 right-1.5 bg-black/75 backdrop-blur-xs text-white text-[14px] font-semibold px-1.5 py-0.5 rounded">
                             KI
                           </span>
                         )}
@@ -6010,7 +6049,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                       <div className="mt-2 space-y-1.5">
                         <label 
                           title="1-Klick-Umschaltung für KI-Hinweis"
-                          className="flex items-center gap-1.5 cursor-pointer select-none bg-[#FAF8F5] hover:bg-[#F3F0EA] border border-[#E7E2DA] px-2 py-1 rounded text-[11px] font-semibold text-[#1B211D] transition-colors"
+                          className="flex items-center gap-1.5 cursor-pointer select-none bg-[#FAF8F5] hover:bg-[#F3F0EA] border border-[#E7E2DA] px-2 py-1 rounded text-[14.5px] font-semibold text-[#1B211D] transition-colors"
                         >
                           <input 
                             type="checkbox"
@@ -6031,7 +6070,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                           }}
                           placeholder="Bildquelle..."
                           title="Bildquelle / Bildnachweis (speichert automatisch beim Verlassen)"
-                          className="w-full text-[11px] border border-[#E7E2DA] rounded px-2 py-1 bg-white focus:outline-none focus:border-[#0F4C2E]"
+                          className="w-full text-[14.5px] border border-[#E7E2DA] rounded px-2 py-1 bg-white focus:outline-none focus:border-[#0F4C2E]"
                         />
                       </div>
                     )}
@@ -6046,7 +6085,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                         <button
                           type="button"
                           onClick={() => handleToggleStatus(item.id, item.status)}
-                          className="bg-[#FDF3D3] text-[#96700B] hover:bg-[#fae7b4] rounded px-2.5 py-0.5 text-[11px] font-bold cursor-pointer transition-colors"
+                          className="bg-[#FDF3D3] text-[#96700B] hover:bg-[#fae7b4] rounded px-2.5 py-0.5 text-[14.5px] font-bold cursor-pointer transition-colors"
                           title="Klicken zum Freigeben"
                         >
                           ⏳ NEU (In Prüfung)
@@ -6055,7 +6094,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                         <button
                           type="button"
                           onClick={() => handleToggleStatus(item.id, item.status)}
-                          className="bg-[#E8F1EB] text-[#0F4C2E] hover:bg-[#d4e6d9] rounded px-2.5 py-0.5 text-[11px] font-bold cursor-pointer transition-colors"
+                          className="bg-[#E8F1EB] text-[#0F4C2E] hover:bg-[#d4e6d9] rounded px-2.5 py-0.5 text-[14.5px] font-bold cursor-pointer transition-colors"
                           title="Klicken zum Zurückstellen"
                         >
                           ✓ FREIGEGEBEN
@@ -6063,29 +6102,29 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                       )}
 
                       {item.isAiGenerated && (
-                        <span className="bg-purple-100 text-purple-800 rounded px-2 py-0.5 text-[11px] font-semibold flex items-center gap-1">
+                        <span className="bg-purple-100 text-purple-800 rounded px-2 py-0.5 text-[14.5px] font-semibold flex items-center gap-1">
                           <Sparkles className="w-3 h-3" /> KI-Bild
                         </span>
                       )}
 
                       {item.imageSource && (
-                        <span className="bg-gray-100 text-gray-700 rounded px-2 py-0.5 text-[11px] font-medium">
+                        <span className="bg-gray-100 text-gray-700 rounded px-2 py-0.5 text-[14.5px] font-medium">
                           Quelle: {item.imageSource}
                         </span>
                       )}
 
                       {item.title_nl ? (
-                        <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded px-2 py-0.5 text-[11px] font-semibold flex items-center gap-1">
+                        <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded px-2 py-0.5 text-[14.5px] font-semibold flex items-center gap-1">
                           🇳🇱 NL bereit
                         </span>
                       ) : (
-                        <span className="bg-amber-50 text-amber-800 border border-amber-200 rounded px-2 py-0.5 text-[11px] font-medium flex items-center gap-1">
+                        <span className="bg-amber-50 text-amber-800 border border-amber-200 rounded px-2 py-0.5 text-[14.5px] font-medium flex items-center gap-1">
                           ⚠️ NL fehlt
                         </span>
                       )}
                     </div>
 
-                    <div className="text-[12.5px] text-[#5F6B63] mb-2 flex items-center gap-2 flex-wrap">
+                    <div className="text-[14px] text-[#5F6B63] mb-2 flex items-center gap-2 flex-wrap">
                       <span className="flex items-center gap-1">
                         <User className="w-3.5 h-3.5 text-gray-400" />
                         Von: <strong className="text-[#1B211D]">{item.author}</strong>
@@ -6102,7 +6141,7 @@ function NewsAdminPanel({ theme, activeThemeKey, businesses }: { theme?: any; ac
                       </span>
                     </div>
 
-                    <div className="text-[13.5px] text-[#4A544D] line-clamp-2 break-words overflow-hidden bg-[#FAF8F5] p-3 rounded-md border border-[#EDE8E0]/70 mb-2 w-full max-w-full">
+                    <div className="text-[14.5px] text-[#4A544D] line-clamp-2 break-words overflow-hidden bg-[#FAF8F5] p-3 rounded-md border border-[#EDE8E0]/70 mb-2 w-full max-w-full">
                       {item.content}
                     </div>
 
@@ -6345,25 +6384,25 @@ function RedirectsAdminPanel({ theme, activeThemeKey, categories: catsProp, busi
                   <td className="py-2.5 px-4 whitespace-nowrap">
                     {r.isSystem ? (
                       r.statusCode === 302 ? (
-                        <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded text-[11px] font-bold">
+                        <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded text-[14.5px] font-bold">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                           302 Temporär ({r.type || 'Deaktiviert'})
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-[11px] font-bold">
+                        <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-[14.5px] font-bold">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           301 Permanent ({r.type || 'Kategorie'})
                         </span>
                       )
                     ) : (
-                      <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[11px] font-bold">
+                      <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[14.5px] font-bold">
                         {r.statusCode === 302 ? '302 Manuell' : '301 Manuell'}
                       </span>
                     )}
                   </td>
                   <td className="py-2.5 px-4 text-right whitespace-nowrap">
                     {r.isSystem ? (
-                      <span className="text-[11px] opacity-40 font-medium italic">Aktiv (Geschützt)</span>
+                      <span className="text-[14.5px] opacity-40 font-medium italic">Aktiv (Geschützt)</span>
                     ) : (
                       <button onClick={() => handleDelete(r.id)} className="text-red-500 hover:text-red-700 p-1.5 transition-colors rounded hover:bg-red-50" title="Löschen">
                         <Trash2 className="w-3.5 h-3.5"/>
@@ -6707,7 +6746,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
             <h2 className="text-[26px] font-bold tracking-tight mb-[4px]">
               {isAdmin ? 'Adminbereich' : 'Unternehmens-Dashboard'}
             </h2>
-            <div className="text-[13px] text-[#5F6B63]">
+            <div className="text-[14.5px] text-[#5F6B63]">
               Angemeldet als {currentUser?.email}
               {!isAdmin && allowedBusinesses.length === 1 && (
                 <span className="font-semibold text-[#0F4C2E]"> · Inhaber von {allowedBusinesses[0].name}</span>
@@ -6777,7 +6816,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                 <TabIcon className={`w-4 h-4 ${isTabActive ? 'text-white' : 'text-[#8A928B]'}`} />
                 <span>{tab.label}</span>
                 {typeof tab.badge === 'number' && tab.badge > 0 && (
-                  <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${
+                  <span className={`text-[14px] font-extrabold px-1.5 py-0.5 rounded-sm ${
                     isTabActive ? 'bg-white text-[#0F4C2E]' : 'bg-[#F2761B] text-white'
                   }`}>
                     {tab.badge}
@@ -6828,12 +6867,12 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                         {category.label}
                       </span>
                       {totalCategoryBadge > 0 && (
-                        <span className="bg-[#F2761B] text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0">
+                        <span className="bg-[#F2761B] text-white text-[14px] font-extrabold px-1.5 py-0.5 rounded-full shrink-0">
                           {totalCategoryBadge}
                         </span>
                       )}
                     </div>
-                    <div className={`text-[11px] truncate mt-0.5 ${
+                    <div className={`text-[14.5px] truncate mt-0.5 ${
                       isCategoryActive ? 'text-white/75' : 'text-[#8A928B]'
                     }`}>
                       {category.shortDesc}
@@ -6869,7 +6908,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                   <span>{tab.label}</span>
 
                   {typeof tab.badge === 'number' && tab.badge > 0 && (
-                    <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${
+                    <span className={`text-[14px] font-extrabold px-1.5 py-0.5 rounded-sm ${
                       isTabActive ? 'bg-[#0F4C2E] text-white' : 'bg-[#F2761B] text-white'
                     }`}>
                       {tab.badge}
@@ -6908,7 +6947,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                     <button 
                       key={c}
                       onClick={() => setActiveAdminCategory(c)}
-                      className={`border rounded-md px-3 py-1.5 text-[13.5px] cursor-pointer transition-colors ${activeAdminCategory === c ? 'bg-[#0F4C2E] text-white border-[#0F4C2E]' : 'bg-[#FAF8F5] text-[#4A544D] border-[#E7E2DA] hover:border-[#0F4C2E]'}`}
+                      className={`border rounded-md px-3 py-1.5 text-[14.5px] cursor-pointer transition-colors ${activeAdminCategory === c ? 'bg-[#0F4C2E] text-white border-[#0F4C2E]' : 'bg-[#FAF8F5] text-[#4A544D] border-[#E7E2DA] hover:border-[#0F4C2E]'}`}
                     >
                       {c}
                     </button>
@@ -6917,7 +6956,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                 <select
                   value={activeAdminLocation}
                   onChange={(e) => setActiveAdminLocation(e.target.value)}
-                  className="border border-[#E7E2DA] rounded-md px-3 py-1.5 text-[13.5px] bg-[#FAF8F5] focus:outline-none focus:border-[#0F4C2E]"
+                  className="border border-[#E7E2DA] rounded-md px-3 py-1.5 text-[14.5px] bg-[#FAF8F5] focus:outline-none focus:border-[#0F4C2E]"
                 >
                   <option value="Alle">Alle Ortsteile</option>
                   {Array.from(new Set(allowedBusinesses.map((b: Business) => extractLocation(b)))).filter(d => d && d !== 'Hallenberg' && d !== 'Winterberg-Siedlinghausen').sort().map(d => (
@@ -6959,10 +6998,10 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                     <div className="min-w-0">
                       <div className="flex items-center gap-[9px] flex-wrap">
                         <span className="font-semibold text-[15.5px]">{bus.name}</span>
-                        {bus.isPremium && <span className="bg-[#FFF1E4] text-[#D65F0C] rounded px-2 py-0.5 text-[11px] font-bold">PREMIUM</span>}
+                        {bus.isPremium && <span className="bg-[#FFF1E4] text-[#D65F0C] rounded px-2 py-0.5 text-[14.5px] font-bold">PREMIUM</span>}
                         {(bus.ownerEmail || bus.ownerId) && (
                           <span
-                            className="bg-[#E8F1EB] text-[#0F4C2E] border border-[#C5DFCE] rounded px-2 py-0.5 text-[11px] font-bold inline-flex items-center gap-1"
+                            className="bg-[#E8F1EB] text-[#0F4C2E] border border-[#C5DFCE] rounded px-2 py-0.5 text-[14.5px] font-bold inline-flex items-center gap-1"
                             title={bus.ownerEmail ? `Beansprucht von: ${bus.ownerEmail}` : 'Vom Inhaber beansprucht'}
                           >
                             <ShieldCheck className="w-3 h-3 shrink-0" />
@@ -6970,17 +7009,17 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                           </span>
                         )}
                         {isBusinessDeactivated(bus) ? (
-                          <span className="bg-[#FBEAE7] text-[#C0392B] border border-[#FCD5CC] rounded px-2 py-0.5 text-[11px] font-bold inline-flex items-center gap-1">
+                          <span className="bg-[#FBEAE7] text-[#C0392B] border border-[#FCD5CC] rounded px-2 py-0.5 text-[14.5px] font-bold inline-flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                             DEAKTIVIERT ({(bus as any).deactivationRedirectType || '301'})
                           </span>
                         ) : bus.status === 'pending' ? (
-                          <span className="bg-[#FDF3D3] text-[#96700B] rounded px-2 py-0.5 text-[11px] font-bold">IN PRÜFUNG</span>
+                          <span className="bg-[#FDF3D3] text-[#96700B] rounded px-2 py-0.5 text-[14.5px] font-bold">IN PRÜFUNG</span>
                         ) : (
-                          <span className="bg-[#E8F1EB] text-[#0F4C2E] rounded px-2 py-0.5 text-[11px] font-bold">AKTIV</span>
+                          <span className="bg-[#E8F1EB] text-[#0F4C2E] rounded px-2 py-0.5 text-[14.5px] font-bold">AKTIV</span>
                         )}
                       </div>
-                      <div className="text-[13.5px] text-[#5F6B63] mt-[3px]">
+                      <div className="text-[14.5px] text-[#5F6B63] mt-[3px]">
                         {bus.category} {bus.subcategory ? `· ${bus.subcategory}` : ''} {bus.district ? `· ${bus.district}` : ''}
                       </div>
                     </div>
@@ -7011,7 +7050,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                                 alert("Fehler beim Aktivieren");
                               }
                             }}
-                            className="bg-[#E8F1EB] text-[#0F4C2E] hover:bg-[#D6E7DC] border-none rounded-md px-3.5 py-2 text-[13.5px] font-semibold cursor-pointer transition-colors inline-flex items-center gap-1.5"
+                            className="bg-[#E8F1EB] text-[#0F4C2E] hover:bg-[#D6E7DC] border-none rounded-md px-3.5 py-2 text-[14.5px] font-semibold cursor-pointer transition-colors inline-flex items-center gap-1.5"
                             title="Profil reaktivieren und Weiterleitungen aufheben"
                           >
                             <Eye className="w-4 h-4" />
@@ -7024,7 +7063,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                               setDeactivationType((bus as any).deactivationRedirectType || '301');
                               setDeactivationReason((bus as any).deactivationReason || '');
                             }}
-                            className="bg-[#FFF0ED] text-[#C0392B] hover:bg-[#FCD5CC] border border-[#FCD5CC] rounded-md px-3.5 py-2 text-[13.5px] font-medium cursor-pointer transition-colors inline-flex items-center gap-1.5"
+                            className="bg-[#FFF0ED] text-[#C0392B] hover:bg-[#FCD5CC] border border-[#FCD5CC] rounded-md px-3.5 py-2 text-[14.5px] font-medium cursor-pointer transition-colors inline-flex items-center gap-1.5"
                             title="Unternehmen deaktivieren und Weiterleitung einrichten"
                           >
                             <EyeOff className="w-4 h-4" />
@@ -7075,7 +7114,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                               setApprovingBusinessId(null);
                             }
                           }}
-                          className="bg-[#E8F1EB] text-[#0F4C2E] border-none rounded-md px-3.5 py-2 text-[13.5px] font-medium cursor-pointer hover:bg-[#D6E7DC] disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="bg-[#E8F1EB] text-[#0F4C2E] border-none rounded-md px-3.5 py-2 text-[14.5px] font-medium cursor-pointer hover:bg-[#D6E7DC] disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {approvingBusinessId === bus.id ? 'Wird freigegeben...' : 'Freigeben'}
                         </button>
@@ -7083,7 +7122,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
 
                       <button 
                         onClick={() => { setGeneratorBusiness(bus); setIsGeneratorOpen(true); }}
-                        className="bg-[#E8F1EB] text-[#0F4C2E] hover:bg-[#D6E7DC] border-none rounded-md px-3.5 py-2 text-[13.5px] font-semibold cursor-pointer transition-colors inline-flex items-center gap-1.5"
+                        className="bg-[#E8F1EB] text-[#0F4C2E] hover:bg-[#D6E7DC] border-none rounded-md px-3.5 py-2 text-[14.5px] font-semibold cursor-pointer transition-colors inline-flex items-center gap-1.5"
                         title="Trust-Siegel & Bewertungs-Widget konfigurieren"
                       >
                         <span>⚡ Widget</span>
@@ -7093,7 +7132,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                         href={getBusinessPath(bus)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-[#FAF8F5] text-[#5F6B63] border border-[#EDE8E0] hover:bg-[#EAE5DB] hover:text-[#1B211D] rounded-md px-3 py-2 text-[13.5px] font-medium transition-colors inline-flex items-center gap-1"
+                        className="bg-[#FAF8F5] text-[#5F6B63] border border-[#EDE8E0] hover:bg-[#EAE5DB] hover:text-[#1B211D] rounded-md px-3 py-2 text-[14.5px] font-medium transition-colors inline-flex items-center gap-1"
                         title="Öffentliches Profil im Verzeichnis anzeigen"
                       >
                         <span>Live-Profil</span>
@@ -7102,7 +7141,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
 
                       <button 
                         onClick={() => { setEditingBusiness(bus); setView('edit'); }}
-                        className={`${isAdmin ? 'bg-[#F3F0EA] hover:bg-[#EAE5DB] text-[#1B211D]' : 'bg-[#0F4C2E] hover:bg-[#06301C] text-white shadow-sm'} border-none rounded-md px-4 py-2 text-[13.5px] font-semibold cursor-pointer transition-colors`}
+                        className={`${isAdmin ? 'bg-[#F3F0EA] hover:bg-[#EAE5DB] text-[#1B211D]' : 'bg-[#0F4C2E] hover:bg-[#06301C] text-white shadow-sm'} border-none rounded-md px-4 py-2 text-[14.5px] font-semibold cursor-pointer transition-colors`}
                       >
                         {isAdmin ? 'Bearbeiten' : 'Profil bearbeiten'}
                       </button>
@@ -7111,7 +7150,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                         <button
                           type="button"
                           onClick={() => setActiveTab('abrechnung')}
-                          className="bg-[#FFF1E4] text-[#D65F0C] hover:bg-[#FCE6D3] border border-[#F2761B]/30 rounded-md px-3 py-2 text-[13px] font-bold cursor-pointer transition-colors"
+                          className="bg-[#FFF1E4] text-[#D65F0C] hover:bg-[#FCE6D3] border border-[#F2761B]/30 rounded-md px-3 py-2 text-[14.5px] font-bold cursor-pointer transition-colors"
                         >
                           🌟 Auf Premium upgraden
                         </button>
@@ -7120,7 +7159,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                       {isAdmin && (
                         <button 
                           onClick={() => handleDelete(bus.id)}
-                          className="bg-[#FBEAE7] text-[#C0392B] border-none rounded-md px-3.5 py-2 text-[13.5px] font-medium cursor-pointer hover:bg-[#FADBD5]"
+                          className="bg-[#FBEAE7] text-[#C0392B] border-none rounded-md px-3.5 py-2 text-[14.5px] font-medium cursor-pointer hover:bg-[#FADBD5]"
                         >
                           Löschen
                         </button>
@@ -7155,7 +7194,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
         {/* Schnell-Deaktivierungs Modal mit 301 / 302 Auswahl */}
         {deactivatingBusiness && (
           <div className="fixed inset-0 z-[10001] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[#EDE8E0] relative animate-in zoom-in-95">
+            <div className="bg-white rounded-sm max-w-lg w-full p-6 shadow-2xl border border-[#EDE8E0] relative animate-in zoom-in-95">
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E7E2DA]">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
@@ -7198,7 +7237,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                       />
                       <div>
                         <div className="font-bold text-red-700 text-xs">301 – Permanent weiterleiten (Empfohlen für dauerhaft geschlossene Betriebe)</div>
-                        <div className="text-[11px] text-[#5F6B63] mt-0.5">
+                        <div className="text-[14.5px] text-[#5F6B63] mt-0.5">
                           Suchmaschinen übertragen das Link-Gewicht auf die Übersichtsseite und entfernen das Profil mittelfristig aus dem Suchindex.
                         </div>
                       </div>
@@ -7215,7 +7254,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                       />
                       <div>
                         <div className="font-bold text-amber-700 text-xs">302 – Temporär weiterleiten (Für Umbau, Pause, Saisonende)</div>
-                        <div className="text-[11px] text-[#5F6B63] mt-0.5">
+                        <div className="text-[14.5px] text-[#5F6B63] mt-0.5">
                           Suchmaschinen behalten das Ranking im Suchindex, sodass die Seite bei späterer Reaktivierung sofort wieder rankt.
                         </div>
                       </div>
@@ -7322,16 +7361,16 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                       <div className="flex items-center gap-2 flex-wrap mb-1">
                         <span className="font-bold text-[17px] text-[#1B211D]">{bus.name}</span>
                         {bus.isPremium ? (
-                          <span className="bg-[#FFF1E4] text-[#D65F0C] rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+                          <span className="bg-[#FFF1E4] text-[#D65F0C] rounded-full px-2.5 py-0.5 text-[14.5px] font-bold">
                             PREMIUM WHITE-LABEL
                           </span>
                         ) : (
-                          <span className="bg-emerald-100 text-[#0F4C2E] rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+                          <span className="bg-emerald-100 text-[#0F4C2E] rounded-full px-2.5 py-0.5 text-[14.5px] font-bold">
                             BASIS-SIEGEL (KOSTENLOS)
                           </span>
                         )}
                       </div>
-                      <div className="text-[13.5px] text-[#5F6B63] flex items-center gap-3">
+                      <div className="text-[14.5px] text-[#5F6B63] flex items-center gap-3">
                         <span>{bus.category} {bus.district ? `· ${bus.district}` : ''}</span>
                         <span>·</span>
                         <span className="text-[#F2761B] font-bold">{avg} ★ ({revCount} Bewertungen)</span>
@@ -7402,11 +7441,11 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                       <div className="font-semibold text-[15px]">{review.businessName}</div>
                       <div className="text-[#F2761B] tracking-[2px]">{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div>
                     </div>
-                    <div className="text-[13px] text-[#8A928B] mt-[2px]">{review.authorName} · {review.createdAt ? new Date(review.createdAt).toLocaleDateString('de-DE') : (review.date ? new Date(review.date).toLocaleDateString('de-DE') : '')}</div>
+                    <div className="text-[14.5px] text-[#8A928B] mt-[2px]">{review.authorName} · {review.createdAt ? new Date(review.createdAt).toLocaleDateString('de-DE') : (review.date ? new Date(review.date).toLocaleDateString('de-DE') : '')}</div>
                     {review.text ? (
                       <p className="my-[10px] text-[15px] text-[#4A544D] leading-[1.6]">{review.text}</p>
                     ) : (
-                      <p className="my-[10px] text-[13.5px] text-[#8A928B] italic">(Reine Sterne-Bewertung ohne Text)</p>
+                      <p className="my-[10px] text-[14.5px] text-[#8A928B] italic">(Reine Sterne-Bewertung ohne Text)</p>
                     )}
                     
                     {/* Attached Review Images in Admin */}
@@ -7431,13 +7470,13 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                       <div className="flex gap-[8px]">
                         <button 
                           onClick={() => handleReviewAction(review.businessId, review.id, 'approve')}
-                          className="bg-[#0F4C2E] text-white border-none rounded-md px-4 py-2 text-[13.5px] font-semibold cursor-pointer hover:bg-[#06301C] transition-colors"
+                          className="bg-[#0F4C2E] text-white border-none rounded-md px-4 py-2 text-[14.5px] font-semibold cursor-pointer hover:bg-[#06301C] transition-colors"
                         >
                           Freigeben
                         </button>
                         <button 
                           onClick={() => handleReviewAction(review.businessId, review.id, 'reject')}
-                          className="bg-[#FBEAE7] text-[#C0392B] border-none rounded-md px-4 py-2 text-[13.5px] font-semibold cursor-pointer hover:bg-[#FADBD5]"
+                          className="bg-[#FBEAE7] text-[#C0392B] border-none rounded-md px-4 py-2 text-[14.5px] font-semibold cursor-pointer hover:bg-[#FADBD5]"
                         >
                           Ablehnen
                         </button>
@@ -7465,11 +7504,11 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                       <div className="font-semibold text-[15px]">{review.businessName}</div>
                       <div className="text-[#F2761B] tracking-[2px]">{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</div>
                     </div>
-                    <div className="text-[13px] text-[#8A928B] mt-[2px]">{review.authorName} · {review.date ? new Date(review.date).toLocaleDateString('de-DE') : ''}</div>
+                    <div className="text-[14.5px] text-[#8A928B] mt-[2px]">{review.authorName} · {review.date ? new Date(review.date).toLocaleDateString('de-DE') : ''}</div>
                     {review.text ? (
                       <p className="my-[8px] text-[15px] text-[#4A544D] leading-[1.6]">{review.text}</p>
                     ) : (
-                      <p className="my-[8px] text-[13.5px] text-[#8A928B] italic">(Reine Sterne-Bewertung ohne Text)</p>
+                      <p className="my-[8px] text-[14.5px] text-[#8A928B] italic">(Reine Sterne-Bewertung ohne Text)</p>
                     )}
                     
                     {/* Attached Review Images in Admin (approved) */}
@@ -7508,7 +7547,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                             handleReviewAction(review.businessId, review.id, 'reply', reply);
                           }
                         }}
-                        className={`border-none rounded-md px-3.5 py-2 text-[13px] font-semibold cursor-pointer transition-colors ${review.isPremium ? 'bg-[#F3F0EA] hover:bg-[#EAE5DB]' : 'bg-[#FAF8F5] text-[#A3ABA5]'}`}
+                        className={`border-none rounded-md px-3.5 py-2 text-[14.5px] font-semibold cursor-pointer transition-colors ${review.isPremium ? 'bg-[#F3F0EA] hover:bg-[#EAE5DB]' : 'bg-[#FAF8F5] text-[#A3ABA5]'}`}
                         title={!review.isPremium ? 'Nur für Premium-Kunden' : ''}
                       >
                         Antworten {!review.isPremium && '🔒'}
@@ -7520,7 +7559,7 @@ function AdminDashboard({ theme, activeThemeKey, businesses, setBusinesses, onBu
                               handleReviewAction(review.businessId, review.id, 'delete');
                             }
                           }}
-                          className="bg-[#FBEAE7] text-[#C0392B] border-none rounded-md px-3.5 py-2 text-[13px] font-semibold cursor-pointer hover:bg-[#FADBD5]"
+                          className="bg-[#FBEAE7] text-[#C0392B] border-none rounded-md px-3.5 py-2 text-[14.5px] font-semibold cursor-pointer hover:bg-[#FADBD5]"
                         >
                           Entfernen
                         </button>
@@ -7757,13 +7796,13 @@ function AbrechnungAdminPanel({ isAdmin, currentUser, allowedBusinesses, busines
         <>
           <div className="flex gap-[18px] flex-wrap mb-[24px]">
             <div className="bg-[#FFF8F1] border border-[#FBD9BC] rounded-md px-5 py-4 flex-1 min-w-[200px]">
-              <div className="text-[13px] text-[#96551F]">Premium-Kunden</div>
+              <div className="text-[14.5px] text-[#96551F]">Premium-Kunden</div>
               <div className="font-display text-[32px] font-bold text-[#D65F0C] my-[4px]">
                 {businesses.filter((b: Business) => b.isPremium).length}
               </div>
             </div>
             <div className="bg-[#E8F1EB] border border-[#C5DFCE] rounded-md px-5 py-4 flex-1 min-w-[200px]">
-              <div className="text-[13px] text-[#0F4C2E]">Generierte Rechnungen</div>
+              <div className="text-[14.5px] text-[#0F4C2E]">Generierte Rechnungen</div>
               <div className="font-display text-[32px] font-bold text-[#0F4C2E] my-[4px]">
                 {invoices.length}
               </div>
@@ -7778,7 +7817,7 @@ function AbrechnungAdminPanel({ isAdmin, currentUser, allowedBusinesses, busines
                   <span className="text-[#D65F0C]">★</span>
                   Aktuelle Premium-Kunden ({businesses.filter((b: Business) => b.isPremium).length})
                 </h2>
-                <p className="text-[13px] text-[#5F6B63] m-0 mt-0.5">
+                <p className="text-[14.5px] text-[#5F6B63] m-0 mt-0.5">
                   Alle aktuell freigeschalteten Premium-Unternehmen mit Kontaktdaten und Abonnement-Status
                 </p>
               </div>
@@ -7788,7 +7827,7 @@ function AbrechnungAdminPanel({ isAdmin, currentUser, allowedBusinesses, busines
               <div className="overflow-x-auto border border-[#EDE8E0] rounded-lg">
                 <table className="w-full text-left text-[14px] border-collapse bg-white">
                   <thead>
-                    <tr className="border-b border-[#EDE8E0] bg-[#FAF8F5] text-[#5F6B63] text-[13px]">
+                    <tr className="border-b border-[#EDE8E0] bg-[#FAF8F5] text-[#5F6B63] text-[14.5px]">
                       <th className="py-3 px-4 font-semibold">Unternehmen</th>
                       <th className="py-3 px-4 font-semibold">Ortsteil / Kategorie</th>
                       <th className="py-3 px-4 font-semibold">Kontakt / E-Mail</th>
@@ -7820,14 +7859,14 @@ function AbrechnungAdminPanel({ isAdmin, currentUser, allowedBusinesses, busines
                                 <span className="font-bold text-[#1B211D]">{bus.name}</span>
                               )}
                             </div>
-                            <div className="text-[12px] text-[#8A928B] flex items-center gap-2 mt-0.5">
+                            <div className="text-[14px] text-[#8A928B] flex items-center gap-2 mt-0.5">
                               <span>ID: {bus.id}</span>
                               {bus.phone && <span>· 📞 {bus.phone}</span>}
                             </div>
                           </td>
                           <td className="py-3.5 px-4">
                             <div className="text-[#1B211D] font-medium">{extractLocation(bus)}</div>
-                            <div className="text-[12px] text-[#5F6B63]">{bus.category}{bus.subcategory ? ` · ${bus.subcategory}` : ''}</div>
+                            <div className="text-[14px] text-[#5F6B63]">{bus.category}{bus.subcategory ? ` · ${bus.subcategory}` : ''}</div>
                           </td>
                           <td className="py-3.5 px-4">
                             {contactEmail ? (
@@ -7838,7 +7877,7 @@ function AbrechnungAdminPanel({ isAdmin, currentUser, allowedBusinesses, busines
                               <span className="text-[#8A928B] italic">Keine E-Mail hinterlegt</span>
                             )}
                             {bus.website && (
-                              <a href={bus.website} target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#F2761B] hover:underline inline-flex items-center gap-1 mt-0.5">
+                              <a href={bus.website} target="_blank" rel="noopener noreferrer" className="text-[14px] text-[#F2761B] hover:underline inline-flex items-center gap-1 mt-0.5">
                                 <span>Website</span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
@@ -7846,15 +7885,15 @@ function AbrechnungAdminPanel({ isAdmin, currentUser, allowedBusinesses, busines
                           </td>
                           <td className="py-3.5 px-4">
                             {isCanceling ? (
-                              <span className="bg-amber-100 text-amber-800 text-[11px] font-semibold px-2.5 py-1 rounded-full inline-block">
+                              <span className="bg-amber-100 text-amber-800 text-[14.5px] font-semibold px-2.5 py-1 rounded-full inline-block">
                                 Kündigung vorgemerkt
                               </span>
                             ) : isStripe ? (
-                              <span className="bg-emerald-100 text-[#0F4C2E] text-[11px] font-semibold px-2.5 py-1 rounded-full inline-block">
+                              <span className="bg-emerald-100 text-[#0F4C2E] text-[14.5px] font-semibold px-2.5 py-1 rounded-full inline-block">
                                 Stripe-Abo aktiv
                               </span>
                             ) : (
-                              <span className="bg-blue-50 text-blue-700 text-[11px] font-semibold px-2.5 py-1 rounded-full inline-block">
+                              <span className="bg-blue-50 text-blue-700 text-[14.5px] font-semibold px-2.5 py-1 rounded-full inline-block">
                                 Direkt / Manuell freigeschaltet
                               </span>
                             )}
@@ -7965,13 +8004,13 @@ function AbrechnungAdminPanel({ isAdmin, currentUser, allowedBusinesses, busines
                     {!(bus as any).cancelAtPeriodEnd && (
                       <button 
                         onClick={() => handleCancelSubscription(bus)}
-                        className="bg-white border border-[#D8D2C8] text-[#C0392B] px-3.5 py-1.5 rounded-md text-[13px] font-semibold hover:border-[#C0392B] transition-colors cursor-pointer"
+                        className="bg-white border border-[#D8D2C8] text-[#C0392B] px-3.5 py-1.5 rounded-md text-[14.5px] font-semibold hover:border-[#C0392B] transition-colors cursor-pointer"
                       >
                         Abo kündigen
                       </button>
                     )}
                   </div>
-                  <div className="text-[13px] text-[#4A544D] bg-[#E8F1EB] p-3 rounded-md">
+                  <div className="text-[14.5px] text-[#4A544D] bg-[#E8F1EB] p-3 rounded-md">
                     <strong>Hinweis:</strong> Die Kündigungsfrist beträgt 14 Tage zum Ende der jeweiligen Vertragslaufzeit. Jahresabonnements gehen bei nicht fristgerechter Kündigung automatisch in ein monatlich kündbares Abonnement zum regulären Monatspreis über.
                   </div>
                 </div>

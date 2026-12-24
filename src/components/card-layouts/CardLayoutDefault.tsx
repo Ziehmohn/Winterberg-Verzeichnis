@@ -75,10 +75,10 @@ export function FavoriteButton({ isFav, toggleFavorite, businessId, lang, classN
       }}
       title={isFav ? (lang === 'nl' ? 'Verwijderen uit favorieten' : 'Aus Favoriten entfernen') : (lang === 'nl' ? 'Toevoegen aan favorieten' : 'Als Favorit merken')}
       aria-label={isFav ? 'Aus Favoriten entfernen' : 'Als Favorit merken'}
-      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md pointer-events-auto shrink-0 ${
+      className={`w-7 h-7 rounded-sm flex items-center justify-center transition-colors cursor-pointer pointer-events-auto shrink-0 border ${
         isFav
-          ? 'bg-white text-red-500 hover:scale-110 shadow-red-100'
-          : 'bg-white/90 backdrop-blur-sm text-gray-400 hover:text-red-500 hover:bg-white hover:scale-110'
+          ? 'bg-white border-red-200 text-red-500'
+          : 'bg-white/95 border-[#E2DDD3] text-gray-500 hover:text-red-500 hover:border-red-200'
       } ${className}`}
     >
       <Heart className={`w-4 h-4 transition-transform ${isFav ? 'fill-red-500 text-red-500 scale-110' : ''}`} />
@@ -112,33 +112,24 @@ export function StandardBadges({ data, showRating = true }: { data: CardSharedDa
   return (
     <div className="flex items-center gap-1.5 flex-wrap pointer-events-none">
       {business.isPremium && (
-        <div className="bg-[#FFF1E4] text-[#D65F0C] border border-[#FBD9BC] px-2.5 py-1 rounded-md text-[12px] font-bold shadow-sm backdrop-blur-xs">
+        <div className="bg-white/95 text-[#D65F0C] border border-[#E2DDD3] px-2 py-0.5 text-[14.5px] font-bold uppercase tracking-wider">
           Premium
         </div>
       )}
       {!business.isPremium && isBusinessClaimed(business) && (
-        <div className="bg-[#E8F1EB]/95 text-[#0F4C2E] border border-[#C5DFCE] px-2.5 py-1 rounded-md text-[11.5px] font-bold shadow-sm backdrop-blur-xs flex items-center gap-1">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#0F4C2E] shrink-0" />
-          <span>{lang === 'nl' ? 'Geverifieerd' : 'Verifiziert'}</span>
-        </div>
-      )}
-      {business.isPremium && business.hasShop && (
-        <div className="bg-[#0F4C2E] text-white border border-[#0F4C2E]/30 px-2 py-1 rounded-md text-[11px] font-bold shadow-sm backdrop-blur-xs flex items-center gap-1">
-          <span>🛍️</span>
-          <span>{lang === 'nl' ? 'Webshop' : 'Onlineshop'}</span>
+        <div className="bg-white/95 text-[#0F4C2E] border border-[#E2DDD3] px-2 py-0.5 text-[14.5px] font-bold uppercase tracking-wider">
+          {lang === 'nl' ? 'Geverifieerd' : 'Verifiziert'}
         </div>
       )}
       {isSundayOpen(business.openingHours) && (
-        <div className="bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2 py-1 rounded-md text-[11px] font-bold shadow-sm backdrop-blur-xs flex items-center gap-1">
-          <span>☀️</span>
-          <span>{lang === 'nl' ? 'Zondag open' : 'So. geöffnet'}</span>
+        <div className="bg-white/95 text-[#0F4C2E] border border-[#E2DDD3] px-2 py-0.5 text-[14.5px] font-semibold">
+          {lang === 'nl' ? 'Zondag open' : 'So. geöffnet'}
         </div>
       )}
       {showRating && avgRating && (
-        <div className="bg-white/95 backdrop-blur-sm border border-[#E7E2DA] px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-sm">
-          <span className="text-[#F2761B] text-[13px] leading-none">★</span>
-          <span className="font-bold text-[13.5px] text-[#1B211D]">{avgRating}</span>
-          <span className="text-[12px] text-[#5F6B63]">({reviewCount})</span>
+        <div className="bg-white/95 border border-[#E2DDD3] px-2 py-0.5 flex items-center gap-1">
+          <span className="font-bold text-[14px] text-[#1B211D] tabular-nums">{avgRating}</span>
+          <span className="text-[14.5px] text-[#5F6B63]">({reviewCount})</span>
         </div>
       )}
     </div>
@@ -148,26 +139,18 @@ export function StandardBadges({ data, showRating = true }: { data: CardSharedDa
 export function ClaimFooterHint({ business, lang }: { business: Business; lang: 'de' | 'nl' }) {
   if (!isBusinessClaimed(business)) {
     return (
-      <div className="mt-2 pt-2 border-t border-dashed border-[#EDE8E0] flex items-center justify-between text-[11.5px] text-[#0F4C2E]">
-        <span className="font-semibold flex items-center gap-1 group-hover:underline">
-          <span>{lang === 'nl' ? 'Uw bedrijf? Nu gratis claimen' : 'Ihr Betrieb? Jetzt kostenlos übernehmen'}</span>
-          <span className="text-[#F2761B] font-bold">→</span>
-        </span>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-50 text-[#0F4C2E] border border-emerald-200">
-          0 €
+      <div className="mt-2 pt-2.5 border-t border-[#E2DDD3] flex items-center justify-between text-[14px] text-[#0F4C2E]">
+        <span className="font-semibold group-hover:underline underline-offset-2">
+          {lang === 'nl' ? 'Uw bedrijf? Nu gratis claimen →' : 'Ihr Betrieb? Kostenlos übernehmen →'}
         </span>
       </div>
     );
   }
   if (!business.isPremium) {
     return (
-      <div className="mt-2 pt-2 border-t border-dashed border-[#EDE8E0] flex items-center justify-between text-[11.5px] text-[#0F4C2E]">
-        <span className="font-semibold flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#0F4C2E] shrink-0" />
-          <span>{lang === 'nl' ? 'Door eigenaar geverifieerd' : 'Vom Inhaber verifiziert'}</span>
-        </span>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#E8F1EB] text-[#0F4C2E] border border-[#C5DFCE]">
-          {lang === 'nl' ? '✓ Geverifieerd' : '✓ Verifiziert'}
+      <div className="mt-2 pt-2.5 border-t border-[#E2DDD3] flex items-center justify-between text-[14px] text-[#0F4C2E]">
+        <span className="font-semibold">
+          {lang === 'nl' ? 'Door eigenaar geverifieerd' : 'Vom Inhaber verifiziert'}
         </span>
       </div>
     );
@@ -175,66 +158,17 @@ export function ClaimFooterHint({ business, lang }: { business: Business; lang: 
   return null;
 }
 
-export function TagsList({ data, maxServices = 3, maxProducts = 3 }: { data: CardSharedData; maxServices?: number; maxProducts?: number }) {
-  const { business, localized, lowerSearch, lang } = data;
+export function TagsList({ data, maxServices = 3, maxProducts = 2 }: { data: CardSharedData; maxServices?: number; maxProducts?: number }) {
+  const { localized } = data;
+  const items = [
+    ...(Array.isArray(localized.services) ? localized.services.slice(0, maxServices) : []),
+    ...(Array.isArray(localized.products) ? localized.products.slice(0, maxProducts) : [])
+  ].filter(Boolean);
+  if (items.length === 0) return null;
   return (
-    <>
-      {Array.isArray(localized.services) && localized.services.length > 0 && (
-        <div className="flex items-center gap-1.5 flex-wrap mb-2">
-          {localized.services.slice(0, maxServices).map((svc: string, sIdx: number) => {
-            const isMatched = lowerSearch && (
-              svc.toLowerCase().includes(lowerSearch) || 
-              (business.services && business.services.some(orig => orig.toLowerCase().includes(lowerSearch)))
-            );
-            return (
-              <span
-                key={sIdx}
-                className={`text-[12px] px-2.5 py-0.5 rounded-md font-medium transition-colors ${
-                  isMatched 
-                    ? 'bg-[#FFF1E4] text-[#D65F0C] font-bold border border-[#F2761B]/40' 
-                    : 'bg-[#FAF8F5] text-[#4A544D] border border-[#E7E2DA]'
-                }`}
-              >
-                {isMatched ? `★ ${svc}` : svc}
-              </span>
-            );
-          })}
-          {business.isPremium && localized.services.length > maxServices && (
-            <span className="text-[11.5px] text-[#8A928B] font-medium self-center">
-              +{localized.services.length - maxServices} {lang === 'nl' ? 'meer' : 'weitere'}
-            </span>
-          )}
-        </div>
-      )}
-
-      {Array.isArray(localized.products) && localized.products.length > 0 && (
-        <div className="flex items-center gap-1.5 flex-wrap mb-2.5">
-          {localized.products.slice(0, maxProducts).map((prod: string, pIdx: number) => {
-            const isMatched = lowerSearch && (
-              prod.toLowerCase().includes(lowerSearch) || 
-              (business.products && business.products.some(orig => orig.toLowerCase().includes(lowerSearch)))
-            );
-            return (
-              <span
-                key={pIdx}
-                className={`text-[12px] px-2.5 py-0.5 rounded-md font-medium transition-colors ${
-                  isMatched 
-                    ? 'bg-[#FFF1E4] text-[#D65F0C] font-bold border border-[#F2761B]/40' 
-                    : 'bg-[#FFF8F1] text-[#D65F0C] border border-[#FBD9BC]'
-                }`}
-              >
-                {isMatched ? `★ ${prod}` : prod}
-              </span>
-            );
-          })}
-          {business.isPremium && localized.products.length > maxProducts && (
-            <span className="text-[11.5px] text-[#8A928B] font-medium self-center">
-              +{localized.products.length - maxProducts} {lang === 'nl' ? 'meer' : 'weitere'}
-            </span>
-          )}
-        </div>
-      )}
-    </>
+    <p className="text-[14.5px] text-[#707A73] leading-snug mb-3 line-clamp-2">
+      {items.join(' · ')}
+    </p>
   );
 }
 
@@ -251,90 +185,78 @@ export function LayoutDefault({ data }: { data: CardSharedData }) {
   return (
     <div 
       onClick={onClick}
-      className={`group bg-white rounded-2xl shadow-sm border ${business.isPremium ? 'border-[#F2761B]/60 hover:border-[#F2761B]' : 'border-[#E7E2DA]'} flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-200 cursor-pointer ${className}`}
+      className={`group bg-white border border-[#E2DDD3] hover:border-[#0F4C2E] flex flex-col transition-colors duration-150 cursor-pointer ${className}`}
     >
-      <div className="h-[200px] w-full bg-[#FAF8F5] relative shrink-0">
-        <div className="w-full h-full overflow-hidden rounded-t-2xl">
+      <div className="h-[195px] w-full bg-[#F3F0EA] relative shrink-0 overflow-hidden">
+        <div className="w-full h-full overflow-hidden">
           {imageSrc ? (
             <img 
               src={imageSrc} 
               alt={business.name} 
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
               loading="lazy" decoding="async" />
           ) : (
             <FallbackBannerImage business={business} />
           )}
         </div>
 
-        <div className="absolute top-3 left-3 right-3 flex justify-between items-start z-10">
-          <StandardBadges data={data} showRating={false} />
-          <div className="flex items-center gap-2 ml-auto">
-            {avgRating && (
-              <div className="bg-white/95 backdrop-blur-sm border border-[#E7E2DA] px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-sm pointer-events-none">
-                <span className="text-[#F2761B] text-[13px] leading-none">★</span>
-                <span className="font-bold text-[13.5px] text-[#1B211D]">{avgRating}</span>
-                <span className="text-[12px] text-[#5F6B63]">({reviewCount})</span>
-              </div>
-            )}
-            <FavoriteButton isFav={isFav} toggleFavorite={toggleFavorite} businessId={business.id} lang={lang} />
+        <div className="absolute top-2.5 left-2.5 right-2.5 flex justify-between items-start z-10">
+          <div className="pointer-events-none">
+            {business.isPremium ? (
+              <span className="bg-white/95 text-[#D65F0C] border border-[#E2DDD3] px-2 py-0.5 text-[14px] font-bold uppercase tracking-wider">
+                Premium
+              </span>
+            ) : isBusinessClaimed(business) ? (
+              <span className="bg-white/95 text-[#0F4C2E] border border-[#E2DDD3] px-2 py-0.5 text-[14px] font-bold uppercase tracking-wider">
+                {lang === 'nl' ? 'Geverifieerd' : 'Verifiziert'}
+              </span>
+            ) : null}
           </div>
+          <FavoriteButton isFav={isFav} toggleFavorite={toggleFavorite} businessId={business.id} lang={lang} />
         </div>
-
-        {business.isPremium && business.logoUrl && (
-          <div className="absolute -bottom-6 left-5 z-30 pointer-events-none">
-            <div 
-              className="w-[60px] h-[60px] bg-white rounded-xl shadow-lg border border-[#E7E2DA] flex items-center justify-center overflow-hidden p-1.5"
-              style={{ backgroundColor: business.logoBgColor || '#ffffff' }}
-            >
-              <img src={business.logoUrl} alt={business.name} className="max-w-full max-h-full object-contain" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        )}
       </div>
 
-      <div className={`px-5 ${(business.isPremium && business.logoUrl) ? 'pt-9' : 'pt-5'} pb-5 flex flex-col flex-1 relative z-10 bg-white rounded-b-2xl`}>
-        <div className="text-[11px] font-bold text-[#F2761B] tracking-wider uppercase mb-1.5 line-clamp-1">
-          {t(business.category)}{business.subcategory ? ` · ${t(business.subcategory)}` : ''}
+      <div className="px-5 pt-4 pb-5 flex flex-col flex-1 bg-white">
+        <div className="flex items-baseline justify-between gap-2 mb-1.5">
+          <div className="text-[14.5px] font-bold text-[#D65F0C] tracking-wider uppercase line-clamp-1">
+            {t(business.category)}{business.subcategory ? ` · ${t(business.subcategory)}` : ''}
+          </div>
+          {isSundayOpen(business.openingHours) && (
+            <span className="text-[14.5px] font-semibold text-[#0F4C2E] shrink-0">
+              {lang === 'nl' ? 'Zondag open' : 'So. offen'}
+            </span>
+          )}
         </div>
 
-        <h3 className="font-display text-[20px] font-bold text-[#1B211D] mb-2.5 leading-tight group-hover:text-[#0F4C2E] transition-colors">
+        <h3 className="font-display text-[20px] font-bold text-[#1B211D] mb-2 leading-tight group-hover:text-[#0F4C2E] group-hover:underline underline-offset-2 transition-colors">
           <BusinessTitleLink href={data.businessUrl} onClick={onClick}>
             {business.name}
           </BusinessTitleLink>
         </h3>
 
-        {cardRankingBadges.length > 0 && (
-          <div className="flex items-center gap-1.5 flex-wrap mb-3">
-            {cardRankingBadges.map((badge, bIdx) => (
-              <RankingBadge key={bIdx} badge={badge} lang={lang} variant="compact" />
-            ))}
-          </div>
-        )}
-
         {cardUsps.length > 0 && (
-          <div className="flex items-center gap-1.5 flex-wrap mb-3">
-            {cardUsps.map((usp, uIdx) => (
-              <span key={uIdx} className="inline-flex items-center gap-1.5 bg-[#E8F1EB] border border-[#C5DFCE] text-[#0F4C2E] px-2.5 py-1 rounded-full text-[12px] font-semibold w-fit shadow-2xs">
-                <span className="text-[#F2761B] text-[11px] leading-none">✓</span>
-                {usp}
-              </span>
-            ))}
-          </div>
+          <p className="text-[14px] font-medium text-[#0F4C2E] mb-2.5 leading-snug">
+            {cardUsps.slice(0, 2).join(' · ')}
+          </p>
         )}
 
         {localized.description && (
-          <p className="text-[14.5px] text-[#4A544D] leading-relaxed mb-4 line-clamp-4">
+          <p className="text-[14px] text-[#525C55] leading-relaxed mb-3 line-clamp-3">
             {localized.description}
           </p>
         )}
 
         <TagsList data={data} />
 
-        <div className="mt-auto pt-3.5 border-t border-[#E7E2DA] flex items-center gap-2 text-[#8A928B]">
-          <MapPin className="w-4 h-4 shrink-0 text-[#8A928B]" />
-          <span className="text-[13.5px] leading-tight truncate">
+        <div className="mt-auto pt-3 border-t border-[#E2DDD3] flex items-baseline justify-between gap-3 text-[#707A73]">
+          <span className="text-[14.5px] leading-tight truncate">
             {formatBusinessAddress(business.address, business.district)}
           </span>
+          {avgRating && (
+            <span className="text-[14.5px] font-bold text-[#1B211D] tabular-nums shrink-0">
+              {avgRating} <span className="font-normal text-[#707A73]">({reviewCount})</span>
+            </span>
+          )}
         </div>
 
         <ClaimFooterHint business={business} lang={lang} />

@@ -314,7 +314,7 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
             return (
               <div 
                 key={q.id}
-                className="bg-white border border-[#EDE8E0] rounded-xl p-4 sm:p-5 shadow-[0_2px_8px_rgba(27,33,29,0.02)] hover:border-[#0F4C2E]/30 transition-all"
+                className="bg-white border border-[#EDE8E0] rounded-xl p-4 sm:p-5 hover:border-[#0F4C2E]/30 transition-all"
               >
                 {/* Question Header */}
                 <div className="flex items-start justify-between gap-3">
@@ -344,7 +344,7 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
                   <button
                     type="button"
                     onClick={() => handleLike(q.id)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer shrink-0 ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-medium border transition-colors cursor-pointer shrink-0 ${
                       isLiked 
                         ? 'bg-[#E8F1EB] text-[#0F4C2E] border-[#0F4C2E]/30 font-semibold' 
                         : 'bg-[#FAF8F5] text-[#5F6B63] border-[#EDE8E0] hover:bg-[#F3F0EA]'
@@ -364,13 +364,13 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
                         <div key={ans.id} className="text-sm bg-[#FAF8F5] p-3.5 rounded-lg border border-[#EDE8E0]">
                           <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-semibold text-[#1B211D] text-[13.5px]">
+                              <span className="font-semibold text-[#1B211D] text-[14.5px]">
                                 {ans.authorName}
                               </span>
 
                               {/* Owner Badge */}
                               {ans.isOwner && (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#0F4C2E] text-white shadow-2xs">
+                                <span className="inline-flex items-center gap-1 text-[14.5px] font-bold px-2 py-0.5 rounded-sm bg-[#0F4C2E] text-white shadow-2xs">
                                   <Star className="w-3 h-3 text-[#F2761B] fill-[#F2761B]" />
                                   <span>{isNl ? 'Officiële eigenaarsreactie' : 'Offizielle Inhaber-Antwort'}</span>
                                 </span>
@@ -378,25 +378,25 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
 
                               {/* Admin Badge */}
                               {ans.isAdmin && !ans.isOwner && (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E8F1EB] text-[#0F4C2E] border border-[#0F4C2E]/30">
+                                <span className="inline-flex items-center gap-1 text-[14.5px] font-bold px-2 py-0.5 rounded-sm bg-[#E8F1EB] text-[#0F4C2E] border border-[#0F4C2E]/30">
                                   <ShieldCheck className="w-3.5 h-3.5 text-[#0F4C2E]" />
                                   <span>Winterberg Verzeichnis Team</span>
                                 </span>
                               )}
 
                               {!ans.isOwner && !ans.isAdmin && (
-                                <span className="text-[11px] text-[#8A928B] bg-white px-1.5 py-0.5 rounded border border-[#EDE8E0]">
+                                <span className="text-[14.5px] text-[#8A928B] bg-white px-1.5 py-0.5 rounded border border-[#EDE8E0]">
                                   {isNl ? 'Community' : 'Community'}
                                 </span>
                               )}
                             </div>
 
-                            <span className="text-[11px] text-[#8A928B]">
+                            <span className="text-[14.5px] text-[#8A928B]">
                               {new Date(ans.createdAt).toLocaleDateString(isNl ? 'nl-NL' : 'de-DE', { year: 'numeric', month: 'short', day: 'numeric' })}
                             </span>
                           </div>
 
-                          <p className="text-[#344038] text-[13.5px] leading-relaxed m-0 whitespace-pre-line">
+                          <p className="text-[#344038] text-[14.5px] leading-relaxed m-0 whitespace-pre-line">
                             {ans.text}
                           </p>
                         </div>
@@ -462,7 +462,7 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
 
                       <div className="flex flex-col sm:flex-row gap-2">
                         <div className="flex-1">
-                          <label className="block text-[11px] font-bold text-[#5F6B63] mb-1 uppercase tracking-wider">
+                          <label className="block text-[14.5px] font-bold text-[#5F6B63] mb-1 uppercase tracking-wider">
                             {isBusinessOwner ? (isNl ? 'Naam (Bedrijf / Eigenaar)' : 'Name (Inhaber / Betrieb)') : (isNl ? 'Uw naam' : 'Ihr Name')}
                           </label>
                           <input
@@ -475,7 +475,7 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
                           />
                         </div>
                         <div className="flex-1">
-                          <label className="block text-[11px] font-bold text-[#5F6B63] mb-1 uppercase tracking-wider">
+                          <label className="block text-[14.5px] font-bold text-[#5F6B63] mb-1 uppercase tracking-wider">
                             {isNl ? 'E-mail (optioneel, niet openbaar)' : 'E-Mail (optional, nicht öffentlich)'}
                           </label>
                           <input
@@ -489,7 +489,7 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-[#5F6B63] mb-1 uppercase tracking-wider">
+                        <label className="block text-[14.5px] font-bold text-[#5F6B63] mb-1 uppercase tracking-wider">
                           {isNl ? 'Uw antwoord' : 'Ihre Antwort'}
                         </label>
                         <textarea
@@ -530,8 +530,8 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
 
       {/* Modal: Ask Question */}
       {showAskModal && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[#EDE8E0] relative animate-scale-up">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/50">
+          <div className="bg-white rounded-sm max-w-lg w-full p-6 shadow-2xl border border-[#EDE8E0] relative animate-scale-up">
             <button
               type="button"
               onClick={() => setShowAskModal(false)}
@@ -601,7 +601,7 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
                 <div>
                   <label className="block text-xs font-bold text-[#1B211D] mb-1 flex items-center justify-between">
                     <span>{isNl ? 'E-mailadres' : 'E-Mail-Adresse'}</span>
-                    <span className="text-[11px] font-normal text-[#8A928B]">{isNl ? 'optioneel' : 'optional'}</span>
+                    <span className="text-[14.5px] font-normal text-[#8A928B]">{isNl ? 'optioneel' : 'optional'}</span>
                   </label>
                   <input
                     type="email"
@@ -610,7 +610,7 @@ export default function CommunityQA({ type, business, title, subtitle }: Communi
                     placeholder="name@beispiel.de"
                     className="w-full bg-[#FAF8F5] border border-[#D5D0C5] rounded-lg px-3 py-2 text-sm text-[#1B211D] focus:outline-none focus:border-[#0F4C2E] focus:bg-white"
                   />
-                  <span className="flex items-center gap-1.5 text-[11.5px] text-[#0F4C2E] mt-1 font-medium leading-tight">
+                  <span className="flex items-center gap-1.5 text-[14.5px] text-[#0F4C2E] mt-1 font-medium leading-tight">
                     <span>🔔</span>
                     <span>{isNl ? 'U wordt per e-mail geïnformeerd zodra een antwoord binnenkomt.' : 'Sie werden automatisch per E-Mail informiert, sobald eine Antwort vorliegt.'}</span>
                   </span>

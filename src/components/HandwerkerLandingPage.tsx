@@ -159,7 +159,7 @@ export default function HandwerkerLandingPage({
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#F2761B]/15 rounded-full blur-2xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto text-center relative z-10 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F2761B] text-white shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm text-xs font-bold bg-[#F2761B] text-white shadow-sm">
             <Hammer className="w-3.5 h-3.5" /> Winterberger Auftragsbörse • 100% Kostenlos für Auftraggeber
           </div>
 
@@ -182,7 +182,7 @@ export default function HandwerkerLandingPage({
             </button>
             <button
               onClick={onNavigateAuftragsboerse}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-xl backdrop-blur-sm border border-white/20 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-xl border border-white/20 transition-all cursor-pointer"
             >
               Aktuelle Ausschreibungen ansehen <ArrowRight className="w-4 h-4" />
             </button>
@@ -190,15 +190,15 @@ export default function HandwerkerLandingPage({
 
           {/* Trust Chips */}
           <div className="pt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-white/80">
-            <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg">
               <Check className="w-4 h-4 text-emerald-400" />
               <span>Über 70 lokale Fachbetriebe</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg">
               <MapPin className="w-4 h-4 text-[#F2761B]" />
               <span>Winterberg & alle 14 Ortsteile</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 bg-white/10 px-3.5 py-1.5 rounded-lg">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>100% Unverbindlich & DSGVO-konform</span>
             </div>
@@ -209,7 +209,7 @@ export default function HandwerkerLandingPage({
       {/* PROBLEM VS. SOLUTION SECTION */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#0F4C2E]/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#0F4C2E]/10 px-3 py-1 rounded-sm">
             Schluss mit Frust
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1B211D] mt-3">
@@ -219,7 +219,7 @@ export default function HandwerkerLandingPage({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Früher */}
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-red-200/80 shadow-xs space-y-4">
+          <div className="bg-white rounded-sm p-6 sm:p-8 border border-red-200/80 shadow-xs space-y-4">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-red-100 text-red-800">
               ❌ Bisher: Mühsam & zeitraubend
             </div>
@@ -241,7 +241,7 @@ export default function HandwerkerLandingPage({
           </div>
 
           {/* Heute mit der Auftragsbörse */}
-          <div className="bg-emerald-50/60 rounded-2xl p-6 sm:p-8 border border-emerald-300 shadow-sm space-y-4">
+          <div className="bg-emerald-50/60 rounded-sm p-6 sm:p-8 border border-emerald-300 shadow-sm space-y-4">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold bg-[#0F4C2E] text-white">
               ✓ Neu: Die Winterberger Auftragsbörse
             </div>
@@ -268,7 +268,7 @@ export default function HandwerkerLandingPage({
       <section className="bg-white py-16 sm:py-24 border-y border-[#E7E2DA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F2761B] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F2761B] bg-orange-50 border border-orange-200 px-3 py-1 rounded-sm">
               In 3 Schritten zum passenden Handwerker
             </span>
             <h2 className="text-3xl font-extrabold text-[#1B211D] mt-3">
@@ -281,7 +281,7 @@ export default function HandwerkerLandingPage({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             {/* Step 1 */}
-            <div className="bg-[#FAF8F5] rounded-2xl p-6 sm:p-7 border border-[#EDE8E0] space-y-3 relative">
+            <div className="bg-[#FAF8F5] rounded-sm p-6 sm:p-7 border border-[#EDE8E0] space-y-3 relative">
               <div className="w-12 h-12 bg-[#0F4C2E] text-white rounded-xl flex items-center justify-center font-extrabold text-lg shadow-sm">
                 1
               </div>
@@ -295,7 +295,7 @@ export default function HandwerkerLandingPage({
             </div>
 
             {/* Step 2 */}
-            <div className="bg-[#FAF8F5] rounded-2xl p-6 sm:p-7 border border-[#EDE8E0] space-y-3 relative">
+            <div className="bg-[#FAF8F5] rounded-sm p-6 sm:p-7 border border-[#EDE8E0] space-y-3 relative">
               <div className="w-12 h-12 bg-[#F2761B] text-white rounded-xl flex items-center justify-center font-extrabold text-lg shadow-sm">
                 2
               </div>
@@ -309,7 +309,7 @@ export default function HandwerkerLandingPage({
             </div>
 
             {/* Step 3 */}
-            <div className="bg-[#FAF8F5] rounded-2xl p-6 sm:p-7 border border-[#EDE8E0] space-y-3 relative">
+            <div className="bg-[#FAF8F5] rounded-sm p-6 sm:p-7 border border-[#EDE8E0] space-y-3 relative">
               <div className="w-12 h-12 bg-emerald-700 text-white rounded-xl flex items-center justify-center font-extrabold text-lg shadow-sm">
                 3
               </div>
@@ -338,7 +338,7 @@ export default function HandwerkerLandingPage({
       {/* BELIEBTE GEWERKE SECTION */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#0F4C2E]/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#0F4C2E]/10 px-3 py-1 rounded-sm">
             Breites Netzwerk
           </span>
           <h2 className="text-3xl font-extrabold text-[#1B211D] mt-3">
@@ -355,7 +355,7 @@ export default function HandwerkerLandingPage({
             return (
               <div 
                 key={i}
-                className="bg-white rounded-2xl p-5 border border-[#E7E2DA] hover:border-[#0F4C2E]/40 hover:shadow-md transition-all flex flex-col justify-between"
+                className="bg-white rounded-sm p-5 border border-[#E7E2DA] hover:border-[#0F4C2E]/40 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center border mb-3 ${trade.color}`}>
@@ -367,7 +367,7 @@ export default function HandwerkerLandingPage({
                 
                 <button
                   onClick={() => setIsSubmitModalOpen(true)}
-                  className="mt-4 text-[11px] font-bold text-[#0F4C2E] hover:text-[#F2761B] inline-flex items-center gap-1 transition-colors"
+                  className="mt-4 text-[14.5px] font-bold text-[#0F4C2E] hover:text-[#F2761B] inline-flex items-center gap-1 transition-colors"
                 >
                   Projekt ausschreiben <ArrowRight className="w-3 h-3" />
                 </button>
@@ -381,7 +381,7 @@ export default function HandwerkerLandingPage({
       <section className="bg-[#FAF8F5] py-16 px-4 sm:px-6 lg:px-8 border-y border-[#E7E2DA]">
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-10">
           <div className="lg:w-1/2 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F2761B] bg-orange-100/70 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#F2761B] bg-orange-100/70 px-3 py-1 rounded-sm">
               Spezial-Tipp für Vermieter & Zweitwohnsitz
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1B211D]">
@@ -407,8 +407,8 @@ export default function HandwerkerLandingPage({
           </div>
 
           <div className="lg:w-1/2 w-full">
-            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-[#E7E2DA] shadow-md space-y-4 text-center">
-              <div className="w-14 h-14 bg-emerald-100 text-[#0F4C2E] rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+            <div className="bg-white rounded-sm p-6 sm:p-7 border border-[#E7E2DA] shadow-md space-y-4 text-center">
+              <div className="w-14 h-14 bg-emerald-100 text-[#0F4C2E] rounded-sm flex items-center justify-center mx-auto shadow-inner">
                 <Home className="w-7 h-7" />
               </div>
               <h3 className="text-lg font-bold text-[#1B211D]">Handwerker für Ihr Ferienobjekt gesucht?</h3>
@@ -429,7 +429,7 @@ export default function HandwerkerLandingPage({
       {/* FAQ SECTION */}
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#0F4C2E]/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#0F4C2E]/10 px-3 py-1 rounded-sm">
             Häufige Fragen
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1B211D] mt-3">

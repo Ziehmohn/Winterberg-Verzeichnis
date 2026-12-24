@@ -127,11 +127,11 @@ function renderInlineFormatted(text: string): React.ReactNode[] {
             href={token.url} 
             target={token.url.startsWith('/') ? '_self' : '_blank'} 
             rel={token.url.startsWith('/') ? undefined : 'noopener noreferrer'} 
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 my-1 mr-2 rounded-lg font-semibold text-[13.5px] sm:text-[14px] bg-[#EAF2EC] text-[#0F4C2E] border border-[#0F4C2E]/25 hover:bg-[#0F4C2E] hover:text-white transition-all duration-150 shadow-sm hover:shadow active:scale-[0.98] group no-underline"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 my-1 mr-2 rounded-lg font-semibold text-[14.5px] sm:text-[14px] bg-[#EAF2EC] text-[#0F4C2E] border border-[#0F4C2E]/25 hover:bg-[#0F4C2E] hover:text-white transition-all duration-150 shadow-sm hover:shadow active:scale-[0.98] group no-underline"
           >
             <Store size={15} className="shrink-0 text-[#0F4C2E] group-hover:text-white transition-colors" />
             <span>{token.text}</span>
-            <ArrowUpRight size={14} className="shrink-0 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight size={14} className="shrink-0 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group- transition-transform" />
           </a>
         );
       }
@@ -143,11 +143,11 @@ function renderInlineFormatted(text: string): React.ReactNode[] {
             href={token.url} 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 my-1 mr-2 rounded-lg font-semibold text-[13.5px] sm:text-[14px] bg-[#FFF5EB] text-[#C2410C] border border-[#EA580C]/35 hover:bg-[#EA580C] hover:text-white transition-all duration-150 shadow-sm hover:shadow active:scale-[0.98] group no-underline"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 my-1 mr-2 rounded-lg font-semibold text-[14.5px] sm:text-[14px] bg-[#FFF5EB] text-[#C2410C] border border-[#EA580C]/35 hover:bg-[#EA580C] hover:text-white transition-all duration-150 shadow-sm hover:shadow active:scale-[0.98] group no-underline"
           >
             <ShoppingBag size={15} className="shrink-0 text-[#EA580C] group-hover:text-white transition-colors" />
             <span>{token.text}</span>
-            <ExternalLink size={13} className="shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ExternalLink size={13} className="shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group- transition-transform" />
           </a>
         );
       }
@@ -163,7 +163,7 @@ function renderInlineFormatted(text: string): React.ReactNode[] {
             href={token.url} 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 my-1 mr-2 rounded-lg font-medium text-[13.5px] sm:text-[14px] bg-[#F5F2EC] text-[#4A453E] border border-[#DDD6CA] hover:bg-[#EAE5DC] hover:text-[#1B211D] transition-all duration-150 shadow-xs hover:shadow active:scale-[0.98] group no-underline"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 my-1 mr-2 rounded-lg font-medium text-[14.5px] sm:text-[14px] bg-[#F5F2EC] text-[#4A453E] border border-[#DDD6CA] hover:bg-[#EAE5DC] hover:text-[#1B211D] transition-all duration-150 shadow-xs hover:shadow active:scale-[0.98] group no-underline"
           >
             <span>{token.text}</span>
             <ExternalLink size={13} className="shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -214,7 +214,7 @@ export function CalloutTipBox({ type = 'tip', content, onImageClick }: { key?: R
   const isTip = type === 'tip';
 
   return (
-    <div className={`my-8 p-5 sm:p-7 rounded-2xl border ${isTip ? 'bg-[#FFF8F2] border-[#FBD9BC]' : 'bg-[#F2F7F4] border-[#C5DFCE]'} shadow-[0_4px_20px_rgba(27,33,29,0.04)] relative overflow-hidden`}>
+    <div className={`my-8 p-5 sm:p-7 rounded-sm border ${isTip ? 'bg-[#FFF8F2] border-[#FBD9BC]' : 'bg-[#F2F7F4] border-[#C5DFCE]'} relative overflow-hidden`}>
       <div className="flex items-center gap-2.5 mb-3 text-[#D65F0C]">
         <div className={`w-8 h-8 rounded-lg ${isTip ? 'bg-[#F2761B]/15 text-[#F2761B]' : 'bg-[#0F4C2E]/15 text-[#0F4C2E]'} flex items-center justify-center shrink-0`}>
           <Lightbulb className="w-4 h-4" />
@@ -300,12 +300,12 @@ export function NewsContentRenderer({ content, onImageClick }: { key?: React.Key
                 }
               } : undefined}
               aria-label={onImageClick ? `${altText || 'Bild'} im Vollbild öffnen` : undefined}
-              className={`my-8 rounded-2xl overflow-hidden border border-[#EDE8E0] shadow-md bg-[#FAF8F5] max-w-[680px] mx-auto text-center relative ${onImageClick ? 'cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C2E]' : ''}`}
+              className={`my-8 rounded-sm overflow-hidden border border-[#EDE8E0] shadow-md bg-[#FAF8F5] max-w-[680px] mx-auto text-center relative ${onImageClick ? 'cursor-zoom-in group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C2E]' : ''}`}
             >
               <div className="relative">
                 <img src={src} alt={altText} className={`w-full h-auto object-contain mx-auto ${onImageClick ? 'transition-transform duration-300 group-hover:scale-[1.015]' : ''}`} />
                 {onImageClick && (
-                  <div className="absolute top-3 right-3 bg-black/55 backdrop-blur-md text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
+                  <div className="absolute top-3 right-3 bg-black/55 text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
                     <Maximize2 size={14} />
                   </div>
                 )}
@@ -394,7 +394,7 @@ export function NewsContentRenderer({ content, onImageClick }: { key?: React.Key
             return (
               <div 
                 key={index} 
-                className="my-6 bg-[#FAF8F5] border border-[#EDE8E0] rounded-2xl p-5 sm:p-7 shadow-[0_4px_25px_rgba(27,33,29,0.03)] hover:border-[#D8CFBF] transition-all"
+                className="my-6 bg-[#FAF8F5] border border-[#EDE8E0] rounded-sm p-5 sm:p-7 hover:border-[#D8CFBF] transition-all"
               >
                 <h3 className="text-[20px] sm:text-[22px] font-bold text-[#1B211D] font-display mb-2.5">
                   {title}
@@ -480,7 +480,7 @@ function StandaloneContactBox({ rawContact, heading }: { rawContact: string; hea
   const blocks = contentWithoutHeading.split(/\n{2,}/);
 
   return (
-    <div className="mt-12 bg-white border border-[#EDE8E0] rounded-2xl p-6 sm:p-8 shadow-[0_10px_35px_rgba(27,33,29,0.04)]">
+    <div className="mt-12 bg-white border border-[#EDE8E0] rounded-sm p-6 sm:p-8">
       <div className="mb-6">
         <UnderlinedHeading text={effectiveHeading} as="h3" />
       </div>
@@ -824,7 +824,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
         <h2 className="text-[24px] font-bold text-[#1B211D] mb-4">{t('newsNotFound')}</h2>
         <button 
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0F4C2E] text-white font-semibold hover:bg-[#186841] transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm bg-[#0F4C2E] text-white font-semibold hover:bg-[#186841] transition-colors"
         >
           <ArrowLeft size={16} />
           {t('newsBackToOverview') || t('newsBack') || (lang === 'nl' ? 'Terug naar het overzicht' : 'Zurück zur Übersicht')}
@@ -901,7 +901,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.015]" 
             style={{ objectPosition: article.imagePosition || 'center' }}
           />
-          <div className="absolute top-3 right-3 bg-black/55 backdrop-blur-md text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
+          <div className="absolute top-3 right-3 bg-black/55 text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
             <Maximize2 size={15} />
           </div>
           
@@ -917,7 +917,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
             if (!hasAi && !hasExtra) return null;
 
             return (
-              <div className="absolute bottom-3 right-3 bg-black/65 backdrop-blur-md text-white/95 text-[11.5px] font-medium px-2.5 py-1 rounded-md tracking-wide flex items-center gap-1.5 shadow-sm">
+              <div className="absolute bottom-3 right-3 bg-black/65 text-white/95 text-[14.5px] font-medium px-2.5 py-1 rounded-md tracking-wide flex items-center gap-1.5 shadow-sm">
                 {hasAi && <span>{t('newsAiGenerated')}</span>}
                 {hasAi && hasExtra && <span className="opacity-60">|</span>}
                 {displayCredit ? (
@@ -951,7 +951,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
       )}
 
       {/* Clean Meta Info */}
-      <div className="flex items-center gap-[18px] text-[13.5px] font-medium text-[#7C8780] mb-[24px] flex-wrap pb-4 border-b border-[#EDE8E0] justify-between">
+      <div className="flex items-center gap-[18px] text-[14.5px] font-medium text-[#7C8780] mb-[24px] flex-wrap pb-4 border-b border-[#EDE8E0] justify-between">
         <div className="flex items-center gap-[14px] sm:gap-[18px] flex-wrap">
           {(() => {
             const cat = normalizeNewsCategory(rawArticle?.category, rawArticle || undefined);
@@ -966,7 +966,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
                   window.history.pushState(null, '', `${newsBase}?category=${cat}`);
                   window.dispatchEvent(new PopStateEvent('popstate'));
                 }}
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-all hover:scale-105 cursor-pointer ${catBadgeClass}`}
+                className={`inline-flex items-center px-2.5 py-0.5 rounded-sm text-xs font-semibold border transition-all hover:scale-105 cursor-pointer ${catBadgeClass}`}
                 title={lang === 'nl' ? `Alle berichten in ${catLabel}` : `Alle Beiträge in ${catLabel}`}
               >
                 {catLabel}
@@ -974,7 +974,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
             );
           })()}
           {isPressRelease && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EAF2EC] text-[#0F4C2E] border border-[#0F4C2E]/20">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm text-xs font-semibold bg-[#EAF2EC] text-[#0F4C2E] border border-[#0F4C2E]/20">
               {lang === 'nl' ? 'Persbericht' : 'Pressemitteilung'}
             </span>
           )}
@@ -1043,7 +1043,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
       </div>
 
       {/* Main Article News Container */}
-      <div className="bg-white border border-[#EDE8E0] rounded-lg p-6 sm:p-8 md:p-10 shadow-[0_10px_35px_rgba(27,33,29,0.04)]">
+      <div className="bg-white border border-[#EDE8E0] rounded-lg p-6 sm:p-8 md:p-10">
         {/* Prominent Press Release Notice Callout */}
         {isPressRelease && (
           <div className="mb-8 p-4 sm:p-5 rounded-xl bg-[#F6F8F6] border border-[#0F4C2E]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
@@ -1143,7 +1143,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
 
       {fullscreenImage && (
         <div
-          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8 cursor-zoom-out gap-3"
+          className="fixed inset-0 z-[9999] bg-black/90 flex flex-col items-center justify-center p-4 sm:p-8 cursor-zoom-out gap-3"
           onClick={() => setFullscreenImage(null)}
           role="dialog"
           aria-modal="true"
@@ -1153,7 +1153,7 @@ export default function NewsDetail({ newsId, theme, activeThemeKey, onBack, ads 
             type="button"
             onClick={() => setFullscreenImage(null)}
             aria-label={lang === 'nl' ? 'Sluiten' : 'Schließen'}
-            className="fixed top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors backdrop-blur-md"
+            className="fixed top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
           >
             <X size={22} />
           </button>

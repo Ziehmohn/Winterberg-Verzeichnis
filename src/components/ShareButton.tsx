@@ -200,7 +200,7 @@ export default function ShareButton({
         <button
           type="button"
           onClick={handleShareClick}
-          className="rounded-md px-3 py-1.5 text-[13.5px] cursor-pointer inline-flex items-center gap-1.5 transition-all bg-white/10 border border-white/20 text-white hover:bg-white/20 select-none shadow-2xs"
+          className="rounded-md px-3 py-1.5 text-[14.5px] cursor-pointer inline-flex items-center gap-1.5 transition-all bg-white/10 border border-white/20 text-white hover:bg-white/20 select-none shadow-2xs"
           title={lang === 'nl' ? 'Profiel delen' : 'Eintrag teilen'}
         >
           <Share2 className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ export default function ShareButton({
         <button
           type="button"
           onClick={handleShareClick}
-          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#5F6B63] hover:text-[#0F4C2E] px-2.5 py-1 rounded-md bg-[#FAF8F5] hover:bg-[#E8F1EB] border border-[#EDE8E0] hover:border-[#0F4C2E]/40 transition-colors cursor-pointer select-none shadow-2xs"
+          className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[#5F6B63] hover:text-[#0F4C2E] px-2.5 py-1 rounded-md bg-[#FAF8F5] hover:bg-[#E8F1EB] border border-[#EDE8E0] hover:border-[#0F4C2E]/40 transition-colors cursor-pointer select-none shadow-2xs"
           title={lang === 'nl' ? 'Artikel delen' : 'Artikel teilen'}
         >
           <Share2 className="w-3.5 h-3.5 text-[#0F4C2E]" />
@@ -276,12 +276,12 @@ export default function ShareButton({
                 type="text"
                 readOnly
                 value={shareUrl}
-                className="w-full text-[11.5px] text-[#5F6B63] bg-transparent px-2 outline-none font-mono truncate select-all"
+                className="w-full text-[14.5px] text-[#5F6B63] bg-transparent px-2 outline-none font-mono truncate select-all"
               />
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className={`shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-md text-[11.5px] font-bold transition-all cursor-pointer ${
+                className={`shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-md text-[14.5px] font-bold transition-all cursor-pointer ${
                   copied
                     ? 'bg-emerald-600 text-white'
                     : 'bg-[#0F4C2E] hover:bg-[#186841] text-white shadow-2xs'
@@ -304,7 +304,7 @@ export default function ShareButton({
 
           {/* Social Channels List */}
           <div className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8A928B] px-1 block mb-1">
+            <span className="text-[14px] font-bold uppercase tracking-wider text-[#8A928B] px-1 block mb-1">
               {lang === 'nl' ? 'Of direct via:' : 'Oder direkt teilen:'}
             </span>
             <div className="grid grid-cols-2 gap-1.5">
@@ -315,7 +315,7 @@ export default function ShareButton({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#EDE8E0] text-[12px] font-semibold text-[#1B211D] ${channel.color} transition-all hover:border-black/20`}
+                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#EDE8E0] text-[14px] font-semibold text-[#1B211D] ${channel.color} transition-all hover:border-black/20`}
                 >
                   {channel.icon}
                   <span className="truncate">{channel.name}</span>

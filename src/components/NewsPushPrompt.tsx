@@ -78,7 +78,7 @@ export const NewsPushPrompt: React.FC<NewsPushPromptProps> = ({
   if (subscribed) {
     if (variant === 'inline') {
       return (
-        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-800 dark:text-emerald-300 ${className}`}>
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-sm bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-800 dark:text-emerald-300 ${className}`}>
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
           <span>{isNl ? 'Pushmeldingen actief' : 'News-Push aktiviert'}</span>
         </div>
@@ -86,7 +86,7 @@ export const NewsPushPrompt: React.FC<NewsPushPromptProps> = ({
     }
 
     return (
-      <div className={`p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 flex items-center justify-between gap-3 text-xs text-emerald-800 dark:text-emerald-300 ${className}`}>
+      <div className={`p-4 rounded-sm bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 flex items-center justify-between gap-3 text-xs text-emerald-800 dark:text-emerald-300 ${className}`}>
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center shrink-0">
             <Bell className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
@@ -95,14 +95,14 @@ export const NewsPushPrompt: React.FC<NewsPushPromptProps> = ({
             <span className="font-bold block text-sm">
               {isNl ? 'Meldingen ingeschakeld' : 'News-Push ist aktiv'}
             </span>
-            <span className="text-emerald-700/80 dark:text-emerald-400/80 text-[11px]">
+            <span className="text-emerald-700/80 dark:text-emerald-400/80 text-[14.5px]">
               {isNl 
                 ? 'Je ontvangt updates bij belangrijk lokaal nieuws.' 
                 : 'Du wirst bei wichtigen Eilmeldungen automatisch informiert.'}
             </span>
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-emerald-200/70 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 font-bold text-[10px] uppercase tracking-wider">
+        <span className="px-2.5 py-1 rounded-sm bg-emerald-200/70 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 font-bold text-[14px] uppercase tracking-wider">
           Aktiv
         </span>
       </div>
@@ -117,7 +117,7 @@ export const NewsPushPrompt: React.FC<NewsPushPromptProps> = ({
   // Banner variant (ideal for top of news feed)
   if (variant === 'banner') {
     return (
-      <div className={`relative overflow-hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#17382A] via-[#1F4A37] to-[#122B20] text-white shadow-md border border-emerald-500/30 ${className}`}>
+      <div className={`relative overflow-hidden rounded-sm p-5 sm:p-6 bg-gradient-to-r from-[#17382A] via-[#1F4A37] to-[#122B20] text-white shadow-md border border-emerald-500/30 ${className}`}>
         {/* Close / Dismiss button */}
         <button
           type="button"
@@ -134,7 +134,7 @@ export const NewsPushPrompt: React.FC<NewsPushPromptProps> = ({
               <BellRing className="w-6 h-6 animate-bounce" />
             </div>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-bold uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-emerald-400/20 text-emerald-300 text-[14px] font-bold uppercase tracking-wider mb-1">
                 <Sparkles className="w-3 h-3" />
                 <span>{isNl ? 'Nieuws-abonnement' : 'Kostenlos & Direkt'}</span>
               </div>
@@ -192,7 +192,7 @@ export const NewsPushPrompt: React.FC<NewsPushPromptProps> = ({
 
   // Card / Inline variant (for single news article sidebar or footer)
   return (
-    <div className={`rounded-2xl p-5 bg-gradient-to-br from-emerald-50/70 to-teal-50/40 dark:from-[#17261E] dark:to-[#172D24] border border-emerald-500/20 shadow-sm ${className}`}>
+    <div className={`rounded-sm p-5 bg-gradient-to-br from-emerald-50/70 to-teal-50/40 dark:from-[#17261E] dark:to-[#172D24] border border-emerald-500/20 shadow-sm ${className}`}>
       <div className="flex items-start gap-3.5">
         <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
           <BellRing className="w-5 h-5" />

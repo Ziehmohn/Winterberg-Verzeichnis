@@ -99,7 +99,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
       </nav>
 
       {/* Hero Header */}
-      <section className="relative rounded-2xl overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#1B365D] via-[#1E4D80] to-[#0A2540] p-6 sm:p-10">
+      <section className="relative rounded-sm overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#1B365D] via-[#1E4D80] to-[#0A2540] p-6 sm:p-10">
         <div className="relative z-10 max-w-2xl">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-200 mb-3 drop-shadow-xs">
             <Snowflake className="w-4 h-4 text-cyan-200 shrink-0" />
@@ -116,27 +116,27 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
 
           {/* Quick Metrics Bar */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 p-3 rounded-xl">
+            <div className="bg-white/10 border border-white/15 p-3 rounded-xl">
               <span className="text-xs text-white/70 block">{isNl ? 'Liften geopend' : 'Lifte geöffnet'}</span>
               <span className="text-xl sm:text-2xl font-black text-cyan-300">{totalOpenLifts} / {totalLifts}</span>
-              <span className="text-[10px] text-white/60 block">{totalOpenLifts === 0 ? (isNl ? 'Zomerseizoen' : 'Sommerbetrieb') : (isNl ? 'Winterseizoen' : 'Winterbetrieb')}</span>
+              <span className="text-[14px] text-white/60 block">{totalOpenLifts === 0 ? (isNl ? 'Zomerseizoen' : 'Sommerbetrieb') : (isNl ? 'Winterseizoen' : 'Winterbetrieb')}</span>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 p-3 rounded-xl">
+            <div className="bg-white/10 border border-white/15 p-3 rounded-xl">
               <span className="text-xs text-white/70 block">{isNl ? 'Max. Sneeuwhoogte' : 'Max. Schneehöhe'}</span>
               <span className="text-xl sm:text-2xl font-black text-cyan-300">{maxSnow} cm</span>
-              <span className="text-[10px] text-white/60 block">{isNl ? 'Sneeuwcondities: Zomer' : 'Saisonstart ab Dez.'}</span>
+              <span className="text-[14px] text-white/60 block">{isNl ? 'Sneeuwcondities: Zomer' : 'Saisonstart ab Dez.'}</span>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 p-3 rounded-xl">
+            <div className="bg-white/10 border border-white/15 p-3 rounded-xl">
               <span className="text-xs text-white/70 block">{isNl ? 'Avondskiën vandaag' : 'Flutlicht heute'}</span>
               <span className="text-base sm:text-lg font-bold text-amber-200 flex items-center gap-1.5 mt-1">
-                <span className={`w-2.5 h-2.5 rounded-full ${hasFloodlight ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+                <span className={`w-2.5 h-2.5 rounded-full ${hasFloodlight ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
                 {hasFloodlight ? (isNl ? 'Ja (18:30)' : 'Aktiv (18:30)') : (isNl ? 'Inactief (Zomer)' : 'Inaktiv (Sommer)')}
               </span>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 p-3 rounded-xl">
+            <div className="bg-white/10 border border-white/15 p-3 rounded-xl">
               <span className="text-xs text-white/70 block">{isNl ? 'Totale Pistes' : 'Gesamte Pisten'}</span>
               <span className="text-xl sm:text-2xl font-black text-cyan-300">55+ km</span>
-              <span className="text-[10px] text-white/60 block">{isNl ? 'in 5 skigebieden' : 'in 5 Skigebieten'}</span>
+              <span className="text-[14px] text-white/60 block">{isNl ? 'in 5 skigebieden' : 'in 5 Skigebieten'}</span>
             </div>
           </div>
         </div>
@@ -179,7 +179,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
       {activeTab === 'pisten' && (
         <div className="space-y-8">
           {/* Seasonal Info Callout */}
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-[#2A2315] dark:to-[#221A10] border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-xs">
+          <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-[#2A2315] dark:to-[#221A10] border border-amber-200 dark:border-amber-800/60 rounded-sm p-4 sm:p-5 flex items-start gap-3.5 shadow-xs">
             <Sun className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div>
               <h3 className="font-bold text-sm text-amber-950 dark:text-amber-200 mb-1">
@@ -192,7 +192,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
                   ? 'Het reguliere skiseizoen in de Wintersport-Arena Sauerland loopt traditiegetrouw van medio december tot eind maart. Momenteel zijn de hellingen groen. Diverse kabelbanen en attracties (waaronder de Panoramabrug & Erlebnisberg Kappe, Schanzenwirbel Herrloh en de zomerrodelbanen) zijn geopend voor wandelaars, fietsers en dagjesmensen.'
                   : 'Die Wintersportsaison in der Wintersport-Arena Sauerland läuft traditionell von ca. Mitte Dezember bis Ende März (abhängig von Witterung und Beschneiungstemperaturen). Derzeit herrscht regulärer Sommer- und Herbstbetrieb. Für Ausflügler, Wanderer und Biker sind u. a. die Panoramabahn Kappe (Erlebnisberg / Bikepark) und der Schanzenwirbel am Herrloh in Betrieb!'}
               </p>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-900 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-900/40 px-2.5 py-1 rounded-md">
+              <div className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-amber-900 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-900/40 px-2.5 py-1 rounded-md">
                 <span>🚠 {isNl ? 'Zomerseizoen actief' : 'Sommerbahnen geöffnet'}</span>
                 <span>•</span>
                 <span>🎿 {isNl ? 'Wintersportseizoen start dec 2026' : 'Skisaison 2026/27 startet ab Dezember'}</span>
@@ -207,7 +207,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
               return (
                 <div 
                   key={resort.id}
-                  className="bg-white dark:bg-[#1E2621] rounded-2xl p-6 border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                  className="bg-white dark:bg-[#1E2621] rounded-sm p-6 border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
                 >
                   <div>
                     {/* Header */}
@@ -215,17 +215,17 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           {resort.status === 'open' ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[14.5px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
                               <CheckCircle2 className="w-3 h-3" />
                               {isNl ? 'Geopend' : 'In Betrieb'}
                             </span>
                           ) : resort.status === 'partial' ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[14.5px] font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300">
                               <CheckCircle2 className="w-3 h-3" />
                               {isNl ? 'Deels geopend' : 'Teilbetrieb'}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[14.5px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
                               <Sun className="w-3 h-3 text-amber-600" />
                               {isNl ? 'Zomerseizoen' : 'Sommerbetrieb'}
                             </span>
@@ -278,15 +278,15 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
                     {/* Metrics Grid */}
                     <div className="grid grid-cols-3 gap-2.5 text-center mb-4">
                       <div className="p-2.5 bg-gray-50 dark:bg-[#151B17] rounded-lg border border-gray-100 dark:border-gray-800">
-                        <span className="text-[11px] text-gray-500 block">{isNl ? 'Sneeuw Berg' : 'Schnee Berg'}</span>
+                        <span className="text-[14.5px] text-gray-500 block">{isNl ? 'Sneeuw Berg' : 'Schnee Berg'}</span>
                         <span className="text-base font-bold text-gray-900 dark:text-white">{resort.snowDepthMountain} cm</span>
                       </div>
                       <div className="p-2.5 bg-gray-50 dark:bg-[#151B17] rounded-lg border border-gray-100 dark:border-gray-800">
-                        <span className="text-[11px] text-gray-500 block">{isNl ? 'Sneeuw Dal' : 'Schnee Tal'}</span>
+                        <span className="text-[14.5px] text-gray-500 block">{isNl ? 'Sneeuw Dal' : 'Schnee Tal'}</span>
                         <span className="text-base font-bold text-gray-900 dark:text-white">{resort.snowDepthValley} cm</span>
                       </div>
                       <div className="p-2.5 bg-gray-50 dark:bg-[#151B17] rounded-lg border border-gray-100 dark:border-gray-800">
-                        <span className="text-[11px] text-gray-500 block">{isNl ? 'Pistes open' : 'Pisten befahrbar'}</span>
+                        <span className="text-[14.5px] text-gray-500 block">{isNl ? 'Pistes open' : 'Pisten befahrbar'}</span>
                         <span className="text-base font-bold text-gray-900 dark:text-white">{resort.openSlopesKm} km</span>
                       </div>
                     </div>
@@ -325,7 +325,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
           </div>
 
           {/* Cross-Link Wirtschaft: Skiverleih & Skihütten */}
-          <section className="bg-gradient-to-br from-[#F5F8F6] to-white dark:from-[#17221A] dark:to-[#1E2621] p-6 sm:p-8 rounded-2xl border border-[#0F4C2E]/10 dark:border-white/10 mt-12">
+          <section className="bg-gradient-to-br from-[#F5F8F6] to-white dark:from-[#17221A] dark:to-[#1E2621] p-6 sm:p-8 rounded-sm border border-[#0F4C2E]/10 dark:border-white/10 mt-12">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F4C2E] dark:text-emerald-400 mb-2">
               <Sparkles className="w-4 h-4" />
               {isNl ? 'Lokale Bedrijven' : 'Lokale Wintersport-Partner im Verzeichnis'}
@@ -357,7 +357,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
                       className="flex justify-between items-center p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-[#1E2621] cursor-pointer transition-colors"
                     >
                       <span className="text-xs font-medium text-gray-800 dark:text-gray-200">{bus.name}</span>
-                      <span className="text-[11px] text-gray-400">{bus.district || 'Winterberg'}</span>
+                      <span className="text-[14.5px] text-gray-400">{bus.district || 'Winterberg'}</span>
                     </div>
                   ))}
                 </div>
@@ -385,7 +385,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
                       className="flex justify-between items-center p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-[#1E2621] cursor-pointer transition-colors"
                     >
                       <span className="text-xs font-medium text-gray-800 dark:text-gray-200">{bus.name}</span>
-                      <span className="text-[11px] text-gray-400">{bus.district || 'Winterberg'}</span>
+                      <span className="text-[14.5px] text-gray-400">{bus.district || 'Winterberg'}</span>
                     </div>
                   ))}
                 </div>
@@ -402,7 +402,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
             {WEBCAMS_DATA.map((cam) => (
               <div
                 key={cam.id}
-                className="bg-white dark:bg-[#1E2621] rounded-2xl overflow-hidden border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-all flex flex-col group"
+                className="bg-white dark:bg-[#1E2621] rounded-sm overflow-hidden border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-all flex flex-col group"
               >
                 {/* Image Container with Live Badge */}
                 <a
@@ -421,11 +421,11 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
                       e.currentTarget.src = '/webcams/skiliftkarussell-bremberg.jpg';
                     }}
                   />
-                  <div className="absolute top-3 left-3 bg-red-600 text-white px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md pointer-events-none">
+                  <div className="absolute top-3 left-3 bg-red-600 text-white px-2 py-0.5 rounded text-[14.5px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md pointer-events-none">
                     <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>
                     LIVE
                   </div>
-                  <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm text-white px-2 py-0.5 rounded text-[11px] font-medium pointer-events-none">
+                  <div className="absolute bottom-3 right-3 bg-black/70 text-white px-2 py-0.5 rounded text-[14.5px] font-medium pointer-events-none">
                     {cam.altitudeMeters} m ü. NHN
                   </div>
                 </a>
@@ -434,7 +434,7 @@ export const SkiReportPage: React.FC<SkiReportPageProps> = ({
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     {cam.statusText && (
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1.5">
+                      <div className="flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         <span>{isNl ? (cam.statusText_nl || cam.statusText) : cam.statusText}</span>
                       </div>

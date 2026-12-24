@@ -306,52 +306,62 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
   const submitPath = isNl ? '/nl/nieuws/indienen' : '/news/einreichen';
 
   return (
-    <div className="max-w-[1320px] mx-auto py-[40px] px-[20px] min-h-[60vh]">
-      {/* Header section */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-[32px] gap-[20px]">
-        <div>
-          <div className="relative inline-block mb-2">
-            <h1 className="font-display text-[34px] md:text-[44px] font-bold tracking-tight text-[#1B211D] relative z-10 inline-block pb-2">
+    <div className="w-full min-h-[60vh]">
+      {/* Grüner Subhero mit weicher Fotomaske rechts & linksbündigem Titel */}
+      <section className="relative bg-[#0F4C2E] text-white overflow-hidden">
+        <figure className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[48%] h-48 lg:h-full m-0 pointer-events-none z-0 overflow-hidden">
+          <img
+            src="/winterberg-hero-stefan-peters.jpg"
+            alt="News aus Winterberg"
+            className="w-full h-full object-cover object-center hero-party-mask"
+          />
+        </figure>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 lg:py-14 relative z-10">
+          <div className="max-w-[660px]">
+            <div className="text-[14.5px] text-white/75 mb-3 flex items-center gap-2">
+              <a
+                href={isNl ? '/nl/' : '/'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState(null, '', isNl ? '/nl/' : '/');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                }}
+                className="text-white/85 hover:underline underline-offset-2 no-underline"
+              >
+                Start
+              </a>
+              <span>/</span>
+              <span className="text-white font-medium">{t('newsTitle')}</span>
+            </div>
+            <h1 className="font-display text-[32px] sm:text-[42px] font-bold tracking-tight leading-[1.08] m-0 mb-3 text-white">
               {t('newsTitle')}
             </h1>
-            <svg 
-              className="absolute -bottom-1 left-0 w-full h-3 md:h-4 overflow-visible pointer-events-none z-0" 
-              viewBox="0 0 300 20" 
-              fill="none" 
-              xmlns="http://www.w3.org/2000/svg"
-              preserveAspectRatio="none"
+            <p className="text-[16px] sm:text-[17px] text-white/85 m-0 mb-6 leading-relaxed">
+              {t('newsSubtitle')}
+            </p>
+            <button 
+              type="button"
+              onClick={() => {
+                window.history.pushState(null, '', submitPath);
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              className="px-5 py-2.5 bg-[#F2761B] hover:bg-[#D65F0C] text-white rounded-sm font-bold text-[14.5px] whitespace-nowrap transition-colors cursor-pointer"
             >
-              <path 
-                d="M 5 15 Q 100 0 200 12 T 295 8" 
-                stroke="#ffc084" 
-                strokeWidth="6" 
-                strokeLinecap="round" 
-              />
-            </svg>
+              {t('newsSubmit')}
+            </button>
           </div>
-          <p className={`text-[16px] md:text-[17px] ${theme.textMuted}`}>
-            {t('newsSubtitle')}
-          </p>
         </div>
-        <button 
-          onClick={() => {
-            window.history.pushState(null, '', submitPath);
-            window.dispatchEvent(new PopStateEvent('popstate'));
-          }}
-          className={`px-5 py-2.5 rounded-md font-semibold whitespace-nowrap transition-all shadow-sm hover:shadow ${theme.primaryBtn}`}
-        >
-          {t('newsSubmit')}
-        </button>
-      </div>
+      </section>
 
+      <div className="max-w-[1200px] mx-auto py-[44px] px-4 sm:px-6">
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/* Main News Content Column */}
         <div className="flex-1 min-w-0 w-full">
           {/* Push Notification Opt-in Prompt */}
           <NewsPushPrompt variant="banner" className="mb-8" />
 
-      {/* Filter and Search Container */}
-      <div className="bg-white border border-[#EDE8E0] rounded-xl p-4 md:p-5 mb-8 shadow-sm space-y-3.5">
+      {/* Filter and Search Container: flach, klare Kante, ohne Schatten */}
+      <div className="bg-white border border-[#E2DDD3] p-4 md:p-5 mb-8 space-y-3.5">
         {/* Row 1: Search Bar Full Width */}
         <div className="relative w-full">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A958E] pointer-events-none" />
@@ -383,7 +393,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}
               aria-label={isNl ? "Periode filteren" : "Zeitraum filtern"}
-              className="w-full pl-9 pr-7 py-2.5 text-[13.5px] bg-[#FAF8F5] border border-[#E2DDD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] text-[#1B211D] font-medium transition-all cursor-pointer appearance-none truncate"
+              className="w-full pl-9 pr-7 py-2.5 text-[14.5px] bg-[#FAF8F5] border border-[#E2DDD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] text-[#1B211D] font-medium transition-all cursor-pointer appearance-none truncate"
             >
               <option value="all">{isNl ? 'Alle periodes' : 'Alle Zeiten'}</option>
               <option value="30days">{isNl ? 'Laatste 30 dagen' : 'Letzte 30 Tage'}</option>
@@ -391,7 +401,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
               <option value="2026">2026</option>
               <option value="2025">{isNl ? '2025 & ouder' : '2025 & älter'}</option>
             </select>
-            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#8A958E] text-[11px]">
+            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#8A958E] text-[14.5px]">
               ▼
             </div>
           </div>
@@ -403,7 +413,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
               value={selectedBusiness}
               onChange={(e) => setSelectedBusiness(e.target.value)}
               aria-label={isNl ? "Bedrijf filteren" : "Unternehmen filtern"}
-              className="w-full pl-9 pr-7 py-2.5 text-[13.5px] bg-[#FAF8F5] border border-[#E2DDD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] text-[#1B211D] font-medium transition-all cursor-pointer appearance-none truncate"
+              className="w-full pl-9 pr-7 py-2.5 text-[14.5px] bg-[#FAF8F5] border border-[#E2DDD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] text-[#1B211D] font-medium transition-all cursor-pointer appearance-none truncate"
             >
               <option value="all">{isNl ? 'Alle bedrijven' : 'Alle Unternehmen'}</option>
               {availableBusinesses.map(b => (
@@ -412,7 +422,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
                 </option>
               ))}
             </select>
-            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#8A958E] text-[11px]">
+            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#8A958E] text-[14.5px]">
               ▼
             </div>
           </div>
@@ -424,20 +434,20 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'newest' | 'oldest')}
               aria-label={isNl ? "Sortering" : "Sortierung"}
-              className="w-full pl-9 pr-7 py-2.5 text-[13.5px] bg-[#FAF8F5] border border-[#E2DDD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] text-[#1B211D] font-medium transition-all cursor-pointer appearance-none truncate"
+              className="w-full pl-9 pr-7 py-2.5 text-[14.5px] bg-[#FAF8F5] border border-[#E2DDD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] text-[#1B211D] font-medium transition-all cursor-pointer appearance-none truncate"
             >
               <option value="newest">{isNl ? 'Nieuwste eerst' : 'Neueste zuerst'}</option>
               <option value="oldest">{isNl ? 'Oudste eerst' : 'Älteste zuerst'}</option>
             </select>
-            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#8A958E] text-[11px]">
+            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[#8A958E] text-[14.5px]">
               ▼
             </div>
           </div>
         </div>
 
-        {/* Row 3: Category Pills (Wrap naturally without horizontal scrollbar) */}
-        <div className="pt-2 border-t border-[#F0ECE3]">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Row 3: Schlichte Rubriken-Leiste mit orangefarbener Unterlinie statt Pillen */}
+        <div className="pt-2 border-t border-[#E2DDD3]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {NEWS_CATEGORIES.map(cat => {
               const isActive = selectedCategory === cat.id;
               const count = categoryCounts[cat.id] ?? 0;
@@ -448,17 +458,14 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`inline-flex items-baseline gap-1.5 py-1.5 border-0 border-b-2 text-[14px] whitespace-nowrap transition-colors cursor-pointer bg-transparent ${
                     isActive
-                      ? 'bg-[#0F4C2E] text-white shadow-sm font-semibold'
-                      : 'bg-white text-[#4A5568] hover:text-[#1B211D] hover:bg-[#F4F0E9] border border-[#E2DDD3] font-medium'
+                      ? 'border-b-[#F2761B] text-[#0F4C2E] font-bold'
+                      : 'border-b-transparent text-[#525C55] hover:text-[#0F4C2E] font-medium'
                   }`}
                 >
-                  {getCategoryIcon(cat.id)}
                   <span>{label}</span>
-                  <span className={`text-[11px] px-1.5 py-0.2 rounded-full font-semibold ${
-                    isActive ? 'bg-white/25 text-white' : 'bg-gray-100 text-gray-600'
-                  }`}>
+                  <span className="text-[14px] text-[#707A73] tabular-nums font-normal">
                     {count}
                   </span>
                 </button>
@@ -468,7 +475,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
         </div>
 
         {/* Active Filter Chips and Result Count */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0ECE3] text-[12.5px] text-[#7C8780]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0ECE3] text-[14px] text-[#7C8780]">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-medium text-[#1B211D]">
               {filteredNews.length} {filteredNews.length === 1 ? (isNl ? 'bericht gevonden' : 'Beitrag gefunden') : (isNl ? 'berichten gevonden' : 'Beiträge gefunden')}
@@ -480,7 +487,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
 
                 {/* Search chip */}
                 {searchQuery.trim() && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
                     <span>"{searchQuery.trim()}"</span>
                     <button type="button" onClick={() => setSearchQuery('')} className="hover:text-red-700">
                       <X className="w-3 h-3" />
@@ -490,7 +497,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
 
                 {/* Category chip */}
                 {selectedCategory !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
                     <span>{getNewsCategoryLabel(selectedCategory, lang)}</span>
                     <button type="button" onClick={() => setSelectedCategory('all')} className="hover:text-red-700">
                       <X className="w-3 h-3" />
@@ -500,7 +507,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
 
                 {/* Period chip */}
                 {selectedPeriod !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
                     <span>
                       {selectedPeriod === '30days' ? (isNl ? 'Laatste 30 dagen' : 'Letzte 30 Tage') : 
                        selectedPeriod === '90days' ? (isNl ? 'Laatste 3 maanden' : 'Letzte 3 Monate') : 
@@ -514,7 +521,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
 
                 {/* Business chip */}
                 {selectedBusiness !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-[#E8F1EB] text-[#0F4C2E] font-medium border border-[#0F4C2E]/20">
                     <span className="truncate max-w-[180px]">{selectedBusiness}</span>
                     <button type="button" onClick={() => setSelectedBusiness('all')} className="hover:text-red-700">
                       <X className="w-3 h-3" />
@@ -556,80 +563,106 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
           <p className="text-[14px] text-[#7C8780]">{isNl ? 'Nieuwsberichten laden...' : 'Nachrichten werden geladen...'}</p>
         </div>
       ) : filteredNews.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[24px]">
-          {filteredNews.map(rawItem => {
-            const item = getLocalizedNewsArticle(rawItem, lang);
-            const itemCat = normalizeNewsCategory(rawItem.category, rawItem);
-            const catLabel = getNewsCategoryLabel(itemCat, lang);
-            const catBadgeClass = getNewsCategoryBadgeClass(itemCat);
+        (() => {
+          const leadRaw = filteredNews[0];
+          const leadItem = getLocalizedNewsArticle(leadRaw, lang);
+          const leadCat = normalizeNewsCategory(leadRaw.category, leadRaw);
+          const leadCatLabel = getNewsCategoryLabel(leadCat, lang);
+          const restNews = filteredNews.slice(1);
 
-            return (
-              <div 
-                key={rawItem.id}
-                onClick={() => onNewsClick(item.slug || rawItem.slug || generateSlug(item.title) || rawItem.id)}
-                className="bg-white border border-[#EDE8E0] rounded-xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#0F4C2E]/40 flex flex-col group"
+          return (
+            <>
+              {/* Aufmacher im Querformat */}
+              <article
+                onClick={() => onNewsClick(leadItem.slug || leadRaw.slug || generateSlug(leadItem.title) || leadRaw.id)}
+                className="group grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-7 pb-8 mb-8 border-b border-[#C9C2B6] cursor-pointer items-center"
               >
-                {/* Image Section */}
-                {item.imageUrl ? (
-                  <div className="h-[210px] overflow-hidden bg-[#FAF8F5] relative">
-                    <img 
-                      src={item.imageUrl} 
-                      alt={item.title} 
-                      onError={(e) => {
-                        (e.target as HTMLElement).style.display = 'none';
-                      }}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+                <div className="aspect-[16/10] overflow-hidden bg-[#F3F0EA] relative">
+                  {leadItem.imageUrl ? (
+                    <img
+                      src={leadItem.imageUrl}
+                      alt={leadItem.title}
+                      onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                     />
-                    {item.isAiGenerated && (
-                      <div className="absolute bottom-2.5 right-2.5 bg-black/60 backdrop-blur-md text-white/95 text-[10px] font-medium px-2 py-0.5 rounded pointer-events-none tracking-wide">
-                        {t('newsAiCardBadge')}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="h-[210px] bg-[#FAF8F5] flex items-center justify-center">
-                    <span className="text-[#8A928B] font-display font-bold text-[24px] opacity-30">NEWS</span>
-                  </div>
-                )}
-
-                {/* Content Section */}
-                <div className="p-5 flex-1 flex flex-col">
-                  {/* Category & Date Metadata Row */}
-                  <div className="flex items-center gap-[8px] text-[12.5px] text-[#7C8780] mb-[12px] flex-wrap">
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${catBadgeClass}`}>
-                      {catLabel}
-                    </span>
-                    <span className="w-1 h-1 rounded-full bg-[#C8C2B7]" />
-                    <span className="font-medium text-[#7C8780]">
-                      {new Date(item.date).toLocaleDateString(isNl ? 'nl-NL' : 'de-DE', { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </span>
-                    <span className="w-1 h-1 rounded-full bg-[#C8C2B7]" />
-                    <span className="truncate max-w-[140px]" title={item.author}>
-                      {t('newsBy')} <strong className="font-semibold text-[#1B211D]">{item.author}</strong>
-                    </span>
-                  </div>
-                  
-                  {/* Title */}
-                  <h3 className="font-display text-[19px] font-bold text-[#1B211D] leading-snug mb-[12px] group-hover:text-[#0F4C2E] transition-colors line-clamp-2">
-                    {item.title}
-                  </h3>
-                  
-                  {/* Excerpt */}
-                  <p className="text-[14px] text-[#5F6B63] line-clamp-3 mb-[20px] leading-relaxed flex-1">
-                    {stripMarkdown(item.content)}
-                  </p>
-                  
-                  {/* Business Badge */}
-                  {item.businessName && (
-                    <div className="inline-block text-[12px] font-bold text-[#0F4C2E] bg-[#E8F1EB] px-2.5 py-1 rounded-md self-start mt-auto border border-[#0F4C2E]/10">
-                      {item.businessName}
-                    </div>
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-[#8A928B] font-display font-bold text-2xl opacity-30">NEWS</div>
                   )}
                 </div>
-              </div>
-            );
-          })}
-        </div>
+                <div>
+                  <div className="text-[14px] text-[#707A73] mb-2 tabular-nums">
+                    <strong className="text-[#D65F0C] uppercase tracking-wider text-[14.5px] mr-2.5">{leadCatLabel}</strong>
+                    {new Date(leadItem.date).toLocaleDateString(isNl ? 'nl-NL' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    {leadItem.author && ` · ${leadItem.author}`}
+                  </div>
+                  <h2 className="font-display text-[24px] sm:text-[28px] font-bold text-[#1B211D] leading-tight m-0 mb-3 group-hover:text-[#0F4C2E] group-hover:underline underline-offset-2">
+                    {leadItem.title}
+                  </h2>
+                  <p className="text-[15px] text-[#525C55] leading-relaxed mb-4 line-clamp-3">
+                    {stripMarkdown(leadItem.content)}
+                  </p>
+                  <span className="text-[14px] font-bold text-[#0F4C2E] underline decoration-[#F2761B] underline-offset-4">
+                    {isNl ? 'Artikel lezen →' : 'Artikel lesen →'}
+                  </span>
+                </div>
+              </article>
+
+              {/* Weitere Meldungen als ruhiges 3er-Raster ohne Schatten-Boxen */}
+              {restNews.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-8">
+                  {restNews.map(rawItem => {
+                    const item = getLocalizedNewsArticle(rawItem, lang);
+                    const itemCat = normalizeNewsCategory(rawItem.category, rawItem);
+                    const catLabel = getNewsCategoryLabel(itemCat, lang);
+
+                    return (
+                      <article
+                        key={rawItem.id}
+                        onClick={() => onNewsClick(item.slug || rawItem.slug || generateSlug(item.title) || rawItem.id)}
+                        className="border-b border-[#E2DDD3] pb-5 cursor-pointer flex flex-col group"
+                      >
+                        <div className="aspect-[16/10] overflow-hidden bg-[#F3F0EA] mb-3.5 relative">
+                          {item.imageUrl ? (
+                            <img
+                              src={item.imageUrl}
+                              alt={item.title}
+                              onError={(e) => { (e.target as HTMLElement).style.display = 'none'; }}
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-[#8A928B] font-display font-bold text-xl opacity-30">NEWS</div>
+                          )}
+                        </div>
+
+                        <div className="text-[14px] text-[#707A73] mb-1.5 tabular-nums">
+                          <strong className="text-[#D65F0C] uppercase tracking-wider text-[14.5px] mr-2">{catLabel}</strong>
+                          {new Date(item.date).toLocaleDateString(isNl ? 'nl-NL' : 'de-DE', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </div>
+
+                        <h3 className="font-display text-[19px] font-bold text-[#1B211D] leading-snug mb-2 group-hover:text-[#0F4C2E] group-hover:underline underline-offset-2 line-clamp-2">
+                          {item.title}
+                        </h3>
+
+                        <p className="text-[14px] text-[#525C55] line-clamp-3 mb-4 leading-relaxed flex-1">
+                          {stripMarkdown(item.content)}
+                        </p>
+
+                        <div className="mt-auto flex items-baseline justify-between gap-2 text-[14.5px]">
+                          <span className="font-bold text-[#0F4C2E] underline decoration-[#F2761B] underline-offset-4">
+                            {isNl ? 'Lees meer →' : 'Weiterlesen →'}
+                          </span>
+                          {item.businessName && (
+                            <span className="text-[#707A73] truncate max-w-[150px]">{item.businessName}</span>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          );
+        })()
       ) : (
         /* Empty State */
         <div className="bg-white border border-dashed border-[#D8D2C8] rounded-xl py-[60px] px-6 text-center shadow-sm max-w-xl mx-auto">
@@ -683,6 +716,7 @@ export default function NewsBoard({ theme, activeThemeKey, onNewsClick, ads = []
             onInquire={(cat) => onAdInquire?.(cat || 'News-Übersicht')}
           />
         </div>
+      </div>
       </div>
     </div>
   );

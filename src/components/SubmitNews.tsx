@@ -302,7 +302,7 @@ export default function SubmitNews({ theme, activeThemeKey }: SubmitNewsProps) {
             {formData.imageUrl && (
               <div className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-md p-4 space-y-3 max-w-[500px]">
                 <div>
-                  <label className="block text-[13px] font-semibold text-[#1B211D] mb-1">
+                  <label className="block text-[14.5px] font-semibold text-[#1B211D] mb-1">
                     {isNl ? 'Bronvermelding / Fotocredits (optioneel)' : 'Bildquelle / Bildnachweis (Optional)'}
                   </label>
                   <input 
@@ -321,7 +321,7 @@ export default function SubmitNews({ theme, activeThemeKey }: SubmitNewsProps) {
                     onChange={e => setFormData({...formData, isAiGenerated: e.target.checked})}
                     className="w-4 h-4 rounded text-[#0F4C2E] focus:ring-[#0F4C2E] accent-[#0F4C2E]"
                   />
-                  <span className="text-[13.5px] font-medium text-[#1B211D]">
+                  <span className="text-[14.5px] font-medium text-[#1B211D]">
                     {isNl ? 'Deze afbeelding is AI-gegenereerd' : 'Dieses Bild ist KI-generiert'}
                   </span>
                 </label>

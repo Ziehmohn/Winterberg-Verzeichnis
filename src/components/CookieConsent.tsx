@@ -168,7 +168,7 @@ export default function CookieConsent({ theme }: { theme: ThemeConfig }) {
                   </button>
                 </div>
                 
-                <div className="p-6 overflow-y-auto flex-1 space-y-3.5 text-[13.5px]">
+                <div className="p-6 overflow-y-auto flex-1 space-y-3.5 text-[14.5px]">
                   {/* Essential */}
                   <div className="flex items-start gap-3.5 p-3.5 bg-[#FAF8F5] rounded-lg border border-[#EDE8E0]">
                     <div className="mt-0.5">

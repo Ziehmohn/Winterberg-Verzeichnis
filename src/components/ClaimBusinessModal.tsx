@@ -108,7 +108,7 @@ export default function ClaimBusinessModal({
 
   return (
     <div className="fixed inset-0 z-[110] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="max-w-2xl w-full bg-white rounded-2xl shadow-2xl border border-[#EDE8E0] overflow-hidden my-8 relative">
+      <div className="max-w-2xl w-full bg-white rounded-sm shadow-2xl border border-[#EDE8E0] overflow-hidden my-8 relative">
         {/* Close Button */}
         <button 
           onClick={onClose}
@@ -146,7 +146,7 @@ export default function ClaimBusinessModal({
                 <h2 className="font-display text-[22px] font-bold text-[#1B211D] leading-tight">
                   Unternehmen übernehmen
                 </h2>
-                <div className="text-[13.5px] text-[#5F6B63]">
+                <div className="text-[14.5px] text-[#5F6B63]">
                   Offizieller Inhaberzugriff für <strong>{business.name}</strong>
                 </div>
               </div>
@@ -184,7 +184,7 @@ export default function ClaimBusinessModal({
             {/* Tab 1: Free Basic Claim */}
             {activePlan === 'basic' && (
               <form onSubmit={handleSubmitBasicClaim} className="space-y-4">
-                <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl text-[13px] text-[#0F4C2E] flex items-start gap-2.5">
+                <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl text-[14.5px] text-[#0F4C2E] flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <strong>Kostenlos & dauerhaft gebührenfrei:</strong> Übernehmen Sie die Kontrolle über Adressdaten, Telefonnummer und Öffnungszeiten. Zur Verifizierung benötigen wir Ihre geschäftlichen Kontaktdaten.
@@ -193,7 +193,7 @@ export default function ClaimBusinessModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#1B211D] mb-1">
+                    <label className="block text-[14.5px] font-semibold text-[#1B211D] mb-1">
                       Ihr Name *
                     </label>
                     <div className="relative">
@@ -210,7 +210,7 @@ export default function ClaimBusinessModal({
                   </div>
 
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#1B211D] mb-1">
+                    <label className="block text-[14.5px] font-semibold text-[#1B211D] mb-1">
                       Geschäftliche E-Mail *
                     </label>
                     <div className="relative">
@@ -229,7 +229,7 @@ export default function ClaimBusinessModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#1B211D] mb-1">
+                    <label className="block text-[14.5px] font-semibold text-[#1B211D] mb-1">
                       Telefonnummer (für Rückfragen)
                     </label>
                     <div className="relative">
@@ -245,7 +245,7 @@ export default function ClaimBusinessModal({
                   </div>
 
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#1B211D] mb-1">
+                    <label className="block text-[14.5px] font-semibold text-[#1B211D] mb-1">
                       Ihre Position im Betrieb
                     </label>
                     <input
@@ -287,7 +287,7 @@ export default function ClaimBusinessModal({
                     <Sparkles className="w-5 h-5" />
                     <span>Sofort alle Premium-Vorteile nutzen</span>
                   </div>
-                  <ul className="text-[13.5px] text-[#4A544D] space-y-1.5 pl-1">
+                  <ul className="text-[14.5px] text-[#4A544D] space-y-1.5 pl-1">
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-[#F2761B]" />
                       <strong>5x mehr Sichtbarkeit:</strong> Immer ganz oben in Suchergebnissen
@@ -312,7 +312,7 @@ export default function ClaimBusinessModal({
                 </div>
 
                 <div className="pt-2 flex items-center justify-between gap-3 border-t border-[#EDE8E0]">
-                  <div className="text-[13px] text-[#5F6B63]">
+                  <div className="text-[14.5px] text-[#5F6B63]">
                     Monatlich kündbar · Sofortige Freischaltung
                   </div>
 

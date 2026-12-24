@@ -159,7 +159,7 @@ export default function SkyscraperBanner({
             onClick={() => handleBannerClick(matchedBanner!)}
             className="group block relative rounded-md overflow-hidden border border-[#EDE8E0] shadow-sm hover:shadow-md transition-all bg-[#FAF8F5]"
           >
-            <div className="absolute top-2 left-2 z-10 bg-black/65 backdrop-blur-md text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">
+            <div className="absolute top-2 left-2 z-10 bg-black/65 backdrop-blur-md text-white px-2 py-0.5 rounded text-[14px] font-bold tracking-wider uppercase">
               {localized.badgeText || t('adBannerBadge')}
             </div>
             <div className="w-full bg-[#FAF8F5] flex items-center justify-center overflow-hidden">
@@ -175,7 +175,7 @@ export default function SkyscraperBanner({
                 {localized.title}
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[#F3F0EA]">
-                <span className="text-[12.5px] font-bold text-white bg-[#0F4C2E] px-3.5 py-1.5 rounded shadow-sm inline-flex items-center gap-1.5 group-hover:bg-[#186841] transition-colors">
+                <span className="text-[14px] font-bold text-white bg-[#0F4C2E] px-3.5 py-1.5 rounded shadow-sm inline-flex items-center gap-1.5 group-hover:bg-[#186841] transition-colors">
                   {localized.ctaText || t('adBannerLearnMore')} <ArrowRight className="w-3.5 h-3.5" />
                 </span>
                 <ExternalLink className="w-4 h-4 text-[#8A928B] group-hover:text-[#0F4C2E] transition-colors" />
@@ -201,7 +201,7 @@ export default function SkyscraperBanner({
         onClick={() => onInquire(activeCategory)}
         className="w-full my-4 bg-gradient-to-br from-[#0F4C2E] to-[#06301C] text-white rounded-md p-4 text-center cursor-pointer shadow-md"
       >
-        <div className="inline-flex items-center gap-1 bg-white/15 text-white/90 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-1.5">
+        <div className="inline-flex items-center gap-1 bg-white/15 text-white/90 rounded px-2 py-0.5 text-[14px] font-bold uppercase tracking-wider mb-1.5">
           <Sparkles className="w-3 h-3 text-[#F2761B]" /> {t('adBannerSlotFree')}
         </div>
         <div className="font-display font-bold text-[15px] text-white mb-1">
@@ -232,7 +232,7 @@ export default function SkyscraperBanner({
             title={localized.title}
           >
             {/* Overlay Badge */}
-            <div className="absolute top-2.5 left-2.5 z-10 bg-black/65 backdrop-blur-md text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase shadow-sm">
+            <div className="absolute top-2.5 left-2.5 z-10 bg-black/65 backdrop-blur-md text-white px-2 py-0.5 rounded text-[14px] font-bold tracking-wider uppercase shadow-sm">
               {localized.badgeText || t('adBannerBadge')}
             </div>
 
@@ -247,11 +247,11 @@ export default function SkyscraperBanner({
 
             {/* Banner bottom info bar with complete text (up to 120 chars) and distinct CTA button */}
             <div className="p-3.5 bg-white border-t border-[#EDE8E0] flex flex-col gap-2.5">
-              <div className="font-display font-medium text-[13px] text-[#1B211D] group-hover:text-[#0F4C2E] transition-colors leading-relaxed break-words">
+              <div className="font-display font-medium text-[14.5px] text-[#1B211D] group-hover:text-[#0F4C2E] transition-colors leading-relaxed break-words">
                 {localized.title}
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[#F3F0EA]">
-                <span className="text-[12px] font-bold text-white bg-[#0F4C2E] px-3.5 py-1.5 rounded shadow-sm inline-flex items-center gap-1.5 group-hover:bg-[#186841] transition-all">
+                <span className="text-[14px] font-bold text-white bg-[#0F4C2E] px-3.5 py-1.5 rounded shadow-sm inline-flex items-center gap-1.5 group-hover:bg-[#186841] transition-all">
                   {localized.ctaText || t('adBannerLearnMore')} <ArrowRight className="w-3 h-3" />
                 </span>
                 <ExternalLink className="w-3.5 h-3.5 text-[#8A928B] group-hover:text-[#0F4C2E] transition-colors" />
@@ -265,7 +265,7 @@ export default function SkyscraperBanner({
             onClick={() => onInquire(activeCategory)}
             className="w-full bg-[#FAF8F5] hover:bg-[#F3F0EA] border border-[#E7E2DA] hover:border-[#0F4C2E]/40 rounded-md p-3 text-center transition-all group shadow-sm cursor-pointer"
           >
-            <div className="text-[13px] font-bold text-[#1B211D] group-hover:text-[#0F4C2E] transition-colors leading-tight">
+            <div className="text-[14.5px] font-bold text-[#1B211D] group-hover:text-[#0F4C2E] transition-colors leading-tight">
               {ctaButtonText}
             </div>
           </button>
@@ -280,7 +280,7 @@ export default function SkyscraperBanner({
           <div className="absolute top-0 right-0 w-36 h-36 bg-white/5 rounded-full blur-2xl -mr-12 -mt-12 pointer-events-none" />
           
           <div>
-            <div className="inline-flex items-center gap-1 bg-white/15 text-white/90 border border-white/20 rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider mb-3.5">
+            <div className="inline-flex items-center gap-1 bg-white/15 text-white/90 border border-white/20 rounded px-2 py-0.5 text-[14px] font-bold uppercase tracking-wider mb-3.5">
               <Sparkles className="w-3 h-3 text-[#F2761B]" /> {t('adBannerSlotFree')}
             </div>
 
@@ -288,12 +288,12 @@ export default function SkyscraperBanner({
               {t('adBannerSlotIn')} „{emptySlotLabel}“
             </h3>
 
-            <p className="text-[12.5px] text-white/80 leading-relaxed mb-4">
+            <p className="text-[14px] text-white/80 leading-relaxed mb-4">
               {t('adBannerSlotDesc')}
             </p>
 
             {/* Feature list */}
-            <div className="space-y-2.5 text-left text-[12px] text-white/90 bg-white/10 backdrop-blur-sm rounded-md p-3.5 border border-white/15">
+            <div className="space-y-2.5 text-left text-[14px] text-white/90 bg-white/10 backdrop-blur-sm rounded-md p-3.5 border border-white/15">
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#F2761B]" />
                 {t('adBannerFeature1')}
@@ -310,7 +310,7 @@ export default function SkyscraperBanner({
           </div>
 
           <div>
-            <div className="w-full bg-[#F2761B] group-hover:bg-[#D65F0C] text-white font-bold py-2.5 px-3 rounded-md text-[12.5px] transition-all shadow-md flex items-center justify-center gap-1.5">
+            <div className="w-full bg-[#F2761B] group-hover:bg-[#D65F0C] text-white font-bold py-2.5 px-3 rounded-md text-[14px] transition-all shadow-md flex items-center justify-center gap-1.5">
               {ctaButtonText}
             </div>
           </div>

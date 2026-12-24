@@ -127,7 +127,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
       </nav>
 
       {/* Hero Banner */}
-      <section className="relative rounded-2xl overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#0F3A40] via-[#15535D] to-[#0A262B] p-6 sm:p-10">
+      <section className="relative rounded-sm overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#0F3A40] via-[#15535D] to-[#0A262B] p-6 sm:p-10">
         <div className="relative z-10 max-w-2xl">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-300 mb-3 drop-shadow-xs">
             <Zap className="w-3.5 h-3.5" />
@@ -144,17 +144,17 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
 
           {/* Quick Metrics */}
           <div className="mt-6 flex flex-wrap gap-3">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+            <div className="bg-white/10 border border-white/15 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
               <Zap className="w-4 h-4 text-cyan-300" />
               <span className="font-bold text-base">{CHARGING_STATIONS_DATA.length}</span>
               <span className="text-white/80">{isNl ? 'openbare locaties' : 'öffentliche Standorte'}</span>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+            <div className="bg-white/10 border border-white/15 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
               <span className="font-bold text-base">{fastCount}</span>
               <span className="text-white/80">{isNl ? 'Snelladers (HPC DC)' : 'Schnellladeparks (DC)'}</span>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+            <div className="bg-white/10 border border-white/15 px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <span className="font-bold text-base">{normalCount}</span>
               <span className="text-white/80">{isNl ? 'Normale laadpalen (AC)' : 'Normallader (AC)'}</span>
@@ -169,13 +169,13 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
       </section>
 
       {/* FILTER CONTROLS */}
-      <div className="bg-white dark:bg-[#1E2621] rounded-2xl p-4 sm:p-5 border border-black/5 dark:border-white/10 shadow-sm mb-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+      <div className="bg-white dark:bg-[#1E2621] rounded-sm p-4 sm:p-5 border border-black/5 dark:border-white/10 shadow-sm mb-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         {/* Speed Type Buttons */}
         <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1">
           <button
             type="button"
             onClick={() => setFilterType('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+            className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold whitespace-nowrap transition-colors ${
               filterType === 'all'
                 ? 'bg-[#0F4C2E] text-white shadow-sm'
                 : 'bg-gray-100 dark:bg-[#252E28] text-gray-700 dark:text-gray-300 hover:bg-gray-200'
@@ -186,7 +186,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
           <button
             type="button"
             onClick={() => setFilterType('fast')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
               filterType === 'fast'
                 ? 'bg-purple-700 text-white shadow-sm'
                 : 'bg-gray-100 dark:bg-[#252E28] text-gray-700 dark:text-gray-300 hover:bg-gray-200'
@@ -198,7 +198,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
           <button
             type="button"
             onClick={() => setFilterType('normal')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-sm text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
               filterType === 'normal'
                 ? 'bg-emerald-700 text-white shadow-sm'
                 : 'bg-gray-100 dark:bg-[#252E28] text-gray-700 dark:text-gray-300 hover:bg-gray-200'
@@ -225,13 +225,13 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
       </div>
 
       {/* LEAFLET MAP SECTION */}
-      <div className="bg-white dark:bg-[#1E2621] rounded-2xl overflow-hidden border border-black/5 dark:border-white/10 shadow-sm mb-10">
+      <div className="bg-white dark:bg-[#1E2621] rounded-sm overflow-hidden border border-black/5 dark:border-white/10 shadow-sm mb-10">
         <div className="p-4 bg-gray-50 dark:bg-[#151B17] border-b border-gray-200 dark:border-gray-800 flex justify-between items-center text-xs">
           <span className="font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
             <Compass className="w-4 h-4 text-[#0F4C2E] dark:text-emerald-400" />
             {isNl ? 'Interactieve Laadpaalkaart Winterberg' : 'Interaktive Übersichtskarte Winterberg'}
           </span>
-          <div className="flex items-center gap-4 text-[11px] text-gray-500">
+          <div className="flex items-center gap-4 text-[14.5px] text-gray-500">
             <span className="flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-full bg-purple-600 inline-block"></span>
               {isNl ? 'Snellader (DC)' : 'Schnelllader (DC)'}
@@ -270,15 +270,15 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
                 <Popup>
                   <div className="p-1 max-w-[220px]">
                     <div className="font-bold text-xs text-gray-900 mb-0.5">{station.name}</div>
-                    <div className="text-[11px] text-gray-500 mb-2">{station.address}, {station.district}</div>
-                    <div className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-gray-100 text-gray-800 mb-2">
+                    <div className="text-[14.5px] text-gray-500 mb-2">{station.address}, {station.district}</div>
+                    <div className="inline-block px-2 py-0.5 rounded text-[14px] font-bold bg-gray-100 text-gray-800 mb-2">
                       Max. {station.maxPowerKw} kW
                     </div>
                     <a
                       href={`https://www.google.com/maps/dir/?api=1&destination=${station.lat},${station.lng}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block text-center py-1 px-2 bg-[#0F4C2E] text-white text-[11px] font-semibold rounded"
+                      className="block text-center py-1 px-2 bg-[#0F4C2E] text-white text-[14.5px] font-semibold rounded"
                     >
                       {isNl ? 'Navigeer' : 'Route planen'}
                     </a>
@@ -300,7 +300,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
           {filteredStations.map((st) => (
             <div
               key={st.id}
-              className={`bg-white dark:bg-[#1E2621] rounded-2xl p-6 border transition-all shadow-sm hover:shadow-md flex flex-col justify-between ${
+              className={`bg-white dark:bg-[#1E2621] rounded-sm p-6 border transition-all shadow-sm hover:shadow-md flex flex-col justify-between ${
                 selectedStationId === st.id 
                   ? 'border-2 border-[#0F4C2E] ring-2 ring-[#0F4C2E]/20' 
                   : 'border-black/5 dark:border-white/10'
@@ -311,7 +311,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
                 <div className="flex justify-between items-start gap-2 mb-2">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className={`px-2.5 py-0.5 rounded text-[11px] font-bold ${
+                      <span className={`px-2.5 py-0.5 rounded text-[14.5px] font-bold ${
                         st.isFastCharger 
                           ? 'bg-purple-100 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300' 
                           : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
@@ -339,7 +339,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
 
                 {/* Plug types */}
                 <div className="mb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 block mb-1.5">
+                  <span className="text-[14.5px] font-bold uppercase tracking-wider text-gray-400 block mb-1.5">
                     {isNl ? 'Aansluitingen & Vermogen:' : 'Verfügbare Anschlüsse:'}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -372,7 +372,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
                 {/* Nearby highlights ("Ladezeit sinnvoll nutzen") */}
                 {st.nearbyHighlights && st.nearbyHighlights.length > 0 && (
                   <div className="pt-3 border-t border-gray-100 dark:border-gray-800 mb-4">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F4C2E] dark:text-emerald-400 flex items-center gap-1.5 mb-2">
+                    <span className="text-[14.5px] font-bold uppercase tracking-wider text-[#0F4C2E] dark:text-emerald-400 flex items-center gap-1.5 mb-2">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{isNl ? 'Tijdens het laden (in de buurt):' : 'Ladezeit sinnvoll nutzen (zu Fuß):'}</span>
                     </span>
@@ -384,7 +384,7 @@ export const ChargingStationsPage: React.FC<ChargingStationsPageProps> = ({
                         >
                           {hl.category === 'Gastronomie' ? <Coffee className="w-3 h-3 text-amber-600" /> : <ShoppingBag className="w-3 h-3 text-emerald-600" />}
                           <span>{hl.name}</span>
-                          <span className="text-[10px] text-gray-400">({hl.distanceMeters}m)</span>
+                          <span className="text-[14px] text-gray-400">({hl.distanceMeters}m)</span>
                         </span>
                       ))}
                     </div>

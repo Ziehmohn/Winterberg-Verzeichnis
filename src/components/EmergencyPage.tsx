@@ -55,14 +55,14 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
       </div>
 
       {/* Hero Header */}
-      <div className="bg-gradient-to-r from-red-700 via-rose-700 to-red-800 rounded-2xl p-6 sm:p-10 text-white shadow-md relative overflow-hidden mb-8">
+      <div className="bg-gradient-to-r from-red-700 via-rose-700 to-red-800 rounded-sm p-6 sm:p-10 text-white shadow-md relative overflow-hidden mb-8">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 pointer-events-none flex items-center justify-end pr-10">
           <Siren className="w-64 h-64 text-white" />
         </div>
 
         <div className="relative z-10 max-w-2xl">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-rose-200 mb-3 drop-shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-rose-300 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-rose-300" />
             {lang === 'nl' ? '24/7 Nooddienst Winterberg & HSK' : '24/7 Notdienst-Zentrale Winterberg & HSK'}
           </div>
 
@@ -80,7 +80,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
       </div>
 
       {/* 1. NOTFALL-APOTHEKEN-INFO (Offizielle Abfrage via aponet.de / ABDA) */}
-      <section className="bg-white border-2 border-[#E7E2DA] rounded-2xl p-6 sm:p-8 shadow-sm mb-10">
+      <section className="bg-white border-2 border-[#E7E2DA] rounded-sm p-6 sm:p-8 shadow-sm mb-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#EDE8E0] mb-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-bold">
@@ -100,7 +100,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
 
           {/* Official Logo Attribution */}
           <div className="flex items-center gap-2 shrink-0 bg-[#FAF8F5] border border-[#EDE8E0] px-3 py-1.5 rounded-xl self-start sm:self-auto">
-            <span className="text-[11px] text-[#8A928B] font-medium">Ein Service von:</span>
+            <span className="text-[14.5px] text-[#8A928B] font-medium">Ein Service von:</span>
             <a 
               href="https://www.aponet.de" 
               target="_blank" 
@@ -119,8 +119,8 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
         </div>
 
         <div>
-          <div className="inline-flex items-center gap-2 bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
-            <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+          <div className="inline-flex items-center gap-2 bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-sm mb-2">
+            <span className="w-2 h-2 rounded-full bg-red-600" />
             {lang === 'nl' ? 'Officiële Live Nooddienst-Zoekmodule (ABDA)' : 'Offizielle Notdienstabfrage der ABDA'}
           </div>
           <h3 className="font-display text-xl font-bold text-[#1B211D] m-0">
@@ -151,7 +151,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
                   window.dispatchEvent(new PopStateEvent('popstate'));
                 }
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C2E] hover:text-[#155D38] hover:underline bg-[#E8F1EB] hover:bg-[#d8e7dc] px-3.5 py-1.5 rounded-full transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F4C2E] hover:text-[#155D38] hover:underline bg-[#E8F1EB] hover:bg-[#d8e7dc] px-3.5 py-1.5 rounded-sm transition-colors cursor-pointer"
             >
               <Building2 className="w-3.5 h-3.5 text-[#0F4C2E]" />
               <span>{lang === 'nl' ? 'Reguliere openingstijden: Apotheken in Winterberg bekijken →' : 'Reguläre Öffnungszeiten: Apotheken in Winterberg anzeigen →'}</span>
@@ -224,7 +224,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
       </section>
 
       {/* 2. KRANKENHÄUSER & NOTFALLPRAXEN */}
-      <section className="bg-gradient-to-br from-[#F0F6FA] via-[#F8FAFC] to-[#EFF6FB] border-2 border-[#BCD7E8] rounded-2xl p-6 sm:p-8 shadow-sm mb-10">
+      <section className="bg-gradient-to-br from-[#F0F6FA] via-[#F8FAFC] to-[#EFF6FB] border-2 border-[#BCD7E8] rounded-sm p-6 sm:p-8 shadow-sm mb-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-[#D0E2EE]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#005288] text-white flex items-center justify-center font-bold shadow-xs">
@@ -235,7 +235,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
                 <h2 className="font-display text-xl font-bold text-[#0F2942] m-0">
                   {lang === 'nl' ? 'Ziekenhuizen & Centrale Huisartsenpost' : 'Krankenhäuser & Zentrale Notfallpraxis'}
                 </h2>
-                <span className="bg-[#DCEBF6] text-[#004777] font-bold text-[11px] px-2.5 py-0.5 rounded-full">
+                <span className="bg-[#DCEBF6] text-[#004777] font-bold text-[14.5px] px-2.5 py-0.5 rounded-sm">
                   24/7 Notaufnahmen
                 </span>
               </div>
@@ -254,7 +254,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
             >
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-2">
                 <div>
-                  <span className="text-[11px] font-bold text-[#005288] uppercase tracking-wider block mb-0.5">
+                  <span className="text-[14.5px] font-bold text-[#005288] uppercase tracking-wider block mb-0.5">
                     {lang === 'nl' ? hospital.typeNl : hospital.typeDe}
                   </span>
                   <h3 className="font-display font-bold text-lg text-[#0F2942] m-0">
@@ -309,10 +309,10 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
           {/* 112 Notruf */}
-          <div className="bg-red-50 border-2 border-red-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-red-500 transition-all">
+          <div className="bg-red-50 border-2 border-red-300 rounded-sm p-5 shadow-sm flex flex-col justify-between hover:border-red-500 transition-all">
             <div>
               <div className="flex justify-between items-start mb-2">
-                <span className="bg-red-600 text-white font-bold text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="bg-red-600 text-white font-bold text-[14.5px] px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
                   {lang === 'nl' ? 'Levensgevaar' : 'Lebensgefahr'}
                 </span>
                 <Siren className="w-5 h-5 text-red-600" />
@@ -336,10 +336,10 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
           </div>
 
           {/* 110 Polizei */}
-          <div className="bg-blue-50 border-2 border-blue-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-blue-500 transition-all">
+          <div className="bg-blue-50 border-2 border-blue-300 rounded-sm p-5 shadow-sm flex flex-col justify-between hover:border-blue-500 transition-all">
             <div>
               <div className="flex justify-between items-start mb-2">
-                <span className="bg-blue-600 text-white font-bold text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="bg-blue-600 text-white font-bold text-[14.5px] px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
                   {lang === 'nl' ? 'Politie' : 'Polizei'}
                 </span>
                 <ShieldAlert className="w-5 h-5 text-blue-600" />
@@ -363,10 +363,10 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
           </div>
 
           {/* 116 117 Ärztlicher Bereitschaftsdienst */}
-          <div className="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-emerald-500 transition-all">
+          <div className="bg-emerald-50 border-2 border-emerald-300 rounded-sm p-5 shadow-sm flex flex-col justify-between hover:border-emerald-500 transition-all">
             <div>
               <div className="flex justify-between items-start mb-2">
-                <span className="bg-[#0F4C2E] text-white font-bold text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="bg-[#0F4C2E] text-white font-bold text-[14.5px] px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
                   {lang === 'nl' ? 'Huisartsenpost' : 'Ärztlicher Dienst'}
                 </span>
                 <Stethoscope className="w-5 h-5 text-[#0F4C2E]" />
@@ -390,10 +390,10 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
           </div>
 
           {/* Giftnotruf 0228 19240 */}
-          <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-amber-500 transition-all">
+          <div className="bg-amber-50 border-2 border-amber-300 rounded-sm p-5 shadow-sm flex flex-col justify-between hover:border-amber-500 transition-all">
             <div>
               <div className="flex justify-between items-start mb-2">
-                <span className="bg-amber-600 text-white font-bold text-[11px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="bg-amber-600 text-white font-bold text-[14.5px] px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
                   {lang === 'nl' ? 'Antigifcentrum' : 'Giftnotruf NRW'}
                 </span>
                 <AlertTriangle className="w-5 h-5 text-amber-600" />
@@ -422,7 +422,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
           {/* Polizeiwache Winterberg */}
           <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-xl p-4 flex items-center justify-between gap-3 shadow-2xs hover:border-[#D8D2C8] transition-all">
             <div>
-              <span className="text-[11px] font-bold text-blue-800 uppercase tracking-wider block">
+              <span className="text-[14.5px] font-bold text-blue-800 uppercase tracking-wider block">
                 {lang === 'nl' ? 'Lokale Politie' : 'Lokale Dienststelle'}
               </span>
               <h4 className="font-display font-bold text-sm text-[#1B211D] mt-0.5 mb-1">
@@ -445,10 +445,10 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
           <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-xl p-4 flex items-center justify-between gap-3 shadow-2xs hover:border-[#D8D2C8] transition-all">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">
+                <span className="text-[14.5px] font-bold text-amber-800 uppercase tracking-wider block">
                   {lang === 'nl' ? 'Tandartsen Spoeddienst' : 'Zahnärztlicher Notdienst'}
                 </span>
-                <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.2 rounded-full">
+                <span className="bg-amber-100 text-amber-800 text-[14px] font-bold px-2 py-0.2 rounded-sm">
                   {lang === 'nl' ? 'Weekend' : 'Wochenende'}
                 </span>
               </div>
@@ -471,7 +471,7 @@ export const EmergencyPage: React.FC<EmergencyPageProps> = ({
       </section>
 
       {/* 4. NOTFALL-LEITFADEN (Die 5 W-Fragen) */}
-      <section className="bg-gradient-to-br from-[#FAF8F5] to-white border-2 border-[#E7E2DA] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <section className="bg-gradient-to-br from-[#FAF8F5] to-white border-2 border-[#E7E2DA] rounded-sm p-6 sm:p-8 shadow-sm">
         <h3 className="font-display text-lg font-bold text-[#1B211D] mb-3 flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-[#0F4C2E]" />
           {lang === 'nl' ? 'Wat te doen bij een noodoproep? (De 5 W-vragen)' : 'Verhalten beim Notruf (Die 5 W-Fragen)'}

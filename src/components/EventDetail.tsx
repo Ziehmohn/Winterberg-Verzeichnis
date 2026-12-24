@@ -436,7 +436,7 @@ export default function EventDetail({
   if (!resolved || !event || !business) {
     return (
       <main className="flex-1 w-full max-w-[900px] mx-auto px-4 sm:px-6 py-12 text-center">
-        <div className="bg-white border border-dashed border-[#D8D2C8] rounded-3xl p-12 shadow-sm max-w-lg mx-auto">
+        <div className="bg-white border border-dashed border-[#D8D2C8] rounded-sm p-12 shadow-sm max-w-lg mx-auto">
           <Calendar className="w-12 h-12 mx-auto text-[#8A958E] mb-4" />
           <h1 className="font-display text-2xl font-bold text-[#1B211D] mb-2">
             {isNl ? 'Evenement niet gevonden' : 'Veranstaltung nicht gefunden'}
@@ -533,7 +533,7 @@ export default function EventDetail({
         <button 
           type="button" 
           onClick={onBack} 
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#EDE8E0] text-[#1B211D] hover:text-[#7E22CE] hover:border-[#7E22CE]/40 text-[13px] font-semibold transition-colors cursor-pointer shadow-2xs"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#EDE8E0] text-[#1B211D] hover:text-[#7E22CE] hover:border-[#7E22CE]/40 text-[14.5px] font-semibold transition-colors cursor-pointer shadow-2xs"
         >
           <ArrowLeft className="w-4 h-4 text-[#7E22CE]" />
           <span>{isNl ? 'Terug naar alle evenementen' : 'Zurück zum Veranstaltungskalender'}</span>
@@ -553,7 +553,7 @@ export default function EventDetail({
         {/* Left Column (Content & Media) */}
         <div className="lg:col-span-8 space-y-6">
           {/* Hero Card */}
-          <div className="bg-white border border-[#EDE8E0] rounded-3xl overflow-hidden shadow-sm">
+          <div className="bg-white border border-[#EDE8E0] rounded-sm overflow-hidden shadow-sm">
             {/* Image (if available) */}
             {event.imageUrl ? (
               <div
@@ -575,13 +575,13 @@ export default function EventDetail({
                   className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute top-4 right-4 bg-black/55 backdrop-blur-md text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
+                <div className="absolute top-4 right-4 bg-black/55 text-white/95 p-2 rounded-full opacity-80 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none">
                   <Maximize2 size={15} />
                 </div>
                 
                 {/* Overlay Badge */}
                 <div className="absolute top-4 left-4">
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold shadow-md backdrop-blur-md bg-white/95 text-[#7E22CE] border border-white`}>
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-bold shadow-md bg-white/95 text-[#7E22CE] border border-white`}>
                     <CatIcon className="w-3.5 h-3.5" />
                     <span>{displayCategory}</span>
                   </span>
@@ -589,7 +589,7 @@ export default function EventDetail({
 
                 {/* AI / Image Credit Badge */}
                 {(event.isAiGenerated || event.imageCredit || event.imageSource) && (
-                  <div className="absolute bottom-4 left-4 bg-black/65 backdrop-blur-md text-white/95 text-[11px] font-medium px-2.5 py-1 rounded-md tracking-wide pointer-events-none flex items-center gap-1.5 shadow-sm z-10">
+                  <div className="absolute bottom-4 left-4 bg-black/65 text-white/95 text-[14.5px] font-medium px-2.5 py-1 rounded-md tracking-wide pointer-events-none flex items-center gap-1.5 shadow-sm z-10">
                     {event.isAiGenerated && (
                       <span className="flex items-center gap-1">
                         <Sparkles className="w-3 h-3 text-amber-300" />
@@ -613,7 +613,7 @@ export default function EventDetail({
                       e.stopPropagation();
                       onBusinessSelect(business);
                     }}
-                    className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md rounded-xl p-1.5 shadow-lg border border-white/80 cursor-pointer hover:scale-105 transition-transform flex items-center gap-2 max-w-[220px]"
+                    className="absolute bottom-4 right-4 bg-white/95 rounded-xl p-1.5 shadow-lg border border-white/80 cursor-pointer hover:scale-105 transition-transform flex items-center gap-2 max-w-[220px]"
                     title={event.organizer || business.name}
                   >
                     <div 
@@ -628,7 +628,7 @@ export default function EventDetail({
               </div>
             ) : (
               <div className="w-full p-6 sm:p-8 bg-gradient-to-br from-[#3B0764] via-[#4C1D95] to-[#581C87] text-white relative">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-sm border border-white/20 mb-3">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-bold bg-white/20 text-white border border-white/20 mb-3">
                   <CatIcon className="w-3.5 h-3.5 text-purple-200" />
                   <span>{displayCategory}</span>
                 </div>
@@ -639,7 +639,7 @@ export default function EventDetail({
             <div className="p-6 sm:p-8">
               {!event.imageUrl && (
                 <div className="flex items-center gap-2 flex-wrap mb-3">
-                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${meta.bg} ${meta.text} ${meta.border}`}>
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-bold border ${meta.bg} ${meta.text} ${meta.border}`}>
                     <CatIcon className="w-3.5 h-3.5" />
                     <span>{displayCategory}</span>
                   </span>
@@ -767,7 +767,7 @@ export default function EventDetail({
 
           {/* Interactive Map Card */}
           {locationStr && (
-            <div className="bg-white border border-[#EDE8E0] rounded-3xl p-6 sm:p-7 shadow-sm">
+            <div className="bg-white border border-[#EDE8E0] rounded-sm p-6 sm:p-7 shadow-sm">
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div>
                   <h2 className="font-display text-lg font-bold text-[#1B211D] flex items-center gap-2">
@@ -787,7 +787,7 @@ export default function EventDetail({
                 </a>
               </div>
 
-              <div className="w-full h-64 rounded-2xl overflow-hidden border border-[#EDE8E0] relative shadow-inner">
+              <div className="w-full h-64 rounded-sm overflow-hidden border border-[#EDE8E0] relative shadow-inner">
                 <MapContainer
                   center={position}
                   zoom={15}
@@ -807,7 +807,7 @@ export default function EventDetail({
         {/* Right Column (Sidebar: Key Facts & Organizer) */}
         <div className="lg:col-span-4 space-y-6">
           {/* Key Facts Box */}
-          <div className="bg-white border border-[#EDE8E0] rounded-3xl p-6 shadow-sm">
+          <div className="bg-white border border-[#EDE8E0] rounded-sm p-6 shadow-sm">
             <h3 className="font-display text-base font-bold text-[#1B211D] mb-4 pb-3 border-b border-[#F0EBE1] flex items-center gap-2">
               <Info className="w-4 h-4 text-[#7E22CE]" />
               <span>{isNl ? 'Overzicht gegevens' : 'Alle Details auf einen Blick'}</span>
@@ -915,7 +915,7 @@ export default function EventDetail({
 
           {/* Organizer / Presenter Card */}
           {!event.hideOrganizer && (
-            <div className="bg-white border border-[#EDE8E0] rounded-3xl p-6 shadow-sm">
+            <div className="bg-white border border-[#EDE8E0] rounded-sm p-6 shadow-sm">
               <span className="text-xs font-bold text-[#7E22CE] uppercase tracking-wider block mb-3">
                 {isNl ? 'Georganiseerd door' : 'Veranstalter & Organisation'}
               </span>
@@ -964,7 +964,7 @@ export default function EventDetail({
 
           {/* More Upcoming Events in Winterberg */}
           {otherUpcomingEvents.length > 0 && (
-            <div className="bg-white border border-[#EDE8E0] rounded-3xl p-6 shadow-sm">
+            <div className="bg-white border border-[#EDE8E0] rounded-sm p-6 shadow-sm">
               <h3 className="font-display text-base font-bold text-[#1B211D] mb-4 pb-3 border-b border-[#F0EBE1]">
                 {isNl ? 'Meer evenementen' : 'Weitere Termine & Highlights'}
               </h3>
@@ -980,7 +980,7 @@ export default function EventDetail({
                     <div 
                       key={otherEv.id}
                       onClick={() => handleNavigateToEvent(otherEv.slug || otherEv.id)}
-                      className="group p-3 rounded-2xl border border-[#EDE8E0] hover:border-[#7E22CE]/40 bg-[#FAF8F5] hover:bg-white transition-all cursor-pointer flex items-center gap-3"
+                      className="group p-3 rounded-sm border border-[#EDE8E0] hover:border-[#7E22CE]/40 bg-[#FAF8F5] hover:bg-white transition-all cursor-pointer flex items-center gap-3"
                     >
                       <div className="w-10 h-10 rounded-xl bg-purple-100/60 text-[#7E22CE] font-bold text-xs flex flex-col items-center justify-center shrink-0 leading-tight">
                         <span>{otherDate}</span>
@@ -989,7 +989,7 @@ export default function EventDetail({
                         <h5 className="font-display font-bold text-xs text-[#1B211D] group-hover:text-[#7E22CE] transition-colors truncate">
                           {otherTitle}
                         </h5>
-                        <p className="text-[11px] text-[#8A958E] truncate mt-0.5">
+                        <p className="text-[14.5px] text-[#8A958E] truncate mt-0.5">
                           {otherEv.location || otherBus.name}
                         </p>
                       </div>
@@ -1028,7 +1028,7 @@ export default function EventDetail({
 
       {isImageFullscreen && event.imageUrl && (
         <div
-          className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
           onClick={() => setIsImageFullscreen(false)}
           role="dialog"
           aria-modal="true"
@@ -1038,7 +1038,7 @@ export default function EventDetail({
             type="button"
             onClick={() => setIsImageFullscreen(false)}
             aria-label={isNl ? 'Sluiten' : 'Schließen'}
-            className="fixed top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors backdrop-blur-md"
+            className="fixed top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
           >
             <X size={22} />
           </button>

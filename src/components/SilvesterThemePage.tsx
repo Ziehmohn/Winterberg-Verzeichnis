@@ -191,7 +191,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
             style={{ objectPosition: 'center 40%' }}
           />
           <div className="absolute top-3 right-3 lg:top-4 lg:right-6 flex items-center gap-1.5 z-10 pointer-events-none flex-wrap justify-end">
-            <span className="text-[10.5px] leading-none font-semibold text-white/95 bg-black/65 backdrop-blur-xs px-2.5 py-1 rounded-md border border-white/20 flex items-center gap-1.5 shadow-md">
+            <span className="text-[14px] leading-none font-semibold text-white/95 bg-black/65 px-2.5 py-1 rounded-md border border-white/20 flex items-center gap-1.5 shadow-md">
               <Sparkles className="w-3 h-3 text-amber-300" />
               <span>{isNl ? 'Foto: Unsplash' : 'Foto: Unsplash'}</span>
             </span>
@@ -203,11 +203,11 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
           <div className="max-w-2xl xl:max-w-3xl">
             
             {/* Breadcrumb Navigation */}
-            <nav className="text-[12px] sm:text-[13px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
+            <nav className="text-[14px] sm:text-[14.5px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
               <button
                 type="button"
                 onClick={onBack}
-                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[12px] sm:text-[13px] text-white/75"
+                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[14px] sm:text-[14.5px] text-white/75"
               >
                 {isNl ? 'Startpagina' : 'Startseite'}
               </button>
@@ -250,7 +250,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSubmitModalOpen(true)}
-                className="bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 border border-white/25 backdrop-blur-xs transition-colors cursor-pointer"
+                className="bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 border border-white/25 transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{isNl ? 'Eigen Silvester-Event melden' : 'Silvester-Event eintragen'}</span>
@@ -288,7 +288,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
       <main id="partys" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         
         {/* Filter & Search Bar */}
-        <div className="bg-white dark:bg-[#161C19] border border-[#E7E0D3] dark:border-white/10 rounded-2xl p-4 sm:p-5 shadow-sm mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-[#161C19] border border-[#E7E0D3] dark:border-white/10 rounded-sm p-4 sm:p-5 shadow-sm mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             
             {/* Search Input */}
@@ -378,7 +378,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
               return (
                 <article
                   key={item.id}
-                  className="w-full bg-white dark:bg-[#161C19] border border-[#E7E0D3] dark:border-white/10 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between h-full group"
+                  className="w-full bg-white dark:bg-[#161C19] border border-[#E7E0D3] dark:border-white/10 rounded-sm shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between h-full group"
                 >
                   <div>
                     {/* Top Image Banner: Länglich & Widescreen ("über der Überschrift", nicht zu hoch) */}
@@ -395,7 +395,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
 
                       {/* Top Badge Left: Nur Format (Keine Adresse auf dem Bild) */}
                       <div className="absolute top-3 left-3 z-10">
-                        <span className="inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md border border-amber-300">
+                        <span className="inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 text-[14.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md border border-amber-300">
                           <Sparkles className="w-3 h-3 text-slate-950" />
                           <span>{isNl ? item.badgeNl : item.badgeDe}</span>
                         </span>
@@ -403,7 +403,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
 
                       {/* Top Badge Right: ONLY "Bild Ki-generiert" */}
                       <div className="absolute top-3 right-3 z-10 pointer-events-none">
-                        <span className="inline-block bg-black/70 backdrop-blur-xs text-white text-[10.5px] font-medium px-2.5 py-1 rounded-md border border-white/20 shadow-xs">
+                        <span className="inline-block bg-black/70 text-white text-[14px] font-medium px-2.5 py-1 rounded-md border border-white/20 shadow-xs">
                           Bild Ki-generiert
                         </span>
                       </div>
@@ -422,7 +422,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
                         {/* Top Meta Line: Category, Location & Time */}
                         <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-md border border-amber-200 dark:border-amber-800/60 flex items-center gap-1">
+                            <span className="text-[14.5px] font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-md border border-amber-200 dark:border-amber-800/60 flex items-center gap-1">
                               <PartyPopper className="w-3 h-3" />
                               <span>{item.category} • {item.subcategory}</span>
                             </span>
@@ -433,7 +433,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
                           </div>
 
                           {/* Date Tag */}
-                          <div className="text-[11.5px] font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/10 px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                          <div className="text-[14.5px] font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-white/10 px-2.5 py-0.5 rounded-md flex items-center gap-1">
                             <Calendar className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                             <span>{isNl ? item.dateNl : item.dateDe}</span>
                           </div>
@@ -455,13 +455,13 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
                         </p>
 
                         {/* Schedule & Price Highlight Banner (Luftig mit großzügigem Padding) */}
-                        <div className="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/90 dark:border-amber-500/20 rounded-2xl p-4 sm:p-5 mb-4">
+                        <div className="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/90 dark:border-amber-500/20 rounded-sm p-4 sm:p-5 mb-4">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-amber-200/90 dark:divide-amber-500/20">
                             {/* Left Column: Schedule / Program */}
                             <div className="flex items-start gap-2.5 min-w-0 sm:pr-3">
                               <Clock className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
                               <div className="min-w-0 flex-1">
-                                <div className="text-[10.5px] uppercase tracking-wider font-extrabold text-amber-900 dark:text-amber-300 mb-1">
+                                <div className="text-[14px] uppercase tracking-wider font-extrabold text-amber-900 dark:text-amber-300 mb-1">
                                   {isNl ? 'Afloop & Tijden' : 'Ablauf & Uhrzeiten'}
                                 </div>
                                 <div className="text-xs font-medium text-gray-800 dark:text-gray-200 leading-relaxed whitespace-pre-line break-words">
@@ -474,10 +474,10 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
                             <div className="flex items-start gap-2.5 min-w-0 pt-3 sm:pt-0 sm:pl-5">
                               <Ticket className="w-4 h-4 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" />
                               <div className="min-w-0 flex-1">
-                                <div className="text-[10.5px] uppercase tracking-wider font-extrabold text-gray-600 dark:text-gray-300 mb-1">
+                                <div className="text-[14px] uppercase tracking-wider font-extrabold text-gray-600 dark:text-gray-300 mb-1">
                                   {isNl ? 'Prijzen & Toegang' : 'Kosten & Eintritt'}
                                 </div>
-                                <div className="text-xs sm:text-[13px] font-bold text-[#1E3A8A] dark:text-blue-300 leading-relaxed whitespace-pre-line break-words">
+                                <div className="text-xs sm:text-[14.5px] font-bold text-[#1E3A8A] dark:text-blue-300 leading-relaxed whitespace-pre-line break-words">
                                   {isNl ? item.priceInfoNl : item.priceInfoDe}
                                 </div>
                               </div>
@@ -495,7 +495,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
                               <div className="shrink-0">
                                 {getFeatureIcon(feat.icon)}
                               </div>
-                              <span className="text-[11px] sm:text-xs font-bold text-gray-900 dark:text-white leading-tight line-clamp-2">
+                              <span className="text-[14.5px] sm:text-xs font-bold text-gray-900 dark:text-white leading-tight line-clamp-2">
                                 {isNl ? feat.titleNl : feat.titleDe}
                               </span>
                             </div>
@@ -504,7 +504,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
 
                         {/* Highlights: kurz, knapp und leicht eingerückt */}
                         <div className="mb-4">
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-1.5">
+                          <div className="text-[14.5px] font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2 flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                             <span>{isNl ? 'Belangrijkste hoogtepunten:' : 'Wichtigste Highlights:'}</span>
                           </div>
@@ -569,7 +569,7 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
             })}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white dark:bg-[#161C19] border border-[#E7E0D3] dark:border-white/10 rounded-2xl p-8">
+          <div className="text-center py-16 bg-white dark:bg-[#161C19] border border-[#E7E0D3] dark:border-white/10 rounded-sm p-8">
             <PartyPopper className="w-12 h-12 text-gray-400 mx-auto mb-3" />
             <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1">
               {isNl ? 'Geen evenementen gevonden' : 'Keine passenden Silvester-Partys gefunden'}
@@ -598,11 +598,11 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
       {/* Lightbox Preview Modal for Flyers / Images */}
       {previewImage && (
         <div 
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3 sm:p-6"
           onClick={() => setPreviewImage(null)}
         >
           <div 
-            className="relative max-w-4xl max-h-[92vh] bg-white dark:bg-[#18201B] rounded-2xl overflow-hidden shadow-2xl flex flex-col"
+            className="relative max-w-4xl max-h-[92vh] bg-white dark:bg-[#18201B] rounded-sm overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-3 sm:p-4 border-b border-gray-200 dark:border-white/10 flex items-center justify-between gap-3">
@@ -631,11 +631,11 @@ export const SilvesterThemePage: React.FC<SilvesterThemePageProps> = ({
       {/* Submit / Add Event Modal */}
       {isSubmitModalOpen && (
         <div 
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4"
           onClick={() => setIsSubmitModalOpen(false)}
         >
           <div 
-            className="relative w-full max-w-md bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/15 rounded-3xl shadow-2xl p-6 text-center"
+            className="relative w-full max-w-md bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/15 rounded-sm shadow-2xl p-6 text-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-3">

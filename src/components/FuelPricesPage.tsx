@@ -172,7 +172,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
 
       {/* Inactive / Setup Notice Banner if no live key */}
       {!fuelData?.isLive && (
-        <div className="mb-6 bg-gradient-to-r from-amber-50 to-orange-50/70 border-2 border-amber-300/90 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 text-amber-950 shadow-sm">
+        <div className="mb-6 bg-gradient-to-r from-amber-50 to-orange-50/70 border-2 border-amber-300/90 rounded-sm p-4 sm:p-5 flex items-start gap-3.5 text-amber-950 shadow-sm">
           <div className="w-9 h-9 rounded-xl bg-amber-200/80 text-amber-900 flex items-center justify-center font-bold shrink-0 mt-0.5 shadow-2xs">
             <Clock className="w-5 h-5 text-amber-800" />
           </div>
@@ -181,11 +181,11 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
               <h3 className="font-display font-bold text-[15.5px] text-amber-950 m-0">
                 {lang === 'nl' ? 'Live-interface wordt momenteel geactiveerd' : 'Live-Schnittstelle wird derzeit eingerichtet'}
               </h3>
-              <span className="text-[11px] bg-amber-200 text-amber-900 font-bold px-2.5 py-0.5 rounded-full border border-amber-300">
+              <span className="text-[14.5px] bg-amber-200 text-amber-900 font-bold px-2.5 py-0.5 rounded-sm border border-amber-300">
                 {lang === 'nl' ? 'Binnenkort online' : 'In Kürze live'}
               </span>
             </div>
-            <p className="text-xs sm:text-[13px] text-amber-900/90 leading-relaxed m-0">
+            <p className="text-xs sm:text-[14.5px] text-amber-900/90 leading-relaxed m-0">
               {lang === 'nl'
                 ? 'De directe koppeling met de Markttransparantie-instantie (MTS-K / Tankerkönig) wordt op dit moment voorbereid. De onderstaande gegevens zijn momenteel inactief en worden na koppeling realtime geüpdatet.'
                 : 'Die direkte Anbindung an die Markttransparenzstelle für Kraftstoffe (MTS-K / Tankerkönig) wird gerade vorbereitet. Die untenstehenden Inhalte sind derzeit als Vorschau inaktiv geschaltet und gehen nach Aktivierung der Schnittstelle live.'}
@@ -195,14 +195,14 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
       )}
 
       {/* Hero Header */}
-      <div className={`bg-gradient-to-r from-[#0F4C2E] to-[#176B42] rounded-2xl p-6 sm:p-10 text-white shadow-md relative overflow-hidden mb-8 ${!fuelData?.isLive ? 'opacity-85' : ''}`}>
+      <div className={`bg-gradient-to-r from-[#0F4C2E] to-[#176B42] rounded-sm p-6 sm:p-10 text-white shadow-md relative overflow-hidden mb-8 ${!fuelData?.isLive ? 'opacity-85' : ''}`}>
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 pointer-events-none flex items-center justify-end pr-10">
           <Fuel className="w-64 h-64 text-white" />
         </div>
 
         <div className="relative z-10 max-w-2xl">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-200 mb-3 drop-shadow-xs">
-            <span className={`w-2 h-2 rounded-full ${fuelData?.isLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+            <span className={`w-2 h-2 rounded-full ${fuelData?.isLive ? 'bg-emerald-400' : 'bg-amber-400'}`} />
             {fuelData?.isLive
               ? (lang === 'nl' ? 'Live-gegevens van MTS-K / Tankerkönig' : 'Echtzeit-Preise der Markttransparenzstelle (MTS-K)')
               : (lang === 'nl' ? 'Koppeling in voorbereiding' : 'Schnittstelle in Vorbereitung')}
@@ -236,7 +236,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                 {cheapestDiesel ? cheapestDiesel.name : 'JET Winterberg'}
               </span>
             </div>
-            <span className="bg-amber-100 text-amber-900 font-bold text-[11px] px-2 py-0.5 rounded-full">
+            <span className="bg-amber-100 text-amber-900 font-bold text-[14.5px] px-2 py-0.5 rounded-sm">
               B7
             </span>
           </div>
@@ -251,7 +251,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
             <span className="text-sm font-semibold text-[#5F6B63] ml-1">€ / L</span>
           </div>
 
-          <div className="mt-3 pt-2.5 border-t border-[#EDE8E0] text-[11.5px] text-[#5F6B63] flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-[#EDE8E0] text-[14.5px] text-[#5F6B63] flex items-center justify-between">
             <span className="flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[#D65F0C]" />
               {cheapestDiesel?.district || 'Winterberg'}
@@ -273,7 +273,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                 {cheapestE10 ? cheapestE10.name : 'TinQ Langewiese'}
               </span>
             </div>
-            <span className="bg-emerald-100 text-emerald-900 font-bold text-[11px] px-2 py-0.5 rounded-full">
+            <span className="bg-emerald-100 text-emerald-900 font-bold text-[14.5px] px-2 py-0.5 rounded-sm">
               E10
             </span>
           </div>
@@ -288,7 +288,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
             <span className="text-sm font-semibold text-[#5F6B63] ml-1">€ / L</span>
           </div>
 
-          <div className="mt-3 pt-2.5 border-t border-[#EDE8E0] text-[11.5px] text-[#5F6B63] flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-[#EDE8E0] text-[14.5px] text-[#5F6B63] flex items-center justify-between">
             <span className="flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[#0F4C2E]" />
               {cheapestE10?.district || 'Winterberg'}
@@ -310,7 +310,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                 {cheapestE5 ? cheapestE5.name : 'Calpam Züschen'}
               </span>
             </div>
-            <span className="bg-blue-100 text-blue-900 font-bold text-[11px] px-2 py-0.5 rounded-full">
+            <span className="bg-blue-100 text-blue-900 font-bold text-[14.5px] px-2 py-0.5 rounded-sm">
               E5
             </span>
           </div>
@@ -325,7 +325,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
             <span className="text-sm font-semibold text-[#5F6B63] ml-1">€ / L</span>
           </div>
 
-          <div className="mt-3 pt-2.5 border-t border-[#EDE8E0] text-[11.5px] text-[#5F6B63] flex items-center justify-between">
+          <div className="mt-3 pt-2.5 border-t border-[#EDE8E0] text-[14.5px] text-[#5F6B63] flex items-center justify-between">
             <span className="flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[#1E40AF]" />
               {cheapestE5?.district || 'Winterberg'}
@@ -338,7 +338,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
       </div>
 
       {/* SECTION: Live Comparison Table */}
-      <section className="bg-white border border-[#EDE8E0] rounded-2xl p-6 shadow-sm mb-10">
+      <section className="bg-white border border-[#EDE8E0] rounded-sm p-6 shadow-sm mb-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-[#EDE8E0] mb-5">
           <div>
             <h2 className="font-display text-xl font-bold text-[#1B211D] flex items-center gap-2">
@@ -423,7 +423,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-bold text-[#1B211D] text-[15px]">{station.name}</span>
                         {(!station.isLocal && !isWinterbergStation(station)) && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200/80">
+                          <span className="text-[14px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200/80">
                             {lang === 'nl' ? 'Buurgemeente' : 'Nachbarort'} ({station.city || station.district})
                           </span>
                         )}
@@ -438,12 +438,12 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                     {/* Status */}
                     <td className="py-4 px-4">
                       {station.isOpen ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-sm">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                           {lang === 'nl' ? 'Geopend' : 'Geöffnet'}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-sm">
                           {lang === 'nl' ? 'Gesloten' : 'Geschlossen'}
                         </span>
                       )}
@@ -458,10 +458,10 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                         <span className={`text-xs font-bold leading-none ${isCheapestDiesel ? 'text-[#D65F0C]' : 'text-[#1B211D]'}`}>
                           {dieselFmt.fraction}
                         </span>
-                        <span className="text-[11px] text-[#8A928B] ml-0.5">€</span>
+                        <span className="text-[14.5px] text-[#8A928B] ml-0.5">€</span>
                       </div>
                       {isCheapestDiesel && (
-                        <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded mt-1 inline-block">
+                        <span className="text-[14px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded mt-1 inline-block">
                           ★ {lang === 'nl' ? 'Voordeligste' : 'Günstigster'}
                         </span>
                       )}
@@ -476,10 +476,10 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                         <span className={`text-xs font-bold leading-none ${isCheapestE10 ? 'text-[#0F4C2E]' : 'text-[#1B211D]'}`}>
                           {e10Fmt.fraction}
                         </span>
-                        <span className="text-[11px] text-[#8A928B] ml-0.5">€</span>
+                        <span className="text-[14.5px] text-[#8A928B] ml-0.5">€</span>
                       </div>
                       {isCheapestE10 && (
-                        <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.2 rounded mt-1 inline-block">
+                        <span className="text-[14px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.2 rounded mt-1 inline-block">
                           ★ {lang === 'nl' ? 'Voordeligste' : 'Günstigster'}
                         </span>
                       )}
@@ -494,10 +494,10 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                         <span className={`text-xs font-bold leading-none ${isCheapestE5 ? 'text-[#1E40AF]' : 'text-[#1B211D]'}`}>
                           {e5Fmt.fraction}
                         </span>
-                        <span className="text-[11px] text-[#8A928B] ml-0.5">€</span>
+                        <span className="text-[14.5px] text-[#8A928B] ml-0.5">€</span>
                       </div>
                       {isCheapestE5 && (
-                        <span className="text-[10px] font-bold text-blue-800 bg-blue-100 px-1.5 py-0.2 rounded mt-1 inline-block">
+                        <span className="text-[14px] font-bold text-blue-800 bg-blue-100 px-1.5 py-0.2 rounded mt-1 inline-block">
                           ★ {lang === 'nl' ? 'Voordeligste' : 'Günstigster'}
                         </span>
                       )}
@@ -547,7 +547,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="font-bold text-base text-[#1B211D]">{station.name}</h3>
                       {(!station.isLocal && !isWinterbergStation(station)) && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200/80">
+                        <span className="text-[14px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200/80">
                           {lang === 'nl' ? 'Buurgemeente' : 'Nachbarort'} ({station.city || station.district})
                         </span>
                       )}
@@ -559,11 +559,11 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                     </p>
                   </div>
                   {station.isOpen ? (
-                    <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span className="text-[14.5px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-sm">
                       {lang === 'nl' ? 'Geopend' : 'Geöffnet'}
                     </span>
                   ) : (
-                    <span className="text-[11px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+                    <span className="text-[14.5px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-sm">
                       {lang === 'nl' ? 'Gesloten' : 'Geschlossen'}
                     </span>
                   )}
@@ -571,15 +571,15 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
 
                 <div className="grid grid-cols-3 gap-2 my-3">
                   <div className="bg-white p-2 rounded-lg border border-[#EDE8E0] text-center">
-                    <span className="text-[10px] font-bold text-[#5F6B63] block">Diesel</span>
+                    <span className="text-[14px] font-bold text-[#5F6B63] block">Diesel</span>
                     <span className="font-bold text-sm text-[#1B211D]">{dieselFmt.main}{dieselFmt.fraction} €</span>
                   </div>
                   <div className="bg-white p-2 rounded-lg border border-[#EDE8E0] text-center">
-                    <span className="text-[10px] font-bold text-[#5F6B63] block">Super E10</span>
+                    <span className="text-[14px] font-bold text-[#5F6B63] block">Super E10</span>
                     <span className="font-bold text-sm text-[#1B211D]">{e10Fmt.main}{e10Fmt.fraction} €</span>
                   </div>
                   <div className="bg-white p-2 rounded-lg border border-[#EDE8E0] text-center">
-                    <span className="text-[10px] font-bold text-[#5F6B63] block">Super E5</span>
+                    <span className="text-[14px] font-bold text-[#5F6B63] block">Super E5</span>
                     <span className="font-bold text-sm text-[#1B211D]">{e5Fmt.main}{e5Fmt.fraction} €</span>
                   </div>
                 </div>
@@ -601,7 +601,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
       </section>
 
       {/* SECTION: Interactive Fuel Cost Calculator (Spritpreis-Rechner) */}
-      <section className="bg-gradient-to-br from-[#FAF8F5] via-white to-[#F6F3EE] border-2 border-[#E7E2DA] rounded-2xl p-6 sm:p-10 shadow-sm mb-10">
+      <section className="bg-gradient-to-br from-[#FAF8F5] via-white to-[#F6F3EE] border-2 border-[#E7E2DA] rounded-sm p-6 sm:p-10 shadow-sm mb-10">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-xl bg-[#F2761B]/15 text-[#D65F0C] flex items-center justify-center font-bold">
             <Calculator className="w-5 h-5 text-[#D65F0C]" />
@@ -637,7 +637,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                   }`}
                 >
                   <span>Diesel</span>
-                  <span className={`text-[11px] font-normal ${calcFuelType === 'diesel' ? 'text-emerald-200' : 'text-[#8A928B]'}`}>
+                  <span className={`text-[14.5px] font-normal ${calcFuelType === 'diesel' ? 'text-emerald-200' : 'text-[#8A928B]'}`}>
                     ab {formatFuelPrice(cheapestDiesel?.diesel).main} €
                   </span>
                 </button>
@@ -652,7 +652,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                   }`}
                 >
                   <span>Super E10</span>
-                  <span className={`text-[11px] font-normal ${calcFuelType === 'e10' ? 'text-emerald-200' : 'text-[#8A928B]'}`}>
+                  <span className={`text-[14.5px] font-normal ${calcFuelType === 'e10' ? 'text-emerald-200' : 'text-[#8A928B]'}`}>
                     ab {formatFuelPrice(cheapestE10?.e10).main} €
                   </span>
                 </button>
@@ -667,7 +667,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                   }`}
                 >
                   <span>Super E5</span>
-                  <span className={`text-[11px] font-normal ${calcFuelType === 'e5' ? 'text-emerald-200' : 'text-[#8A928B]'}`}>
+                  <span className={`text-[14.5px] font-normal ${calcFuelType === 'e5' ? 'text-emerald-200' : 'text-[#8A928B]'}`}>
                     ab {formatFuelPrice(cheapestE5?.e5).main} €
                   </span>
                 </button>
@@ -704,7 +704,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                 className="w-full h-2.5 bg-[#E8F1EB] rounded-lg appearance-none cursor-pointer accent-[#0F4C2E]"
               />
 
-              <div className="flex justify-between text-[11px] text-[#8A928B] mt-2 font-medium">
+              <div className="flex justify-between text-[14.5px] text-[#8A928B] mt-2 font-medium">
                 <span>10 L (Kleinwagen)</span>
                 <span>45 L (Kompaktklasse)</span>
                 <span>65 L (Kombi)</span>
@@ -736,7 +736,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
 
           {/* Results Output Box Column */}
           <div className="lg:col-span-5 flex flex-col justify-between">
-            <div className="bg-[#0F4C2E] text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col justify-between h-full">
+            <div className="bg-[#0F4C2E] text-white rounded-sm p-6 sm:p-8 shadow-md flex flex-col justify-between h-full">
               <div>
                 <div className="flex justify-between items-center text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
                   <span>{lang === 'nl' ? 'Geschatte Tankkosten' : 'Berechnete Gesamtkosten'}</span>
@@ -760,7 +760,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
 
                 {/* Savings Callout */}
                 {calculatedCostData.savings > 0 && (
-                  <div className="mt-5 bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl p-4 text-xs text-white shadow-2xs">
+                  <div className="mt-5 bg-white/15 border border-white/25 rounded-xl p-4 text-xs text-white shadow-2xs">
                     <div className="flex items-center gap-2 font-bold text-amber-300 text-sm mb-1">
                       <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
                       <span>{lang === 'nl' ? 'Je bespaart' : 'Mögliche Ersparnis'}:</span>
@@ -774,7 +774,7 @@ export const FuelPricesPage: React.FC<FuelPricesPageProps> = ({
                 )}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-emerald-700/60 text-[11px] text-emerald-200">
+              <div className="mt-6 pt-4 border-t border-emerald-700/60 text-[14.5px] text-emerald-200">
                 {lang === 'nl'
                   ? 'Alle prijzen zijn inclusief btw. Prijzen kunnen op elk moment wijzigen.'
                   : 'Preise inkl. MwSt. Angaben ohne Gewähr. Tanken vor 22:00 Uhr ist meistens am günstigsten.'}

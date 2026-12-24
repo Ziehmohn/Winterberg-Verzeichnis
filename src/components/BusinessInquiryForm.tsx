@@ -231,7 +231,7 @@ ${escapeHtml(trimmedMessage)}
       {/* Header */}
       <div className="flex items-start justify-between gap-3 border-b border-[#EDE8E0] pb-3.5">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#F2761B] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-1.5 text-[14.5px] font-bold text-[#F2761B] uppercase tracking-wider mb-1">
             <Sparkles className="w-3.5 h-3.5 text-[#F2761B]" />
             <span>{isNl ? 'Direct contact' : 'Direktkontakt'}</span>
           </div>
@@ -298,7 +298,7 @@ ${escapeHtml(trimmedMessage)}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={isNl ? 'z.B. Jan Jansen' : 'z.B. Max Mustermann'}
-              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[13.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all"
+              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[14.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all"
             />
           </div>
 
@@ -312,7 +312,7 @@ ${escapeHtml(trimmedMessage)}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="ihre-email@beispiel.de"
-              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[13.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all"
+              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[14.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all"
             />
           </div>
 
@@ -325,7 +325,7 @@ ${escapeHtml(trimmedMessage)}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+49 ..."
-              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[13.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all"
+              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[14.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all"
             />
           </div>
 
@@ -343,7 +343,7 @@ ${escapeHtml(trimmedMessage)}
                   ? `Stel hier uw vraag of aanvraag aan ${business.name}...`
                   : `Stellen Sie hier Ihre Frage oder Terminanfrage an ${business.name}...`
               }
-              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[13.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all resize-y"
+              className="w-full bg-[#FAF8F5] border border-[#EDE8E0] rounded-md px-3 py-2 text-[14.5px] text-[#1B211D] placeholder-[#8A958E] focus:outline-none focus:ring-2 focus:ring-[#0F4C2E]/20 focus:border-[#0F4C2E] transition-all resize-y"
             />
           </div>
 
@@ -355,13 +355,13 @@ ${escapeHtml(trimmedMessage)}
               onChange={(e) => setSendCopy(e.target.checked)}
               className="rounded border-[#EDE8E0] text-[#0F4C2E] focus:ring-[#0F4C2E] w-3.5 h-3.5 cursor-pointer"
             />
-            <span className="text-[11.5px] text-[#5F6B63] select-none">
+            <span className="text-[14.5px] text-[#5F6B63] select-none">
               {isNl ? 'Kopie naar mijn e-mailadres sturen' : 'Kopie an meine E-Mail senden'}
             </span>
           </label>
 
           {/* Privacy Hint */}
-          <p className="text-[11px] text-[#8A958E] leading-normal my-0.5">
+          <p className="text-[14.5px] text-[#8A958E] leading-normal my-0.5">
             {isNl
               ? 'Uw gegevens worden uitsluitend doorgestuurd naar het bedrijf om uw aanvraag te beantwoorden.'
               : 'Ihre Daten werden vertraulich behandelt und direkt an das Unternehmen übermittelt.'}

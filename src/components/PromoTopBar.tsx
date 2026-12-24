@@ -127,8 +127,8 @@ export default function PromoTopBar({ pricingSettings, onNavigate, lang = 'de' }
           className="flex items-center gap-2.5 flex-wrap cursor-pointer group justify-center text-center"
         >
           {/* Badge */}
-          <span className="inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white font-bold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider backdrop-blur-xs border border-white/30 shrink-0">
-            <Sparkles className="w-3 h-3 text-amber-300 animate-pulse" />
+          <span className="inline-flex items-center gap-1 bg-white/20 hover:bg-white/30 text-white font-bold px-2.5 py-0.5 rounded-sm text-[14.5px] uppercase tracking-wider border border-white/30 shrink-0">
+            <Sparkles className="w-3 h-3 text-amber-300" />
             {badgeText}
           </span>
 
@@ -139,26 +139,26 @@ export default function PromoTopBar({ pricingSettings, onNavigate, lang = 'de' }
 
           {/* Live Countdown Timer */}
           {timeLeft && !timeLeft.isExpired && (
-            <div className="inline-flex items-center gap-1.5 bg-black/30 hover:bg-black/40 px-2.5 py-1 rounded-lg border border-white/20 text-white shadow-xs backdrop-blur-xs shrink-0">
-              <Clock className="w-3.5 h-3.5 text-[#FCD34D] animate-pulse" />
-              <span className="text-[10.5px] uppercase tracking-wider text-white/80 font-medium hidden xs:inline">
+            <div className="inline-flex items-center gap-1.5 bg-black/30 hover:bg-black/40 px-2.5 py-1 rounded-lg border border-white/20 text-white shadow-xs shrink-0">
+              <Clock className="w-3.5 h-3.5 text-[#FCD34D]" />
+              <span className="text-[14px] uppercase tracking-wider text-white/80 font-medium hidden xs:inline">
                 {lang === 'nl' ? 'Nog:' : 'Endet in:'}
               </span>
               <div className="flex items-center gap-1 font-mono font-bold text-xs tracking-tight">
                 {timeLeft.days > 0 && (
-                  <span className="bg-white/15 px-1.5 py-0.5 rounded text-[11px]">
+                  <span className="bg-white/15 px-1.5 py-0.5 rounded text-[14.5px]">
                     {timeLeft.days}d
                   </span>
                 )}
-                <span className="bg-white/15 px-1.5 py-0.5 rounded text-[11px]">
+                <span className="bg-white/15 px-1.5 py-0.5 rounded text-[14.5px]">
                   {String(timeLeft.hours).padStart(2, '0')}h
                 </span>
                 <span>:</span>
-                <span className="bg-white/15 px-1.5 py-0.5 rounded text-[11px]">
+                <span className="bg-white/15 px-1.5 py-0.5 rounded text-[14.5px]">
                   {String(timeLeft.minutes).padStart(2, '0')}m
                 </span>
                 <span>:</span>
-                <span className="bg-[#F2761B] text-white px-1.5 py-0.5 rounded text-[11px]">
+                <span className="bg-[#F2761B] text-white px-1.5 py-0.5 rounded text-[14.5px]">
                   {String(timeLeft.seconds).padStart(2, '0')}s
                 </span>
               </div>
@@ -166,7 +166,7 @@ export default function PromoTopBar({ pricingSettings, onNavigate, lang = 'de' }
           )}
 
           {/* CTA Link */}
-          <span className="inline-flex items-center gap-1 font-bold text-white bg-black/20 hover:bg-black/30 px-2.5 py-1 rounded-full transition-all group-hover:scale-105 shrink-0 border border-white/20">
+          <span className="inline-flex items-center gap-1 font-bold text-white bg-black/20 hover:bg-black/30 px-2.5 py-1 rounded-sm transition-all group-hover:scale-105 shrink-0 border border-white/20">
             <span>{ctaText}</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </span>

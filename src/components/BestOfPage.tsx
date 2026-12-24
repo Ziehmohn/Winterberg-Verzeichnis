@@ -213,7 +213,7 @@ export default function BestOfPage({
         </button>
 
         {/* Hero Header */}
-        <div className="bg-gradient-to-br from-[#0F4C2E] to-[#06301C] rounded-2xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden mb-8">
+        <div className="bg-gradient-to-br from-[#0F4C2E] to-[#06301C] rounded-sm p-6 sm:p-10 text-white shadow-xl relative overflow-hidden mb-8">
           <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
           <div className="relative z-10 max-w-3xl">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-amber-300 mb-3 drop-shadow-xs">
@@ -348,7 +348,7 @@ export default function BestOfPage({
                   setActiveSubcategory(undefined);
                   onSelectCategory(activeCategory);
                 }}
-                className={`text-xs px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
+                className={`text-xs px-3 py-1.5 rounded-sm font-medium transition-colors cursor-pointer ${
                   !activeSubcategory
                     ? 'bg-[#F2761B] text-white'
                     : 'bg-[#FAF8F5] text-[#4A544D] hover:bg-[#FFF1E4] hover:text-[#D65F0C] border border-[#EDE8E0]'
@@ -370,7 +370,7 @@ export default function BestOfPage({
                       setActiveSubcategory(sub);
                       onSelectCategory(activeCategory, sub);
                     }}
-                    className={`text-xs px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
+                    className={`text-xs px-3 py-1.5 rounded-sm font-medium transition-colors cursor-pointer ${
                       isSubSelected
                         ? 'bg-[#F2761B] text-white shadow-xs font-semibold'
                         : 'bg-[#FAF8F5] text-[#4A544D] hover:bg-[#FFF1E4] hover:text-[#D65F0C] border border-[#EDE8E0]'
@@ -395,9 +395,9 @@ export default function BestOfPage({
             return (
               <article
                 key={business.id}
-                className={`rounded-2xl transition-all duration-300 relative ${
+                className={`rounded-sm transition-all duration-300 relative ${
                   business.isPremium
-                    ? 'bg-white border-2 border-[#F2761B]/30 hover:border-[#F2761B] shadow-[0_8px_30px_rgba(242,118,27,0.08)] hover:shadow-[0_12px_36px_rgba(242,118,27,0.14)] p-6 sm:p-7'
+                    ? 'bg-white border-2 border-[#F2761B]/30 hover:border-[#F2761B] hover: p-6 sm:p-7'
                     : 'bg-white border border-[#EDE8E0] hover:border-[#0F4C2E]/40 shadow-xs hover:shadow-md p-5 sm:p-6'
                 }`}
               >
@@ -484,7 +484,7 @@ export default function BestOfPage({
                         </span>
                       )}
                       {business.isPremium && (
-                        <span className="bg-[#F2761B] text-white text-[11px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-1 shadow-2xs">
+                        <span className="bg-[#F2761B] text-white text-[14.5px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider flex items-center gap-1 shadow-2xs">
                           <Sparkles className="w-3 h-3" />
                           Top-Partner
                         </span>
@@ -503,7 +503,7 @@ export default function BestOfPage({
                             e.stopPropagation();
                             openInfoModal('verified');
                           }}
-                          className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1 transition-colors cursor-pointer"
+                          className="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[14.5px] font-medium px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1 transition-colors cursor-pointer"
                           title="Was bedeutet 'Verifiziert'? Hier klicken für Details"
                         >
                           <span>✓ Verifiziert</span>
@@ -533,7 +533,7 @@ export default function BestOfPage({
                             {'☆'.repeat(5 - Math.round(Number(business.computedAvg)))}
                           </span>
                           <span className="font-bold text-[#1B211D] text-xs">{business.computedAvg}</span>
-                          <span className="text-[11px] text-[#8A928B]">({business.reviewCount} {isNl ? 'beoordelingen' : 'Bewertungen'})</span>
+                          <span className="text-[14.5px] text-[#8A928B]">({business.reviewCount} {isNl ? 'beoordelingen' : 'Bewertungen'})</span>
                           <HelpCircle className="w-3 h-3 text-orange-400 group-hover/score:text-[#F2761B] ml-0.5 transition-colors" />
                         </div>
                       ) : (
@@ -563,7 +563,7 @@ export default function BestOfPage({
                     {business.isPremium && Array.isArray(business.featureBadges) && business.featureBadges.length > 0 && (
                       <div className="flex items-center gap-1.5 flex-wrap mb-4">
                         {business.featureBadges.slice(0, 4).map((badge, bIdx) => (
-                          <span key={bIdx} className="bg-[#E8F1EB] text-[#0F4C2E] text-xs font-medium px-2.5 py-1 rounded-full border border-[#0F4C2E]/15">
+                          <span key={bIdx} className="bg-[#E8F1EB] text-[#0F4C2E] text-xs font-medium px-2.5 py-1 rounded-sm border border-[#0F4C2E]/15">
                             {badge}
                           </span>
                         ))}
@@ -643,14 +643,14 @@ export default function BestOfPage({
                     {/* Free Upgrade Callout for Owners */}
                     {!business.isPremium && (
                       <div className="bg-[#FAF8F5] border border-dashed border-[#D8D2C8] rounded-lg p-2.5 text-center mt-1">
-                        <span className="text-[11px] text-[#8A928B] block mb-1">
+                        <span className="text-[14.5px] text-[#8A928B] block mb-1">
                           {isNl ? 'Bent u de eigenaar?' : 'Sind Sie Inhaber?'}
                         </span>
                         <a
                           href="/preise"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[11px] font-bold text-[#F2761B] hover:underline flex items-center justify-center gap-1"
+                          className="text-[14.5px] font-bold text-[#F2761B] hover:underline flex items-center justify-center gap-1"
                         >
                           <Sparkles className="w-3 h-3" />
                           <span>{isNl ? 'Profiel upgraden' : 'Eintrag hervorheben'}</span>
@@ -679,7 +679,7 @@ export default function BestOfPage({
         </div>
 
         {/* Detailed Legal & Transparency Box at the bottom with Dialog Buttons */}
-        <div className="mt-12 bg-white border border-[#EDE8E0] rounded-2xl p-6 sm:p-8 shadow-xs">
+        <div className="mt-12 bg-white border border-[#EDE8E0] rounded-sm p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col md:flex-row items-start justify-between gap-6">
             <div className="flex items-start gap-3.5">
               <div className="w-9 h-9 rounded-lg bg-emerald-50 text-[#0F4C2E] border border-emerald-100 flex items-center justify-center shrink-0 mt-0.5">

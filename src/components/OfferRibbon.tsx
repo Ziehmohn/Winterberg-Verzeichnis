@@ -67,7 +67,7 @@ export default function OfferRibbon({ pricingSettings, onNavigate }: OfferRibbon
           <Sparkles className="w-3.5 h-3.5 animate-spin" style={{ animationDuration: '4s' }} />
         </span>
 
-        <span className="text-[12px] md:text-[13px] font-bold tracking-tight leading-tight truncate">
+        <span className="text-[14px] md:text-[14.5px] font-bold tracking-tight leading-tight truncate">
           {pricingSettings.ribbonText || '🔥 Limitiertes Angebot: Jetzt sparen!'}
         </span>
 

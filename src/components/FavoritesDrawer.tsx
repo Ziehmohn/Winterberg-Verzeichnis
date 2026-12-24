@@ -150,7 +150,7 @@ export default function FavoritesDrawer({
                             {b.name}
                           </h4>
                           {b.isPremium && (
-                            <span className="bg-[#FFF1E4] text-[#D65F0C] text-[10px] font-bold px-1.5 py-0.5 rounded">
+                            <span className="bg-[#FFF1E4] text-[#D65F0C] text-[14px] font-bold px-1.5 py-0.5 rounded">
                               Premium
                             </span>
                           )}
@@ -158,7 +158,7 @@ export default function FavoritesDrawer({
                         <p className="text-xs text-[#5F6B63] truncate mt-0.5 mb-1">
                           {b.subcategory || b.category}
                         </p>
-                        <div className="flex items-center gap-3 text-[11px] text-[#717E75]">
+                        <div className="flex items-center gap-3 text-[14.5px] text-[#717E75]">
                           <span className="flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-[#0F4C2E]" />
                             {b.district || 'Winterberg'}

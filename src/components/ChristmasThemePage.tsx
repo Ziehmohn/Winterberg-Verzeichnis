@@ -217,7 +217,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
             style={{ objectPosition: 'center 40%' }}
           />
           <div className="absolute top-3 right-3 lg:top-4 lg:right-6 flex items-center gap-1.5 z-10 pointer-events-none flex-wrap justify-end">
-            <span className="text-[10.5px] leading-none font-semibold text-white/95 bg-black/65 backdrop-blur-xs px-2.5 py-1 rounded-md border border-white/15 flex items-center gap-1.5 shadow-xs">
+            <span className="text-[14px] leading-none font-semibold text-white/95 bg-black/65 px-2.5 py-1 rounded-md border border-white/15 flex items-center gap-1.5 shadow-xs">
               <TreePine className="w-3 h-3 text-emerald-400" />
               <span>{isNl ? 'Kerstsfeer Winterberg 2026' : 'Winterberg Hüttenzauber 2026'}</span>
             </span>
@@ -229,11 +229,11 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
           <div className="max-w-2xl xl:max-w-3xl">
             
             {/* Breadcrumb Navigation */}
-            <nav className="text-[12px] sm:text-[13px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
+            <nav className="text-[14px] sm:text-[14.5px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
               <button
                 type="button"
                 onClick={onBack}
-                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[12px] sm:text-[13px] text-white/75"
+                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[14px] sm:text-[14.5px] text-white/75"
               >
                 {isNl ? 'Startpagina' : 'Startseite'}
               </button>
@@ -276,7 +276,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSubmitModalOpen(true)}
-                className="bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 border border-white/20 backdrop-blur-xs transition-colors cursor-pointer"
+                className="bg-white/15 hover:bg-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 border border-white/20 transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{isNl ? 'Eigen locatie aanmelden' : 'Eigene Location eintragen'}</span>
@@ -314,7 +314,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
       <main id="angebote" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         
         {/* Filter & Search Bar */}
-        <div className="bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-2xl p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-sm p-4 sm:p-5 shadow-xs mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             
             {/* Search Input */}
@@ -403,7 +403,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
               return (
                 <article
                   key={item.id}
-                  className="w-full bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col lg:flex-row group"
+                  className="w-full bg-white dark:bg-[#18201B] border border-[#E7E0D3] dark:border-white/10 rounded-sm shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col lg:flex-row group"
                 >
                   {/* Left Column: Image / Flyer Preview */}
                   <div className="lg:w-[380px] xl:w-[420px] shrink-0 bg-gradient-to-br from-[#FDF5E6] via-[#FAF0E6] to-[#F5E6D3] dark:from-[#211818] dark:to-[#171A18] relative flex items-center justify-center p-4 sm:p-6 overflow-hidden border-b lg:border-b-0 lg:border-r border-[#E7E0D3] dark:border-white/10">
@@ -422,7 +422,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
 
                       {/* Top Festive Badge */}
                       <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap z-10">
-                        <span className="inline-flex items-center gap-1.5 bg-[#8B1E22] text-amber-200 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md border border-amber-400/30">
+                        <span className="inline-flex items-center gap-1.5 bg-[#8B1E22] text-amber-200 text-[14.5px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md border border-amber-400/30">
                           <Snowflake className="w-3 h-3 text-amber-300" />
                           <span>{isNl ? item.badgeNl : item.badgeDe}</span>
                         </span>
@@ -444,16 +444,16 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
                       {/* Top Meta Line: Category, Location & Season */}
                       <div className="flex items-center justify-between gap-2 flex-wrap mb-2.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[11px] font-bold text-[#8B1E22] dark:text-red-300 bg-red-50 dark:bg-red-950/60 px-2.5 py-0.5 rounded-md border border-red-200 dark:border-red-800/60 flex items-center gap-1">
+                          <span className="text-[14.5px] font-bold text-[#8B1E22] dark:text-red-300 bg-red-50 dark:bg-red-950/60 px-2.5 py-0.5 rounded-md border border-red-200 dark:border-red-800/60 flex items-center gap-1">
                             <TreePine className="w-3 h-3" />
                             <span>{item.category} • {item.subcategory}</span>
                           </span>
-                          <span className="text-[11px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-white/10 px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                          <span className="text-[14.5px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-white/10 px-2.5 py-0.5 rounded-md flex items-center gap-1">
                             <MapPin className="w-3 h-3 text-[#F2761B]" />
                             <span>Winterberg-{item.district}</span>
                           </span>
                         </div>
-                        <span className="text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-md border border-amber-300/60 dark:border-amber-700/60">
+                        <span className="text-[14.5px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100/70 dark:bg-amber-950/60 px-2.5 py-0.5 rounded-md border border-amber-300/60 dark:border-amber-700/60">
                           {isNl ? item.seasonNl : item.seasonDe}
                         </span>
                       </div>
@@ -480,7 +480,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
                               <div className="text-xs font-bold text-gray-900 dark:text-white leading-tight">
                                 {isNl ? feat.titleNl : feat.titleDe}
                               </div>
-                              <div className="text-[11px] text-gray-600 dark:text-gray-400 mt-0.5 leading-snug">
+                              <div className="text-[14.5px] text-gray-600 dark:text-gray-400 mt-0.5 leading-snug">
                                 {isNl ? feat.descNl : feat.descDe}
                               </div>
                             </div>
@@ -490,14 +490,14 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
 
                       {/* Highlights Chips */}
                       <div className="mb-4">
-                        <div className="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
+                        <div className="text-[14.5px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
                           {isNl ? 'Arrangement Highlights' : 'Inklusivleistungen & Highlights'}
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {(isNl ? item.highlightsNl : item.highlightsDe).map((hl, idx) => (
                             <span
                               key={idx}
-                              className="text-[11.5px] font-semibold bg-[#FBF7F2] dark:bg-[#1E2520] text-[#781B20] dark:text-red-300 px-2.5 py-1 rounded-lg border border-[#ECDCCB] dark:border-white/5 flex items-center gap-1.5"
+                              className="text-[14.5px] font-semibold bg-[#FBF7F2] dark:bg-[#1E2520] text-[#781B20] dark:text-red-300 px-2.5 py-1 rounded-lg border border-[#ECDCCB] dark:border-white/5 flex items-center gap-1.5"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <span>{hl}</span>
@@ -607,7 +607,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
             })}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white dark:bg-[#1A221E] rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
+          <div className="text-center py-16 bg-white dark:bg-[#1A221E] rounded-sm border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
             <TreePine className="w-12 h-12 text-gray-400 mx-auto mb-3" />
             <h3 className="text-base font-bold text-gray-800 dark:text-gray-200 mb-1">
               {isNl ? 'Geen locaties gevonden' : 'Keine passenden Weihnachtsfeier-Angebote gefunden'}
@@ -632,9 +632,9 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
         )}
 
         {/* Call-to-Action Box for Business Owners & Hosts */}
-        <section className="mt-14 bg-gradient-to-br from-[#5A0E18] via-[#7A1522] to-[#173824] rounded-2xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-amber-500/30">
+        <section className="mt-14 bg-gradient-to-br from-[#5A0E18] via-[#7A1522] to-[#173824] rounded-sm p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-amber-500/30">
           <div className="max-w-xl text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-amber-300 mb-3 border border-amber-400/20">
+            <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-sm text-xs font-semibold text-amber-300 mb-3 border border-amber-400/20">
               <Sparkles className="w-3 h-3 text-amber-300" />
               <span>{isNl ? 'Locatiehouder of horeca in Winterberg?' : 'Gastronom oder Eventlocation in Winterberg?'}</span>
             </div>
@@ -678,11 +678,11 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
         <div 
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={() => setSelectedItemForInquiry(null)}
         >
           <div 
-            className="bg-white dark:bg-[#18201B] border border-amber-900/20 dark:border-white/15 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-[#18201B] border border-amber-900/20 dark:border-white/15 rounded-sm max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -855,7 +855,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
         <div 
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={() => setPreviewImage(null)}
         >
           <div 
@@ -873,7 +873,7 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
             <img
               src={previewImage.src}
               alt={previewImage.title}
-              className="w-auto h-auto max-h-[82vh] max-w-full rounded-2xl shadow-2xl object-contain border border-white/20"
+              className="w-auto h-auto max-h-[82vh] max-w-full rounded-sm shadow-2xl object-contain border border-white/20"
             />
             <div className="mt-3 text-center text-white/90 text-sm font-medium">
               {previewImage.title}
@@ -887,11 +887,11 @@ export const ChristmasThemePage: React.FC<ChristmasThemePageProps> = ({
         <div 
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={() => setIsSubmitModalOpen(false)}
         >
           <div 
-            className="bg-white dark:bg-[#18201B] border border-amber-900/20 dark:border-white/15 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative"
+            className="bg-white dark:bg-[#18201B] border border-amber-900/20 dark:border-white/15 rounded-sm max-w-lg w-full p-6 shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button

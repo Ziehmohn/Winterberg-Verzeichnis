@@ -115,9 +115,10 @@ export default function BusinessCard({
     t
   };
 
-  const activeLayout: CardLayoutId = layout || getGlobalCardLayout() || 'default';
+  const activeLayout: CardLayoutId = layout || 'default';
 
-  if (activeLayout === 'default') {
+  // Im neuen einheitlichen Design rendern wir konsistent das saubere LayoutDefault
+  if (!layout || activeLayout === 'default') {
     return <LayoutDefault data={sharedData} />;
   }
 

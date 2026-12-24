@@ -111,7 +111,7 @@ export const SundayOpenPage: React.FC<SundayOpenPageProps> = ({
       </nav>
 
       {/* Hero Banner */}
-      <section className="relative rounded-2xl overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#0F4C2E] via-[#166534] to-[#14532D] p-6 sm:p-10">
+      <section className="relative rounded-sm overflow-hidden shadow-lg mb-8 text-white bg-gradient-to-r from-[#0F4C2E] via-[#166534] to-[#14532D] p-6 sm:p-10">
         <div className="relative z-10 max-w-2xl">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300 mb-3 drop-shadow-xs">
             <Sun className="w-4 h-4 text-amber-300 shrink-0" />
@@ -127,8 +127,8 @@ export const SundayOpenPage: React.FC<SundayOpenPageProps> = ({
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2 rounded-xl text-xs flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div className="bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl text-xs flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <span className="font-bold text-base">{sundayBusinesses.length}</span>
               <span className="text-white/80">{isNl ? 'bedrijven geopend' : 'Betriebe sonntags geöffnet'}</span>
             </div>
@@ -176,7 +176,7 @@ export const SundayOpenPage: React.FC<SundayOpenPageProps> = ({
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+            className={`px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors ${
               selectedCategory === 'all'
                 ? 'bg-[#0F4C2E] text-white shadow-sm'
                 : 'bg-gray-100 dark:bg-[#252E28] text-gray-700 dark:text-gray-300 hover:bg-gray-200'
@@ -189,7 +189,7 @@ export const SundayOpenPage: React.FC<SundayOpenPageProps> = ({
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`px-3.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors ${
                 selectedCategory === cat
                   ? 'bg-[#0F4C2E] text-white shadow-sm'
                   : 'bg-gray-100 dark:bg-[#252E28] text-gray-700 dark:text-gray-300 hover:bg-gray-200'
@@ -251,7 +251,7 @@ export const SundayOpenPage: React.FC<SundayOpenPageProps> = ({
       )}
 
       {/* SEO Explanatory Guide Box about verkaufsoffene Sonntage */}
-      <section className="mt-14 bg-emerald-50/70 dark:bg-[#17231B] border border-emerald-100 dark:border-emerald-900/50 rounded-2xl p-6 sm:p-8">
+      <section className="mt-14 bg-emerald-50/70 dark:bg-[#17231B] border border-emerald-100 dark:border-emerald-900/50 rounded-sm p-6 sm:p-8">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-emerald-100 dark:bg-emerald-900/40 rounded-xl text-[#0F4C2E] dark:text-emerald-400 shrink-0">
             <HelpCircle className="w-6 h-6" />

@@ -380,7 +380,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
       </nav>
 
       {/* Hero Banner Section */}
-      <section className="relative rounded-3xl overflow-hidden shadow-xl mb-10 text-white bg-gradient-to-br from-[#0B3B24] via-[#0F4C2E] to-[#176239] border border-emerald-900/30">
+      <section className="relative rounded-sm overflow-hidden shadow-xl mb-10 text-white bg-gradient-to-br from-[#0B3B24] via-[#0F4C2E] to-[#176239] border border-emerald-900/30">
         {/* Hero Image (Desktop: absolut rechts mit weichem Mask-Fade, Mobile: oben im Banner) */}
         <figure className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[48%] xl:w-[46%] m-0 h-64 sm:h-80 lg:h-full z-0 overflow-hidden">
           <img
@@ -394,7 +394,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
             decoding="async"
             className="w-full h-full object-cover object-[55%_center] hero-shopping-mask"
           />
-          <figcaption className="absolute bottom-2 right-2 lg:bottom-3 lg:right-3 text-[10px] leading-none text-white/85 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md z-10 pointer-events-none">
+          <figcaption className="absolute bottom-2 right-2 lg:bottom-3 lg:right-3 text-[14px] leading-none text-white/85 bg-black/50 px-2 py-1 rounded-md z-10 pointer-events-none">
             © Ferienwelt Winterberg / Stephan Peters
           </figcaption>
         </figure>
@@ -429,7 +429,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
             </a>
             <a 
               href="#sonntagsoeffnungen"
-              className="inline-flex items-center gap-2 bg-emerald-800/80 hover:bg-emerald-700/90 text-white border border-emerald-500/40 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all backdrop-blur-sm"
+              className="inline-flex items-center gap-2 bg-emerald-800/80 hover:bg-emerald-700/90 text-white border border-emerald-500/40 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all"
             >
               <Sun className="w-4 h-4 text-amber-300" />
               {isNl ? 'Koopzondagen 2026' : 'Verkaufsoffene Sonntage 2026'}
@@ -464,7 +464,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Card 1: Kurze Wege & Flaniermeile */}
-          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-sm border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow">
             <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-[#0F4C2E] dark:text-emerald-400 flex items-center justify-center mb-4">
               <MapPin className="w-6 h-6" />
             </div>
@@ -479,7 +479,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
           </div>
 
           {/* Card 2: Kleidung für alle Generationen */}
-          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-sm border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow">
             <div className="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-4">
               <Shirt className="w-6 h-6" />
             </div>
@@ -494,7 +494,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
           </div>
 
           {/* Card 3: Verkaufsoffene Sonntage */}
-          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-sm border border-black/5 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow">
             <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center mb-4">
               <Sun className="w-6 h-6" />
             </div>
@@ -511,7 +511,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
       </section>
 
       {/* Prominenter Banner zur Hauptkategorie Bekleidung */}
-      <section className="mb-12 rounded-2xl bg-gradient-to-r from-stone-900 to-stone-800 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+      <section className="mb-12 rounded-sm bg-gradient-to-r from-stone-900 to-stone-800 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
         <div className="space-y-2 max-w-xl">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
             <Tag className="w-3.5 h-3.5" />
@@ -652,12 +652,12 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
               <div
                 key={b.id}
                 onClick={() => handleBusinessClick(b)}
-                className="group bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 p-5 shadow-sm hover:shadow-md hover:border-[#0F4C2E]/40 transition-all cursor-pointer flex flex-col justify-between"
+                className="group bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 p-5 shadow-sm hover:shadow-md hover:border-[#0F4C2E]/40 transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div>
-                      <span className="inline-block text-[11px] font-semibold text-[#0F4C2E] bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md mb-1.5">
+                      <span className="inline-block text-[14.5px] font-semibold text-[#0F4C2E] bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md mb-1.5">
                         {b.subcategory || b.category}
                       </span>
                       <h3 className="font-bold text-base text-[#1B211D] dark:text-white group-hover:text-[#0F4C2E] transition-colors leading-snug">
@@ -685,40 +685,40 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                   {/* Highlights & Tags */}
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {isWaltenberg && (
-                      <span className="text-[10.5px] bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full flex items-center gap-1 font-medium">
+                      <span className="text-[14px] bg-stone-100 text-stone-700 px-2 py-0.5 rounded-sm flex items-center gap-1 font-medium">
                         <MapPin className="w-2.5 h-2.5 text-[#0F4C2E]" />
                         Am Waltenberg
                       </span>
                     )}
                     {isHauptstrasse && (
-                      <span className="text-[10.5px] bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full flex items-center gap-1 font-medium">
+                      <span className="text-[14px] bg-stone-100 text-stone-700 px-2 py-0.5 rounded-sm flex items-center gap-1 font-medium">
                         <MapPin className="w-2.5 h-2.5 text-[#0F4C2E]" />
                         Hauptstraße
                       </span>
                     )}
                     {isNeueMitte && (
-                      <span className="text-[10.5px] bg-amber-50 text-amber-800 border border-amber-200/50 px-2 py-0.5 rounded-full flex items-center gap-1 font-medium">
+                      <span className="text-[14px] bg-amber-50 text-amber-800 border border-amber-200/50 px-2 py-0.5 rounded-sm flex items-center gap-1 font-medium">
                         <Tag className="w-2.5 h-2.5" />
                         Neue Mitte
                       </span>
                     )}
                     {b.id === '104' && (
-                      <span className="text-[10.5px] bg-rose-50 text-rose-700 border border-rose-200/50 px-2 py-0.5 rounded-full font-bold">
+                      <span className="text-[14px] bg-rose-50 text-rose-700 border border-rose-200/50 px-2 py-0.5 rounded-sm font-bold">
                         Outlet-Preise
                       </span>
                     )}
                     {b.id === 'juwelier-eiloff-winterberg' && (
-                      <span className="text-[10.5px] bg-purple-50 text-purple-700 border border-purple-200/50 px-2 py-0.5 rounded-full font-medium">
+                      <span className="text-[14px] bg-purple-50 text-purple-700 border border-purple-200/50 px-2 py-0.5 rounded-sm font-medium">
                         Trauringe & Uhren
                       </span>
                     )}
                     {b.id === 'parfuemerie-becker-winterberg' && (
-                      <span className="text-[10.5px] bg-pink-50 text-pink-700 border border-pink-200/50 px-2 py-0.5 rounded-full font-medium">
+                      <span className="text-[14px] bg-pink-50 text-pink-700 border border-pink-200/50 px-2 py-0.5 rounded-sm font-medium">
                         Düfte & Kosmetik
                       </span>
                     )}
                     {b.id === 'tischlein-deck-dich-winterberg' && (
-                      <span className="text-[10.5px] bg-rose-50 text-rose-700 border border-rose-200/50 px-2 py-0.5 rounded-full font-medium">
+                      <span className="text-[14px] bg-rose-50 text-rose-700 border border-rose-200/50 px-2 py-0.5 rounded-sm font-medium">
                         Haushaltswaren & Deko
                       </span>
                     )}
@@ -737,7 +737,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
         </div>
 
         {filteredBusinesses.length === 0 && (
-          <div className="bg-white dark:bg-[#1E2621] rounded-2xl p-10 text-center border border-black/5">
+          <div className="bg-white dark:bg-[#1E2621] rounded-sm p-10 text-center border border-black/5">
             <ShoppingBag className="w-10 h-10 text-gray-400 mx-auto mb-3" />
             <p className="font-semibold text-gray-700 dark:text-gray-300">
               {isNl ? 'Geen winkels gevonden voor deze zoekopdracht' : 'Keine Geschäfte für diese Auswahl gefunden'}
@@ -754,12 +754,12 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
 
       {/* Verkaufsoffene Sonntage 2026 Sektion mit offiziellem PDF-Download */}
       <section id="sonntagsoeffnungen" className="mb-14 scroll-mt-6">
-        <div className="bg-gradient-to-br from-white to-emerald-50/40 dark:from-[#1E2621] dark:to-[#17201a] rounded-3xl p-6 sm:p-10 border border-emerald-900/10 shadow-lg">
+        <div className="bg-gradient-to-br from-white to-emerald-50/40 dark:from-[#1E2621] dark:to-[#17201a] rounded-sm p-6 sm:p-10 border border-emerald-900/10 shadow-lg">
           
           {/* Header & Download Bar */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-8 border-b border-emerald-900/10">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 bg-emerald-100 dark:bg-emerald-950 text-[#0F4C2E] dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-1.5 bg-emerald-100 dark:bg-emerald-950 text-[#0F4C2E] dark:text-emerald-400 px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-wider mb-3">
                 <Sun className="w-3.5 h-3.5 text-amber-500" />
                 {isNl ? 'Koopzondagen Winterberg 2026' : 'Verkaufsoffene Sonntage 2026'}
               </div>
@@ -778,7 +778,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
               <a
                 href="/downloads/verkaufsoffene-sonntage-winterberg-2026.pdf"
                 download="Verkaufsoffene-Sonntage-Winterberg-2026.pdf"
-                className="inline-flex items-center gap-3 bg-[#0F4C2E] hover:bg-[#166534] text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-md hover:scale-[1.02] text-sm"
+                className="inline-flex items-center gap-3 bg-[#0F4C2E] hover:bg-[#166534] text-white font-bold px-6 py-3.5 rounded-sm transition-all shadow-md hover:scale-[1.02] text-sm"
               >
                 <Download className="w-5 h-5 text-amber-300" />
                 <div className="text-left">
@@ -786,7 +786,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                   <div className="font-bold">{isNl ? 'PDF herunterladen' : 'PDF herunterladen'}</div>
                 </div>
               </a>
-              <span className="text-[11px] text-[#5F6B63] italic">
+              <span className="text-[14.5px] text-[#5F6B63] italic">
                 {isNl ? 'Drukklare versie (A4 formaat) · Alle 39 datums' : 'Druckfertiges A4-Format · Alle 39 Termine'}
               </span>
             </div>
@@ -794,10 +794,10 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
 
           {/* Next Sunday Feature Banner */}
           {nextSunday && (
-            <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div className="bg-amber-500/10 border border-amber-500/30 rounded-sm p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500 text-stone-950 flex flex-col items-center justify-center shrink-0 font-extrabold shadow-sm">
-                  <span className="text-[10px] uppercase tracking-wider leading-none">
+                <div className="w-12 h-12 rounded-sm bg-amber-500 text-stone-950 flex flex-col items-center justify-center shrink-0 font-extrabold shadow-sm">
+                  <span className="text-[14px] uppercase tracking-wider leading-none">
                     {nextSunday.dayDisplay.startsWith('Sa') ? (isNl ? 'ZA' : 'SA') : (isNl ? 'ZO' : 'SO')}
                   </span>
                   <span className="text-lg leading-none mt-0.5">
@@ -890,7 +890,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                   }`}
                 >
                   <span>{isNl ? m.shortNameNl : m.shortNameDe}</span>
-                  <span className={`text-[10px] px-1 py-0.2 rounded-full ${
+                  <span className={`text-[14px] px-1 py-0.2 rounded-sm ${
                     isSelected 
                       ? 'bg-white/20 text-white' 
                       : count > 0 
@@ -909,7 +909,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
             {monthGroups.map((month) => (
               <div 
                 key={month.monthNum}
-                className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 p-5 sm:p-6 shadow-sm"
+                className="bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 p-5 sm:p-6 shadow-sm"
               >
                 {/* Month Card Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-black/5 dark:border-white/10">
@@ -924,7 +924,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                     </div>
                   </div>
 
-                  <span className={`text-xs font-bold px-3 py-1 rounded-full ${
+                  <span className={`text-xs font-bold px-3 py-1 rounded-sm ${
                     month.sundays.length > 0 
                       ? 'bg-emerald-100/80 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300'
                       : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'
@@ -943,7 +943,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                       <div className="font-bold text-stone-800 dark:text-stone-200">
                         {month.monthNum === 7 ? (isNl ? 'Zomerpauze in juli' : 'Sommerpause im Juli') : (isNl ? 'Stille dagen in november' : 'Stille Feiertage im November')}
                       </div>
-                      <div className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                      <div className="text-[14.5px] text-stone-500 dark:text-stone-400 mt-0.5">
                         {isNl ? month.pauseReasonNl : month.pauseReasonDe}
                       </div>
                     </div>
@@ -963,14 +963,14 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                       return (
                         <div
                           key={item.dateStr}
-                          className={`rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col overflow-hidden ${
+                          className={`rounded-sm border transition-all duration-200 hover:shadow-md flex flex-col overflow-hidden ${
                             item.highlight
                               ? 'bg-gradient-to-b from-amber-500/10 via-white to-white dark:from-amber-950/30 dark:via-[#1E2621] dark:to-[#1E2621] border-amber-400/60 dark:border-amber-600/50 shadow-sm ring-1 ring-amber-400/20'
                               : 'bg-white dark:bg-[#1a231e] border-black/10 dark:border-white/10'
                           }`}
                         >
                           {/* Calendar Top Header Ribbon */}
-                          <div className={`px-3 py-1.5 flex items-center justify-between text-[11px] font-bold tracking-wider uppercase ${
+                          <div className={`px-3 py-1.5 flex items-center justify-between text-[14.5px] font-bold tracking-wider uppercase ${
                             item.highlight
                               ? 'bg-amber-500 text-stone-950'
                               : isSaturday
@@ -981,7 +981,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                               <Calendar className="w-3.5 h-3.5" />
                               {weekdayFull}
                             </span>
-                            <span className="text-[10px] font-bold opacity-90">
+                            <span className="text-[14px] font-bold opacity-90">
                               {isNl ? month.nameNl : month.nameDe}
                             </span>
                           </div>
@@ -1000,12 +1000,12 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
                               </div>
 
                               <div className="flex flex-col items-end gap-1">
-                                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F4C2E] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">
+                                <span className="inline-flex items-center gap-1 text-[14.5px] font-bold text-[#0F4C2E] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-md">
                                   <Clock className="w-3 h-3" />
                                   11–17 Uhr
                                 </span>
                                 {item.highlight && (
-                                  <span className="text-[10px] font-black text-amber-800 dark:text-amber-300 bg-amber-100/90 dark:bg-amber-950/70 px-1.5 py-0.5 rounded border border-amber-300/60">
+                                  <span className="text-[14px] font-black text-amber-800 dark:text-amber-300 bg-amber-100/90 dark:bg-amber-950/70 px-1.5 py-0.5 rounded border border-amber-300/60">
                                     ⭐ Highlight
                                   </span>
                                 )}
@@ -1029,7 +1029,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
           </div>
 
           {/* Legal Note Box */}
-          <div className="mt-8 bg-white/70 dark:bg-black/30 p-4 rounded-2xl border border-black/5 flex items-start gap-3 text-xs text-[#5F6B63] dark:text-gray-400 leading-relaxed">
+          <div className="mt-8 bg-white/70 dark:bg-black/30 p-4 rounded-sm border border-black/5 flex items-start gap-3 text-xs text-[#5F6B63] dark:text-gray-400 leading-relaxed">
             <span className="text-base shrink-0">ℹ️</span>
             <div>
               <strong className="text-stone-900 dark:text-stone-200">{isNl ? 'Wettelijke noot:' : 'Rechtlicher Hinweis zu den verkaufsoffenen Sonntagen:'}</strong>{' '}
@@ -1053,7 +1053,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-sm">
+          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-sm border border-black/5 dark:border-white/10 shadow-sm">
             <div className="w-10 h-10 rounded-xl bg-emerald-100 text-[#0F4C2E] flex items-center justify-center mb-3">
               <Car className="w-5 h-5" />
             </div>
@@ -1065,7 +1065,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-sm">
+          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-sm border border-black/5 dark:border-white/10 shadow-sm">
             <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
               <Coffee className="w-5 h-5" />
             </div>
@@ -1077,7 +1077,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-sm">
+          <div className="bg-white dark:bg-[#1E2621] p-6 rounded-sm border border-black/5 dark:border-white/10 shadow-sm">
             <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-3">
               <CheckCircle2 className="w-5 h-5" />
             </div>
@@ -1108,7 +1108,7 @@ export const ShoppingThemePage: React.FC<ShoppingThemePageProps> = ({
             return (
               <div
                 key={index}
-                className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 overflow-hidden shadow-sm"
+                className="bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 overflow-hidden shadow-sm"
               >
                 <button
                   type="button"

@@ -56,7 +56,7 @@ export const RankingInfoModal: React.FC<RankingInfoModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-[#EDE8E0] overflow-hidden z-10 flex flex-col max-h-[90vh]"
+            className="relative w-full max-w-xl bg-white rounded-sm shadow-2xl border border-[#EDE8E0] overflow-hidden z-10 flex flex-col max-h-[90vh]"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-5 border-b border-[#EDE8E0] bg-[#FAF8F5]">
@@ -144,7 +144,7 @@ export const RankingInfoModal: React.FC<RankingInfoModalProps> = ({
                         <p className="text-[#8A928B]">
                           {isNl ? '1 enkele recensie' : '1 Einzelbewertung'}
                         </p>
-                        <div className="mt-2 text-[11px] font-semibold text-[#5F6B63] pt-2 border-t border-gray-100">
+                        <div className="mt-2 text-[14.5px] font-semibold text-[#5F6B63] pt-2 border-t border-gray-100">
                           {isNl ? 'Nog te weinig data voor top 1' : 'Braucht noch Bestätigung'}
                         </div>
                       </div>
@@ -159,7 +159,7 @@ export const RankingInfoModal: React.FC<RankingInfoModalProps> = ({
                         <p className="text-[#8A928B]">
                           {isNl ? '85 echte beoordelingen' : '85 echte Kundenbewertungen'}
                         </p>
-                        <div className="mt-2 text-[11px] font-bold text-emerald-700 pt-2 border-t border-gray-100 flex items-center gap-1">
+                        <div className="mt-2 text-[14.5px] font-bold text-emerald-700 pt-2 border-t border-gray-100 flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           {isNl ? 'Staat verdiend op nummer 1' : 'Verdienter Platz 1'}
                         </div>
@@ -257,7 +257,7 @@ export const RankingInfoModal: React.FC<RankingInfoModalProps> = ({
 
             {/* Footer */}
             <div className="p-4 border-t border-[#EDE8E0] bg-[#FAF8F5] flex items-center justify-between">
-              <span className="text-[11px] text-[#8A928B] flex items-center gap-1">
+              <span className="text-[14.5px] text-[#8A928B] flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-[#F2761B]" />
                 {isNl ? 'Conform EU-Omnibus Richtlijn' : 'Gemäß EU-Omnibus Richtlinie (UWG)'}
               </span>

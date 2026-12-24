@@ -176,7 +176,7 @@ export default function SubmitBusiness({ theme, activeThemeKey, onCancel, pricin
         <h1 className="font-display text-[clamp(32px,5vw,48px)] font-bold mb-3.5">Unternehmen eintragen</h1>
         <div className="bg-white border border-[#EDE8E0] rounded-lg p-7 shadow-[0_10px_30px_rgba(27,33,29,0.06)]">
           <div className="bg-[#E8F1EB] rounded-md p-4 text-[#0F4C2E] text-[15px]">Danke! Der Eintrag liegt jetzt zur Prüfung im Adminbereich.</div>
-          <button type="button" onClick={onCancel} className="mt-4 bg-transparent border-none text-[#5F6B63] text-[13.5px] cursor-pointer hover:underline">Zurück zur Startseite</button>
+          <button type="button" onClick={onCancel} className="mt-4 bg-transparent border-none text-[#5F6B63] text-[14.5px] cursor-pointer hover:underline">Zurück zur Startseite</button>
         </div>
       </main>
     );
@@ -323,7 +323,7 @@ export default function SubmitBusiness({ theme, activeThemeKey, onCancel, pricin
         <label className="grid gap-[7px] text-[14px] font-semibold">
           Adresse (optional)
           <input placeholder="Straße und Hausnummer (oder leer lassen wenn unbekannt)" value={formData.address || ''} onChange={e => setFormData({...formData, address: e.target.value})} className="border border-[#E7E2DA] rounded-md p-3 text-[15px] font-normal bg-[#FAF8F5] focus:outline-none focus:ring-2 focus:ring-[#F2761B]" />
-          <span className="text-[12px] font-normal text-[#5F6B63]">
+          <span className="text-[14px] font-normal text-[#5F6B63]">
             Falls die genaue Straße nicht bekannt ist, reicht die Angabe des Ortsteils oben aus.
           </span>
         </label>
@@ -347,7 +347,7 @@ export default function SubmitBusiness({ theme, activeThemeKey, onCancel, pricin
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[18px]">
           <label className="grid gap-[7px] text-[14px] font-semibold">
             Leistungen & Services
-            <span className="text-[12px] font-normal text-[#5F6B63]">
+            <span className="text-[14px] font-normal text-[#5F6B63]">
               z. B. <em>Reparatur, Beratung, Montage, Wartung, Lieferservice</em> (Kommagetrennt. <strong>Basiseintrag: bis zu 3</strong>, <strong>Premium: bis zu 15</strong>).
             </span>
             <input 
@@ -361,7 +361,7 @@ export default function SubmitBusiness({ theme, activeThemeKey, onCancel, pricin
 
           <label className="grid gap-[7px] text-[14px] font-semibold">
             Produkte & Angebote
-            <span className="text-[12px] font-normal text-[#5F6B63]">
+            <span className="text-[14px] font-normal text-[#5F6B63]">
               z. B. <em>E-Bikes, Skier, Schuhe, Ersatzteile, Gutscheine</em> (Kommagetrennt. <strong>Basiseintrag: bis zu 3</strong>, <strong>Premium: bis zu 15</strong>).
             </span>
             <input 
@@ -385,8 +385,8 @@ export default function SubmitBusiness({ theme, activeThemeKey, onCancel, pricin
                 <div className="font-bold">Basiseintrag</div>
                 {selectedPlan === 'free' && <CheckCircle2 className="w-5 h-5 text-[#F2761B]" />}
               </div>
-              <div className="font-bold text-[18px] mb-2">0,00 € <span className="text-[12px] font-normal text-[#5F6B63]">dauerhaft</span></div>
-              <div className="text-[13px] text-[#5F6B63]">Standard-Sichtbarkeit, Kontaktdaten, <strong>Website-Verlinkung (Nofollow)</strong>, <strong>bis zu 3 Leistungen & 3 Produkte</strong>, kostenloses Trust-Siegel für Ihre Website.</div>
+              <div className="font-bold text-[18px] mb-2">0,00 € <span className="text-[14px] font-normal text-[#5F6B63]">dauerhaft</span></div>
+              <div className="text-[14.5px] text-[#5F6B63]">Standard-Sichtbarkeit, Kontaktdaten, <strong>Website-Verlinkung (Nofollow)</strong>, <strong>bis zu 3 Leistungen & 3 Produkte</strong>, kostenloses Trust-Siegel für Ihre Website.</div>
             </div>
             
             <div 
@@ -404,28 +404,28 @@ export default function SubmitBusiness({ theme, activeThemeKey, onCancel, pricin
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); setBillingCycle('monthly'); }}
-                      className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors ${billingCycle === 'monthly' ? 'bg-[#0F4C2E] text-white' : 'text-[#5F6B63]'}`}
+                      className={`px-2.5 py-1 text-[14.5px] font-medium rounded transition-colors ${billingCycle === 'monthly' ? 'bg-[#0F4C2E] text-white' : 'text-[#5F6B63]'}`}
                     >
                       Monatlich ({currentMonthly})
                     </button>
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); setBillingCycle('yearly'); }}
-                      className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors ${billingCycle === 'yearly' ? 'bg-[#0F4C2E] text-white' : 'text-[#5F6B63]'}`}
+                      className={`px-2.5 py-1 text-[14.5px] font-medium rounded transition-colors ${billingCycle === 'yearly' ? 'bg-[#0F4C2E] text-white' : 'text-[#5F6B63]'}`}
                     >
                       Jährlich ({formattedYearlyPerMonth})
                     </button>
                   </div>
                   <div className="font-bold text-[18px] text-[#D65F0C]">
                     {billingCycle === 'yearly' ? formattedYearlyTotal : formattedMonthly}
-                    <span className="text-[12px] font-normal text-[#5F6B63]"> netto</span>
+                    <span className="text-[14px] font-normal text-[#5F6B63]"> netto</span>
                   </div>
                 </div>
               ) : (
-                <div className="font-bold text-[18px] mb-2 text-[#D65F0C]">ab {formattedYearlyPerMonth} <span className="text-[12px] font-normal text-[#5F6B63]">netto</span></div>
+                <div className="font-bold text-[18px] mb-2 text-[#D65F0C]">ab {formattedYearlyPerMonth} <span className="text-[14px] font-normal text-[#5F6B63]">netto</span></div>
               )}
               
-              <div className="text-[13px] text-[#5F6B63]">Website-Verlinkung (DoFollow), <strong>bis zu 15 Leistungen & 15 Produkte</strong>, Hero-Header, Galerie (5 Kat. à 5 Bilder mit SEO-Tags), Öffnungszeiten, Jobs, News, Events, Direktes Anfrage-Formular, White-Label Widget, Top-Platzierung.</div>
+              <div className="text-[14.5px] text-[#5F6B63]">Website-Verlinkung (DoFollow), <strong>bis zu 15 Leistungen & 15 Produkte</strong>, Hero-Header, Galerie (5 Kat. à 5 Bilder mit SEO-Tags), Öffnungszeiten, Jobs, News, Events, Direktes Anfrage-Formular, White-Label Widget, Top-Platzierung.</div>
             </div>
           </div>
         </div>

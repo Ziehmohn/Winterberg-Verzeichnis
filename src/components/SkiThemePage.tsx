@@ -642,22 +642,22 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
               {/* Clean Editorial Key Facts Bar */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 border-t border-white/15 text-sm">
                 <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-white/60">{isNl ? 'Skigebieden' : 'Skigebiete'}</span>
+                  <span className="block text-[14.5px] uppercase tracking-wider text-white/60">{isNl ? 'Skigebieden' : 'Skigebiete'}</span>
                   <span className="font-bold text-white">{isNl ? '5 gebieden · 55+ km' : '5 Gebiete · 55+ km'}</span>
                 </div>
                 <div className="hidden sm:block h-7 w-px bg-white/15" />
                 <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-white/60">Skiliftkarussell</span>
+                  <span className="block text-[14.5px] uppercase tracking-wider text-white/60">Skiliftkarussell</span>
                   <span className="font-bold text-white">{isNl ? '27 liften' : '27 Liftanlagen'}</span>
                 </div>
                 <div className="hidden sm:block h-7 w-px bg-white/15" />
                 <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-white/60">{isNl ? 'Dagkaart 26/27' : 'Tagesticket 26/27'}</span>
+                  <span className="block text-[14.5px] uppercase tracking-wider text-white/60">{isNl ? 'Dagkaart 26/27' : 'Tagesticket 26/27'}</span>
                   <span className="font-bold text-white">53,- € <span className="font-normal text-white/70 text-xs">({isNl ? 'Kind 30,- €' : 'Kind* 30,- €'})</span></span>
                 </div>
                 <div className="hidden sm:block h-7 w-px bg-white/15" />
                 <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-white/60">{isNl ? 'Avondskiën' : 'Flutlicht'}</span>
+                  <span className="block text-[14.5px] uppercase tracking-wider text-white/60">{isNl ? 'Avondskiën' : 'Flutlicht'}</span>
                   <span className="font-bold text-white">{isNl ? 'Wo, Vr, Za · 18:30' : 'Mi, Fr, Sa · 18:30'}</span>
                 </div>
               </div>
@@ -666,7 +666,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
             {/* Right Column: White Ski-News Slider Card on Hero */}
             {currentHeroNews && (
               <div className="lg:col-span-5">
-                <div className="bg-white dark:bg-[#1E2621] text-gray-900 dark:text-white border border-black/10 dark:border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+                <div className="bg-white dark:bg-[#1E2621] text-gray-900 dark:text-white border border-black/10 dark:border-white/15 rounded-sm overflow-hidden shadow-2xl">
                   {/* Slider Header */}
                   <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-200 dark:border-gray-800 bg-[#F7F5F0] dark:bg-[#151B17]">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F4C2E] dark:text-emerald-400">
@@ -682,7 +682,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
-                      <span className="text-[11px] font-semibold text-gray-600 dark:text-gray-400 tabular-nums min-w-[32px] text-center">
+                      <span className="text-[14.5px] font-semibold text-gray-600 dark:text-gray-400 tabular-nums min-w-[32px] text-center">
                         {activeNewsIndex + 1} / {skiNews.length}
                       </span>
                       <button
@@ -707,7 +707,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                         />
                       )}
                       <div className="min-w-0 flex-1">
-                        <span className="text-[11px] text-gray-500 dark:text-gray-400 font-medium block mb-1">
+                        <span className="text-[14.5px] text-gray-500 dark:text-gray-400 font-medium block mb-1">
                           {new Date(currentHeroNews.date).toLocaleDateString(isNl ? 'nl-NL' : 'de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}
                         </span>
                         <h2 className="text-sm sm:text-base font-extrabold text-gray-900 dark:text-white leading-snug line-clamp-2">
@@ -764,7 +764,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
         </div>
 
         {/* Photo Credit */}
-        <div className="absolute bottom-2 right-3 z-10 text-[10px] text-white/60">
+        <div className="absolute bottom-2 right-3 z-10 text-[14px] text-white/60">
           Foto:{' '}
           <a
             href="https://commons.wikimedia.org/wiki/File:Skiliftkarussell_Winterberg_2014_-_3.jpg"
@@ -781,7 +781,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
       <nav
         aria-label={isNl ? 'Paginanavigatie' : 'Seitennavigation'}
         style={{ top: `${stickyTopOffset}px` }}
-        className="sticky z-40 w-full bg-white/95 dark:bg-[#161B18]/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-xs"
+        className="sticky z-40 w-full bg-white/95 dark:bg-[#161B18]/95 border-b border-gray-200 dark:border-gray-800 shadow-xs"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center overflow-x-auto scrollbar-none">
           {[
@@ -821,69 +821,52 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
       <main className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 pb-24">
 
       {/* SECTION 3: SKIGEBIETE IM DETAIL */}
-      <section id="skigebiete" className="mb-14 scroll-mt-32">
-        <div className="mb-6">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F4C2E] dark:text-emerald-400 mb-2">
-            <Mountain className="w-4 h-4" />
-            <span>{isNl ? 'Overzicht van de 5 Gebieden' : 'Wintersport-Vielfalt im Stadtgebiet'}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+      <section id="skigebiete" className="mb-16 scroll-mt-32">
+        <div className="mb-8">
+          <h2 className="font-display text-[28px] sm:text-[34px] font-bold text-[#1B211D] dark:text-white leading-tight m-0 mb-2">
             {isNl ? 'De 5 Skigebieden in & rond Winterberg' : 'Die 5 Skigebiete in und rund um Winterberg'}
           </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 max-w-2xl">
+          <p className="text-[16px] text-[#525C55] dark:text-gray-300 leading-[1.65] m-0 max-w-3xl">
             {isNl
               ? 'Van het enorme Skiliftkarussell met 27 liften tot het hoogst gelegen skidorp Altastenberg en de sneeuwzekere hellingen van de Kahler Asten.'
               : 'Vom weitläufigen Skiliftkarussell mit 27 Liftanlagen über das FIS-Weltcupdorf Altastenberg bis zu den schneesicheren Sonnenhängen an Postwiese und Kahlem Asten.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="border-t-2 border-t-[#0F4C2E] bg-white dark:bg-[#1E2621] border-x border-x-[#E2DDD3] dark:border-white/10 divide-y divide-[#E2DDD3] dark:divide-white/10">
           {SKI_RESORTS_DATA.map((resort) => (
             <div
               key={resort.id}
-              className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+              className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-6 p-6 sm:p-7 items-center"
             >
               <div>
-                <div className="flex justify-between items-start gap-2 mb-2">
-                  <h3 className="font-extrabold text-lg text-gray-900 dark:text-white leading-snug">
-                    {isNl ? (resort.name_nl || resort.name) : resort.name}
-                  </h3>
-                  <a
-                    href={resort.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 text-gray-400 hover:text-[#0F4C2E] dark:hover:text-emerald-400"
-                    title="Website öffnen"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-
-                <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                <h3 className="font-display text-[22px] font-bold text-[#1B211D] dark:text-white leading-snug m-0 mb-2">
+                  {isNl ? (resort.name_nl || resort.name) : resort.name}
+                </h3>
+                <p className="text-[15.5px] text-[#525C55] dark:text-gray-300 leading-[1.68] m-0 max-w-[68ch]">
                   {isNl ? (resort.description_nl || resort.description) : resort.description}
                 </p>
-
-                <div className="grid grid-cols-2 gap-2 mb-4">
-                  <div className="bg-gray-50 dark:bg-[#151B17] p-2.5 rounded-xl border border-gray-100 dark:border-gray-800 text-center">
-                    <span className="text-[11px] text-gray-500 block">{isNl ? 'Liften' : 'Liftanlagen'}</span>
-                    <span className="text-base font-extrabold text-gray-900 dark:text-white">{resort.totalLifts} Lifte</span>
-                  </div>
-                  <div className="bg-gray-50 dark:bg-[#151B17] p-2.5 rounded-xl border border-gray-100 dark:border-gray-800 text-center">
-                    <span className="text-[11px] text-gray-500 block">{isNl ? 'Pistekilometers' : 'Pistenkilometer'}</span>
-                    <span className="text-base font-extrabold text-[#0F4C2E] dark:text-emerald-400">{resort.totalSlopesKm} km</span>
-                  </div>
-                </div>
               </div>
 
-              <div className="pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between text-xs">
+              <div className="lg:border-l lg:border-[#E2DDD3] dark:lg:border-white/10 lg:pl-7 flex flex-row lg:flex-col justify-between gap-4">
+                <div className="flex gap-6 lg:gap-4 lg:flex-col">
+                  <div>
+                    <span className="text-[14px] text-[#707A73] dark:text-gray-400 block">{isNl ? 'Liften' : 'Liftanlagen'}</span>
+                    <span className="font-display text-[20px] font-bold text-[#1B211D] dark:text-white tabular-nums">{resort.totalLifts} Lifte</span>
+                  </div>
+                  <div>
+                    <span className="text-[14px] text-[#707A73] dark:text-gray-400 block">{isNl ? 'Pistekilometers' : 'Pistenkilometer'}</span>
+                    <span className="font-display text-[20px] font-bold text-[#0F4C2E] dark:text-emerald-400 tabular-nums">{resort.totalSlopesKm} km</span>
+                  </div>
+                </div>
+
                 <a
                   href={resort.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-[#0F4C2E] dark:text-emerald-400 hover:underline flex items-center gap-1"
+                  className="text-[14.5px] font-bold text-[#0F4C2E] dark:text-emerald-400 underline decoration-[#F2761B] decoration-2 underline-offset-4 hover:text-[#D65F0C] self-end lg:self-start whitespace-nowrap"
                 >
-                  <span>{isNl ? 'Pistekaart bekijken' : 'Offizielle Website & Pistenplan'}</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  {isNl ? 'Website & pistekaart →' : 'Website & Pistenplan →'}
                 </a>
               </div>
             </div>
@@ -930,7 +913,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
             return (
               <div
                 key={hut.id}
-                className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -938,7 +921,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                       {hut.name}
                     </h3>
                     {hut.hasFloodlightOpen && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 shrink-0">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[14px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 shrink-0">
                         <Moon className="w-2.5 h-2.5" />
                         {isNl ? 'Avondski' : 'Flutlicht'}
                       </span>
@@ -967,7 +950,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                     {hut.tags.map((tag, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded text-[11px] font-medium"
+                        className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded text-[14.5px] font-medium"
                       >
                         {tag}
                       </span>
@@ -1019,7 +1002,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
             href="https://www.skiliftkarussell.de/ski-ticket/preise-skiticket/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F2761B] hover:bg-[#d96512] text-white font-bold text-sm shadow-md transition-all shrink-0 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F2761B] hover:bg-[#d96512] text-white font-bold text-sm shadow-md transition-all shrink-0"
           >
             <span>{isNl ? 'Tickets online bestellen' : 'Tickets online kaufen (starjack)'}</span>
             <ExternalLink className="w-4 h-4" />
@@ -1045,7 +1028,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
         </div>
 
         {/* Price Table / Cards Grid */}
-        <div className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -1117,88 +1100,65 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
       </section>
 
       {/* SECTION 2: FLUTLICHTFAHREN (NACHTSKI) */}
-      <section id="flutlicht" className="mb-14 scroll-mt-32">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 p-6 sm:p-10 text-white shadow-xl border border-indigo-900/50">
-          {/* Decorative Glowing Moon & Stars */}
-          <div className="absolute top-4 right-6 text-amber-200/20 pointer-events-none">
-            <Moon className="w-48 h-48" />
-          </div>
-
-          <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-400/20 border border-amber-300/30 text-amber-300 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
-              <Flame className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-              <span>{isNl ? 'Grootste Verlichte Skigebied van West-Duitsland' : 'Größtes Flutlicht-Skigebiet Westdeutschlands'}</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight mb-3">
+      <section id="flutlicht" className="mb-16 scroll-mt-32">
+        <div className="bg-[#0F4C2E] border-t-4 border-t-[#F2761B] text-white p-7 sm:p-10">
+          <div className="max-w-[780px]">
+            <h2 className="font-display text-[28px] sm:text-[34px] font-bold leading-tight m-0 mb-3 text-white">
               {isNl ? 'Magisch Avondskiën in Winterberg' : 'Flutlichtfahren in Winterberg: Skispaß bis in die Nacht'}
             </h2>
 
-            <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-6 font-normal">
+            <p className="text-[16px] text-white/88 leading-[1.68] m-0 mb-8">
               {isNl
                 ? 'Als de duisternis valt over het Sauerland, gaan in Winterberg de schijnwerpers aan! Maar liefst 14 pistes met een totale lengte van circa 8 kilometer worden verlicht. De pistes worden tussen 16:30 en 18:30 uur speciaal opnieuw geprepareerd.'
-                : 'Wenn es im Sauerland dunkel wird, verwandelt sich Winterberg in ein leuchtendes Wintermärchen: 14 hell erleuchtete Pisten mit rund 8 Kilometern Abfahrt machen das Skiliftkarussell zum größten zusammenhängenden Flutlichtgebiet Westdeutschlands. Alle Pisten werden vor dem Flutlichtstart zwischen 16:30 und 18:30 Uhr frisch mit Pistenraupen gewalzt!'}
+                : 'Wenn es im Sauerland dunkel wird, verwandelt sich Winterberg in ein leuchtendes Wintermärchen: 14 hell erleuchtete Pisten mit rund 8 Kilometern Abfahrt machen das Skiliftkarussell zum größten zusammenhängenden Flutlichtgebiet Westdeutschlands. Alle Pisten werden vor dem Flutlichtstart zwischen 16:30 und 18:30 Uhr frisch mit Pistenraupen gewalzt.'}
             </p>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-              <div className="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
-                <div className="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1">
-                  <Clock className="w-4 h-4" />
-                  <span>{isNl ? 'Wanneer & Tijden' : 'Wann & Uhrzeiten'}</span>
-                </div>
-                <div className="text-lg font-black text-white">{isNl ? 'Wo, Vr & Za' : 'Mi, Fr & Sa'}</div>
-                <div className="text-xs text-white/80">{isNl ? 'Telkens van 18:30 tot 22:00 uur' : 'Jeweils 18:30 bis 22:00 Uhr'}</div>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
-                <div className="flex items-center gap-2 text-cyan-300 font-bold text-sm mb-1">
-                  <Snowflake className="w-4 h-4" />
-                  <span>{isNl ? 'Pistes & Liften' : '14 Pisten im Karussell'}</span>
-                </div>
-                <div className="text-lg font-black text-white">8 km Piste</div>
-                <div className="text-xs text-white/80">Poppenberg, Quick Jet, Herrloh, Rauher Busch, Bremberg</div>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-md border border-white/15 p-4 rounded-2xl">
-                <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm mb-1">
-                  <Ticket className="w-4 h-4" />
-                  <span>{isNl ? 'Avondskipas' : 'Abendkarte 26/27'}</span>
-                </div>
-                <div className="text-lg font-black text-white">32,- € / 20,- €</div>
-                <div className="text-xs text-white/80">{isNl ? 'Vanaf 20:00: 23,- € / 15,- €' : 'Ab 20:00 Uhr: 23,- € / 15,- €'}</div>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-white/20 divide-y sm:divide-y-0 sm:divide-x divide-white/20 pt-6">
+            <div className="py-3 sm:py-0 sm:pr-7">
+              <span className="text-[14px] text-white/75 block mb-1">{isNl ? 'Wanneer & Tijden' : 'Wann & Uhrzeiten'}</span>
+              <div className="font-display text-[22px] font-bold text-white leading-tight">{isNl ? 'Wo, Vr & Za' : 'Mi, Fr & Sa'}</div>
+              <div className="text-[15px] text-white/82 mt-1">{isNl ? 'Telkens van 18:30 tot 22:00 uur' : 'Jeweils 18:30 bis 22:00 Uhr'}</div>
             </div>
 
-            <div className="p-4 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/15 text-xs text-white/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span className="font-bold text-amber-300">🎿 {isNl ? 'Tip voor de avond:' : 'Tipp für die Abendstunden:'}</span>{' '}
-                {isNl
-                  ? 'De skihutten Bei Möppi, Rauher Busch en Der Brabander zijn geopend tijdens het avondskiën voor après-ski, warme soep en glühwein.'
-                  : 'Die Skihütten Bei Möppi (Piste 5), Rauher Busch (Piste 12) und Skihütte Der Brabander (Herrloh) haben abends während des Flutlichts für zünftigen Einkehrschwung geöffnet.'}
-              </div>
-              <a
-                href="#ticketpreise"
-                className="px-4 py-2 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded-xl text-xs transition-colors shrink-0 text-center"
-              >
-                {isNl ? 'Tarieven bekijken' : 'Tarife & Tickets'}
-              </a>
+            <div className="py-3 sm:py-0 sm:px-7">
+              <span className="text-[14px] text-white/75 block mb-1">{isNl ? 'Pistes & Liften' : '14 Pisten im Karussell'}</span>
+              <div className="font-display text-[22px] font-bold text-white leading-tight tabular-nums">8 km Piste</div>
+              <div className="text-[15px] text-white/82 mt-1">Poppenberg, Quick Jet, Herrloh, Rauher Busch, Bremberg</div>
             </div>
+
+            <div className="py-3 sm:py-0 sm:pl-7">
+              <span className="text-[14px] text-white/75 block mb-1">{isNl ? 'Avondskipas' : 'Abendkarte 26/27'}</span>
+              <div className="font-display text-[22px] font-bold text-white leading-tight tabular-nums">32,- € / 20,- €</div>
+              <div className="text-[15px] text-white/82 mt-1">{isNl ? 'Vanaf 20:00: 23,- € / 15,- €' : 'Ab 20:00 Uhr: 23,- € / 15,- €'}</div>
+            </div>
+          </div>
+
+          <div className="mt-7 pt-6 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <p className="text-[15.5px] text-white/88 leading-[1.6] m-0 max-w-[66ch]">
+              <strong className="text-white">{isNl ? 'Tip voor de avond:' : 'Tipp für die Abendstunden:'}</strong>{' '}
+              {isNl
+                ? 'De skihutten Bei Möppi, Rauher Busch en Der Brabander zijn geopend tijdens het avondskiën voor après-ski, warme soep en glühwein.'
+                : 'Die Skihütten Bei Möppi (Piste 5), Rauher Busch (Piste 12) und Skihütte Der Brabander (Herrloh) haben abends während des Flutlichts für zünftigen Einkehrschwung geöffnet.'}
+            </p>
+            <a
+              href="#ticketpreise"
+              className="px-5 py-3 bg-[#F2761B] hover:bg-[#D65F0C] text-white font-bold rounded-sm text-[15px] transition-colors shrink-0 text-center no-underline"
+            >
+              {isNl ? 'Tarieven bekijken' : 'Tarife & Tickets'}
+            </a>
           </div>
         </div>
       </section>
 
       {/* SECTION 9: LIVE WEBCAMS & SCHNEEBERICHT BANNER */}
-      <section id="pistenbericht" className="mb-14 scroll-mt-32">
-        <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-emerald-900 via-teal-900 to-[#0F4C2E] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 rounded-full text-xs font-bold mb-3">
-              <Video className="w-4 h-4 text-emerald-300" />
-              <span>{isNl ? 'Live Beelden & Piste-Status' : 'Live-Bilder & Schneebericht'}</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-black mb-2">
-              {isNl ? 'Wil je de actuele sneeuwhoogtes & webcams zien?' : 'Möchten Sie die Live-Webcams und Schneehöhen prüfen?'}
+      <section id="pistenbericht" className="mb-16 scroll-mt-32">
+        <div className="bg-white dark:bg-[#1E2621] border-t-2 border-t-[#0F4C2E] border-x border-b border-[#E2DDD3] dark:border-white/10 p-7 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-[640px]">
+            <h3 className="font-display text-[24px] sm:text-[26px] font-bold text-[#1B211D] dark:text-white m-0 mb-2 leading-tight">
+              {isNl ? 'Wil je de actuele sneeuwhoogtes & webcams zien?' : 'Live-Webcams und aktuelle Schneehöhen'}
             </h3>
-            <p className="text-sm text-white/90 leading-relaxed">
+            <p className="text-[15.5px] text-[#525C55] dark:text-gray-300 leading-[1.65] m-0">
               {isNl
                 ? 'Bekijk de 360° HD-livestreams van de St. Georg Schanze, Möppis Hütte, Bremberg en Kahler Asten direct in ons portaal.'
                 : 'Werfen Sie einen Blick auf die hochauflösenden 360°-Webcams an der St. Georg Schanze, Möppis Hütte, Kappe und Brembergkopf.'}
@@ -1216,7 +1176,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                   window.dispatchEvent(new PopStateEvent('popstate'));
                 }
               }}
-              className="px-6 py-3 rounded-xl bg-white text-[#0F4C2E] hover:bg-gray-100 font-extrabold text-sm transition-all text-center shadow-md cursor-pointer"
+              className="px-6 py-3 rounded-sm bg-[#0F4C2E] hover:bg-[#0A3721] text-white font-bold text-[15px] transition-colors text-center cursor-pointer"
             >
               {isNl ? 'Pistebericht & Webcams' : 'Schneebericht & Webcams'}
             </button>
@@ -1226,7 +1186,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
 
       {/* SECTION: KIDS ON SKI (KOSTENLOSER SKIURLAUB FÜR KINDER 3-5 JAHRE) */}
       <section id="kids-on-ski" className="mb-12 scroll-mt-32">
-        <div className="bg-white dark:bg-[#1E2420] rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
+        <div className="bg-white dark:bg-[#1E2420] rounded-sm border border-gray-200 dark:border-gray-800 p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-1.5">
@@ -1315,7 +1275,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* LINKSPARTE: PISTE AUSWÄHLEN */}
-          <div className="lg:col-span-6 bg-white dark:bg-[#1E2621] rounded-3xl p-5 sm:p-7 border border-black/5 dark:border-white/10 shadow-sm">
+          <div className="lg:col-span-6 bg-white dark:bg-[#1E2621] rounded-sm p-5 sm:p-7 border border-black/5 dark:border-white/10 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <span className="px-3 py-1 bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 font-bold text-xs rounded-full">
                 🎿 {isNl ? '1. Kies jouw favoriet' : '1. Piste auswählen'}
@@ -1342,7 +1302,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                     key={opt.id}
                     type="button"
                     onClick={() => handleVotePiste(opt.id)}
-                    className={`w-full text-left rounded-2xl p-3.5 transition-all cursor-pointer border flex items-start gap-3 ${
+                    className={`w-full text-left rounded-sm p-3.5 transition-all cursor-pointer border flex items-start gap-3 ${
                       isSelected
                         ? 'border-[#0284C7] bg-sky-50/70 dark:bg-sky-950/30 ring-2 ring-[#0284C7]/20 shadow-xs'
                         : 'border-gray-200 dark:border-gray-800 hover:border-[#0284C7] hover:bg-gray-50 dark:hover:bg-[#151B17] bg-white dark:bg-transparent'
@@ -1363,7 +1323,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                           {isNl ? opt.name_nl : opt.name}
                         </span>
                         {isSelected && (
-                          <span className="text-[10px] font-bold bg-[#0284C7] text-white px-2 py-0.5 rounded-full shrink-0">
+                          <span className="text-[14px] font-bold bg-[#0284C7] text-white px-2 py-0.5 rounded-sm shrink-0">
                             ✓ {isNl ? 'Jouw keuze' : 'Deine Wahl'}
                           </span>
                         )}
@@ -1377,14 +1337,14 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
               })}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800/80 text-[11px] text-gray-400 flex items-center justify-between">
+            <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-800/80 text-[14.5px] text-gray-400 flex items-center justify-between">
               <span>🔒 {isNl ? 'Echte stemmen zonder manipulatie' : 'Echte Stimmen ohne Manipulation'}</span>
               <span>1 {isNl ? 'stem per bezoeker' : 'Stimme pro Besucher'}</span>
             </div>
           </div>
 
           {/* RECHTSPARTE: BALKENDIAGRAMM (NACH RECHTS GEHEND) */}
-          <div className="lg:col-span-6 bg-white dark:bg-[#1E2621] rounded-3xl p-5 sm:p-7 border border-black/5 dark:border-white/10 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-white dark:bg-[#1E2621] rounded-sm p-5 sm:p-7 border border-black/5 dark:border-white/10 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="px-3 py-1 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 font-bold text-xs rounded-full">
@@ -1419,14 +1379,14 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                             {isNl ? opt.name_nl : opt.name}
                           </span>
                           {isSelected && (
-                            <span className="text-[10px] font-bold text-[#0284C7] dark:text-sky-400 shrink-0">
+                            <span className="text-[14px] font-bold text-[#0284C7] dark:text-sky-400 shrink-0">
                               ({isNl ? 'Jouw keuze' : 'Deine Wahl'})
                             </span>
                           )}
                         </div>
                         <div className="shrink-0 text-right font-semibold text-gray-600 dark:text-gray-400">
                           <span className="font-extrabold text-gray-900 dark:text-white">{pct}%</span>
-                          <span className="text-[11px] text-gray-400 ml-1.5">({opt.votes} {opt.votes === 1 ? (isNl ? 'stem' : 'Stimme') : (isNl ? 'stemmen' : 'Stimmen')})</span>
+                          <span className="text-[14.5px] text-gray-400 ml-1.5">({opt.votes} {opt.votes === 1 ? (isNl ? 'stem' : 'Stimme') : (isNl ? 'stemmen' : 'Stimmen')})</span>
                         </div>
                       </div>
 
@@ -1449,7 +1409,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-400 text-center">
+            <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800 text-[14.5px] text-gray-400 text-center">
               💡 {isNl ? 'Het diagram wordt direct en in realtime bijgewerkt na elke stem.' : 'Das Balkendiagramm aktualisiert sich nach jedem Klick sofort in Echtzeit.'}
             </div>
           </div>
@@ -1477,7 +1437,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
           <button
             type="button"
             onClick={() => setIsReviewModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F4C2E] hover:bg-[#14532D] text-white font-bold text-sm shadow-sm transition-all cursor-pointer self-start sm:self-auto hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F4C2E] hover:bg-[#14532D] text-white font-bold text-sm shadow-sm transition-all cursor-pointer self-start sm:self-auto"
           >
             <MessageSquare className="w-4 h-4" />
             <span>{isNl ? 'Deel jouw ervaring / tip' : 'Eigene Meinung & Tipp teilen'}</span>
@@ -1486,8 +1446,8 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
 
         {/* Reviews Grid or Empty State */}
         {reviews.length === 0 ? (
-          <div className="bg-white dark:bg-[#1E2621] rounded-3xl p-8 sm:p-12 border border-dashed border-gray-200 dark:border-gray-800 text-center max-w-2xl mx-auto shadow-xs">
-            <div className="w-14 h-14 rounded-2xl bg-sky-50 dark:bg-sky-950/50 text-[#0284C7] flex items-center justify-center mx-auto mb-4 border border-sky-100 dark:border-sky-900">
+          <div className="bg-white dark:bg-[#1E2621] rounded-sm p-8 sm:p-12 border border-dashed border-gray-200 dark:border-gray-800 text-center max-w-2xl mx-auto shadow-xs">
+            <div className="w-14 h-14 rounded-sm bg-sky-50 dark:bg-sky-950/50 text-[#0284C7] flex items-center justify-center mx-auto mb-4 border border-sky-100 dark:border-sky-900">
               <MessageSquare className="w-7 h-7" />
             </div>
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
@@ -1501,7 +1461,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
             <button
               type="button"
               onClick={() => setIsReviewModalOpen(true)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F4C2E] hover:bg-[#14532D] text-white font-bold text-sm shadow-md transition-all cursor-pointer hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F4C2E] hover:bg-[#14532D] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
             >
               <MessageSquare className="w-4 h-4" />
               <span>{isNl ? 'Eerste beoordeling schrijven' : 'Erste Bewertung schreiben'}</span>
@@ -1512,7 +1472,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
             {reviews.map((rev) => (
               <div
                 key={rev.id}
-                className="bg-white dark:bg-[#1E2621] rounded-2xl p-6 border border-black/5 dark:border-white/10 shadow-sm flex flex-col justify-between"
+                className="bg-white dark:bg-[#1E2621] rounded-sm p-6 border border-black/5 dark:border-white/10 shadow-sm flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -1524,7 +1484,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                         />
                       ))}
                     </div>
-                    <span className="text-[11px] font-semibold text-gray-400">
+                    <span className="text-[14.5px] font-semibold text-gray-400">
                       {rev.date}
                     </span>
                   </div>
@@ -1533,7 +1493,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                     <span className="font-bold text-sm text-gray-900 dark:text-white">
                       {rev.name}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    <span className="px-2 py-0.5 rounded-sm text-[14px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                       {rev.tag}
                     </span>
                   </div>
@@ -1549,7 +1509,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
                 </div>
 
                 <div className="pt-3 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
-                  <span className="text-[11px] text-gray-400">
+                  <span className="text-[14.5px] text-gray-400">
                     {rev.helpfulCount} {isNl ? 'mensen vonden dit nuttig' : 'Personen fanden diesen Tipp hilfreich'}
                   </span>
                   <button
@@ -1610,7 +1570,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-white dark:bg-[#1E2621] rounded-2xl border border-black/5 dark:border-white/10 overflow-hidden shadow-xs"
+              className="bg-white dark:bg-[#1E2621] rounded-sm border border-black/5 dark:border-white/10 overflow-hidden shadow-xs"
             >
               <button
                 type="button"
@@ -1632,8 +1592,8 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
 
       {/* MODAL: REVIEW EINREICHEN */}
       {isReviewModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#1E2621] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 dark:border-gray-800 relative animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#1E2621] rounded-sm max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 dark:border-gray-800 relative animate-in fade-in zoom-in-95 duration-200">
             <button
               type="button"
               onClick={() => setIsReviewModalOpen(false)}
@@ -1652,7 +1612,7 @@ export const SkiThemePage: React.FC<SkiThemePageProps> = ({
             </p>
 
             {reviewSuccess ? (
-              <div className="p-6 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 rounded-2xl text-center border border-emerald-200 dark:border-emerald-800">
+              <div className="p-6 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 rounded-sm text-center border border-emerald-200 dark:border-emerald-800">
                 <CheckCircle2 className="w-10 h-10 mx-auto text-emerald-600 mb-2" />
                 <h4 className="font-bold text-base mb-1">{isNl ? 'Hartelijk dank!' : 'Vielen Dank!'}</h4>
                 <p className="text-xs">{isNl ? 'Jouw tip is direct toegevoegd aan het overzicht.' : 'Dein Tipp wurde erfolgreich in die Community-Übersicht aufgenommen.'}</p>

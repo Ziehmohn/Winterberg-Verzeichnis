@@ -124,13 +124,13 @@ export default function GroundingPage({ theme, activeThemeKey, onBack }: Groundi
       )}
 
       {/* Hero Section */}
-      <div className="bg-white border border-[#EDE8E0] rounded-2xl p-6 md:p-10 shadow-[0_12px_36px_rgba(27,33,29,0.06)] mb-8">
+      <div className="bg-white border border-[#EDE8E0] rounded-sm p-6 md:p-10 mb-8">
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wider bg-[#E8F1EB] text-[#0F4C2E] border border-[#C5DFCE]">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-sm text-xs font-bold tracking-wider bg-[#E8F1EB] text-[#0F4C2E] border border-[#C5DFCE]">
             <ShieldCheck className="w-4 h-4 text-[#0F4C2E]" />
             GROUNDING PAGE STANDARD V1.6
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF8F1] text-[#D65F0C] border border-[#FBD9BC]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-xs font-semibold bg-[#FFF8F1] text-[#D65F0C] border border-[#FBD9BC]">
             <Cpu className="w-3.5 h-3.5" />
             AI & LLM Grounding Layer
           </span>
@@ -198,7 +198,7 @@ export default function GroundingPage({ theme, activeThemeKey, onBack }: Groundi
       </div>
 
       {/* Core Entity Facts Table */}
-      <div className="bg-white border border-[#EDE8E0] rounded-2xl p-6 md:p-8 shadow-sm mb-8">
+      <div className="bg-white border border-[#EDE8E0] rounded-sm p-6 md:p-8 shadow-sm mb-8">
         <h2 className="font-display text-2xl font-bold text-[#0F4C2E] mb-6 flex items-center gap-2.5">
           <Building2 className="w-6 h-6 text-[#F2761B]" />
           {isNl ? 'Kernentiteit & Basisfeiten' : 'Kerneigenschaften & Basisdaten der Entität'}
@@ -268,7 +268,7 @@ export default function GroundingPage({ theme, activeThemeKey, onBack }: Groundi
       </div>
 
       {/* Disambiguation Section */}
-      <div className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-2xl p-6 md:p-8 mb-8">
+      <div className="bg-[#FAF8F5] border border-[#E7E2DA] rounded-sm p-6 md:p-8 mb-8">
         <h2 className="font-display text-2xl font-bold text-[#0F4C2E] mb-3 flex items-center gap-2">
           <Info className="w-5 h-5 text-[#F2761B]" />
           {isNl ? 'Entiteitsonderscheid & Anti-hallucinatie Regels' : 'Entitäts-Disambiguierung & Anti-Halluzinationsregeln'}
@@ -342,7 +342,7 @@ export default function GroundingPage({ theme, activeThemeKey, onBack }: Groundi
                 ? 'De gestructureerde entiteitsgraph volgens de actuele specificaties van Schema.org:'
                 : 'Der strukturierte Entitätsgraph nach den aktuellen Spezifikationen von Schema.org:'}
             </p>
-            <div className="bg-[#FAF8F5] border border-[#E7E2DA] p-3 rounded-lg text-[11px] font-mono text-[#1B211D] max-h-[140px] overflow-y-auto mb-4">
+            <div className="bg-[#FAF8F5] border border-[#E7E2DA] p-3 rounded-lg text-[14.5px] font-mono text-[#1B211D] max-h-[140px] overflow-y-auto mb-4">
               <pre>{JSON.stringify(jsonLdData, null, 2)}</pre>
             </div>
           </div>

@@ -501,7 +501,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
       </button>
 
       {/* Hero Banner */}
-      <div className="relative bg-gradient-to-br from-[#0F4C2E] via-[#145A38] to-[#0A3822] rounded-3xl p-6 sm:p-10 md:p-12 text-white overflow-hidden shadow-xl mb-12">
+      <div className="relative bg-gradient-to-br from-[#0F4C2E] via-[#145A38] to-[#0A3822] rounded-sm p-6 sm:p-10 md:p-12 text-white overflow-hidden shadow-xl mb-12">
         <div className="relative z-10 max-w-[780px]">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#FCD34D] mb-3 drop-shadow-xs">
             <Sparkles size={15} />
@@ -560,10 +560,10 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           {/* Tariff 1: Nass.Mobil */}
-          <div className="bg-white border-2 border-[#EDE8E0] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-[#0F4C2E]/40 transition-all">
+          <div className="bg-white border-2 border-[#EDE8E0] rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-[#0F4C2E]/40 transition-all">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#EAF2EC] px-3 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#EAF2EC] px-3 py-1 rounded-sm">
                   {isNl ? 'Voor het dagelijks leven' : 'Der Alltagsbegleiter'}
                 </span>
                 <span className="text-xs text-[#5F6B63] font-medium">{isNl ? 'Basispakket' : 'Basis-Tarif'}</span>
@@ -611,14 +611,14 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
           </div>
 
           {/* Tariff 2: Aktiv.Entspannt */}
-          <div className="relative bg-gradient-to-b from-[#F3FAF5] to-white border-2 border-[#0F4C2E] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg">
-            <div className="absolute -top-3.5 right-6 bg-[#F2761B] text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-xs">
+          <div className="relative bg-gradient-to-b from-[#F3FAF5] to-white border-2 border-[#0F4C2E] rounded-sm p-6 sm:p-8 flex flex-col justify-between shadow-lg">
+            <div className="absolute -top-3.5 right-6 bg-[#F2761B] text-white text-[14.5px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-sm shadow-xs">
               {isNl ? 'Meest gekozen' : 'Beste Empfehlung'}
             </div>
 
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-white bg-[#0F4C2E] px-3 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider text-white bg-[#0F4C2E] px-3 py-1 rounded-sm">
                   {isNl ? 'Vrijetijd & Beleving' : 'Das Rundum-Sorglos-Paket'}
                 </span>
                 <span className="text-xs text-[#0F4C2E] font-bold">{isNl ? 'Alles-in-1' : '30+ Erlebnisse'}</span>
@@ -668,7 +668,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
       </div>
 
       {/* Free Parking Section */}
-      <div className="mb-16 bg-[#F4F8F5] border border-[#0F4C2E]/20 rounded-3xl p-6 sm:p-9">
+      <div className="mb-16 bg-[#F4F8F5] border border-[#0F4C2E]/20 rounded-sm p-6 sm:p-9">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-xl bg-[#0F4C2E] text-white flex items-center justify-center shrink-0">
             <Car className="w-5 h-5" />
@@ -684,7 +684,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
             : 'In beiden Tarifen ist das begehrte 90-Minuten-Freiparken fest integriert. Nach Ausstellung Ihrer Karte legen Sie einfach den personalisierten Parkausweis zusammen mit einer Parkscheibe gut lesbar hinter die Windschutzscheibe Ihres Pkw. So erledigen Sie Ihre Einkäufe, Arztbesuche oder Stadtbummel völlig entspannt ohne Parkgebühren.'}
         </p>
 
-        <div className="bg-white rounded-2xl p-5 border border-[#EDE8E0]">
+        <div className="bg-white rounded-sm p-5 border border-[#EDE8E0]">
           <h4 className="font-bold text-sm text-[#1B211D] mb-3 flex items-center gap-2">
             <MapPin size={16} className="text-[#0F4C2E]" />
             {isNl ? 'Geldig op de volgende 11 gemeentelijke parkeerlocaties:' : 'Gültig auf folgenden 11 städtischen Parkflächen in Winterberg:'}
@@ -759,7 +759,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-sm text-xs font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat.id
                     ? 'bg-[#0F4C2E] text-white shadow-xs'
                     : 'bg-[#EDE8E0] text-[#3F4B42] hover:bg-[#E0DAD0]'
@@ -780,15 +780,15 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
             return (
               <div 
                 key={idx}
-                className="bg-white border border-[#EDE8E0] rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#0F4C2E]/40 transition-all flex flex-col justify-between"
+                className="bg-white border border-[#EDE8E0] rounded-sm p-5 shadow-xs hover:shadow-md hover:border-[#0F4C2E]/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#EAF2EC] px-2.5 py-0.5 rounded-md">
+                    <span className="text-[14.5px] font-bold uppercase tracking-wider text-[#0F4C2E] bg-[#EAF2EC] px-2.5 py-0.5 rounded-md">
                       {att.location}
                     </span>
                     {matchedBusiness && (
-                      <span className="text-[10.5px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-[14px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-sm flex items-center gap-1">
                         <Building2 size={11} />
                         {isNl ? 'In gids' : 'Im Verzeichnis'}
                       </span>
@@ -803,7 +803,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
                     ✨ {isNl ? att.benefit_nl : att.benefit}
                   </div>
 
-                  <p className="text-xs sm:text-[13.5px] text-[#5F6B63] leading-relaxed mb-4">
+                  <p className="text-xs sm:text-[14.5px] text-[#5F6B63] leading-relaxed mb-4">
                     {isNl ? att.description_nl : att.description}
                   </p>
                 </div>
@@ -846,7 +846,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
       </div>
 
       {/* How to get the card */}
-      <div className="mb-16 bg-white border border-[#EDE8E0] rounded-3xl p-6 sm:p-9 shadow-sm">
+      <div className="mb-16 bg-white border border-[#EDE8E0] rounded-sm p-6 sm:p-9 shadow-sm">
         <div className="max-w-2xl mb-8">
           <UnderlinedHeading 
             text={isNl ? 'Zo eenvoudig vraag je jouw HeimatCard aan' : 'In 3 Schritten zu deiner HeimatCard'} 
@@ -860,7 +860,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-2xl p-5">
+          <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-sm p-5">
             <div className="w-9 h-9 rounded-xl bg-[#0F4C2E] text-white flex items-center justify-center font-bold text-base mb-3">
               1
             </div>
@@ -874,7 +874,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
             </p>
           </div>
 
-          <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-2xl p-5">
+          <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-sm p-5">
             <div className="w-9 h-9 rounded-xl bg-[#0F4C2E] text-white flex items-center justify-center font-bold text-base mb-3">
               2
             </div>
@@ -888,7 +888,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
             </p>
           </div>
 
-          <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-2xl p-5">
+          <div className="bg-[#FAF8F5] border border-[#EDE8E0] rounded-sm p-5">
             <div className="w-9 h-9 rounded-xl bg-[#0F4C2E] text-white flex items-center justify-center font-bold text-base mb-3">
               3
             </div>
@@ -904,7 +904,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
         </div>
 
         {/* Tourist-Info Contact Details Card */}
-        <div className="bg-[#EAF2EC] border border-[#0F4C2E]/20 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-[#EAF2EC] border border-[#0F4C2E]/20 rounded-sm p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <div className="font-bold text-base text-[#0F4C2E]">
               Winterberg Touristik und Wirtschaft GmbH (Tourist-Information)
@@ -969,7 +969,7 @@ export default function HeimatCardPage({ theme, lang, onBack, onSelectBusiness }
             return (
               <div 
                 key={fIdx}
-                className="bg-white border border-[#EDE8E0] rounded-2xl overflow-hidden shadow-2xs transition-all"
+                className="bg-white border border-[#EDE8E0] rounded-sm overflow-hidden shadow-2xs transition-all"
               >
                 <button
                   type="button"

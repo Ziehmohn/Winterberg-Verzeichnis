@@ -243,10 +243,10 @@ export default function TestKachelPreview({
       )}
 
       {/* Header Banner */}
-      <div className="bg-white border border-[#EDE8E0] rounded-2xl p-6 sm:p-8 shadow-xs">
+      <div className="bg-white border border-[#EDE8E0] rounded-sm p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#F3F0EA]">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F1EB] text-[#0F4C2E] text-xs font-bold uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#E8F1EB] text-[#0F4C2E] text-xs font-bold uppercase tracking-wider mb-1">
               <Layers className="w-3.5 h-3.5" />
               <span>Kachel-Layout Manager · 15 Optionen</span>
             </div>
@@ -264,7 +264,7 @@ export default function TestKachelPreview({
               Aktuell aktives Design:
             </div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
               <span className="font-bold text-[16px] text-[#1B211D]">
                 {currentLayoutInfo.number} · {currentLayoutInfo.name}
               </span>
@@ -358,7 +358,7 @@ export default function TestKachelPreview({
           return (
             <div
               key={layout.id}
-              className={`bg-white rounded-2xl border transition-all flex flex-col justify-between overflow-hidden ${
+              className={`bg-white rounded-sm border transition-all flex flex-col justify-between overflow-hidden ${
                 isCurrentActive
                   ? 'border-2 border-[#0F4C2E] ring-4 ring-[#0F4C2E]/10 shadow-lg'
                   : 'border-[#EDE8E0] hover:border-[#0F4C2E]/40 shadow-xs hover:shadow-md'
@@ -376,12 +376,12 @@ export default function TestKachelPreview({
                     </h3>
                   </div>
 
-                  <span className={`text-[10.5px] font-bold px-2.5 py-0.5 rounded-full ${layout.badgeColor || 'bg-stone-200 text-stone-800'}`}>
+                  <span className={`text-[14px] font-bold px-2.5 py-0.5 rounded-full ${layout.badgeColor || 'bg-stone-200 text-stone-800'}`}>
                     {layout.badge}
                   </span>
                 </div>
 
-                <p className="text-[12.5px] text-[#5F6B63] leading-snug m-0">
+                <p className="text-[14px] text-[#5F6B63] leading-snug m-0">
                   {layout.tagline}
                 </p>
               </div>
@@ -398,12 +398,12 @@ export default function TestKachelPreview({
 
                 {/* Features & Recommendation Box */}
                 <div className="mt-5 pt-4 border-t border-[#EDE8E0] space-y-2">
-                  <div className="text-[11.5px] text-[#8A928B] leading-relaxed">
+                  <div className="text-[14.5px] text-[#8A928B] leading-relaxed">
                     <strong className="text-[#1B211D]">Empfohlen für:</strong> {layout.recommendedFor}
                   </div>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {layout.features.map((feat, fIdx) => (
-                      <span key={fIdx} className="text-[10.5px] bg-[#FAF8F5] border border-[#EDE8E0] text-[#5F6B63] px-2 py-0.5 rounded font-medium">
+                      <span key={fIdx} className="text-[14px] bg-[#FAF8F5] border border-[#EDE8E0] text-[#5F6B63] px-2 py-0.5 rounded font-medium">
                         {feat}
                       </span>
                     ))}
@@ -442,7 +442,7 @@ export default function TestKachelPreview({
       </div>
 
       {filteredLayouts.length === 0 && (
-        <div className="py-16 text-center bg-white border border-[#EDE8E0] rounded-2xl">
+        <div className="py-16 text-center bg-white border border-[#EDE8E0] rounded-sm">
           <p className="text-base font-semibold text-[#1B211D]">Kein Layout gefunden</p>
           <p className="text-xs text-[#8A928B] mt-1">Passe deine Suchbegriffe oder Filter an.</p>
           <button

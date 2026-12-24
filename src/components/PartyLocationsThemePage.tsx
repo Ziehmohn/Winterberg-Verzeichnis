@@ -266,7 +266,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
             style={{ objectPosition: 'center 40%' }}
           />
           <div className="absolute top-3 right-3 lg:top-4 lg:right-6 flex items-center gap-1.5 z-10 pointer-events-none">
-            <span className="text-[10px] leading-none font-semibold text-white/90 bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1 shadow-xs">
+            <span className="text-[14px] leading-none font-semibold text-white/90 bg-black/60 px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1 shadow-xs">
               <Sparkles className="w-2.5 h-2.5 text-amber-300" />
               <span>{isNl ? 'Events & Feesten in Winterberg' : 'Events & Feiern in Winterberg'}</span>
             </span>
@@ -278,11 +278,11 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
           <div className="max-w-2xl xl:max-w-3xl">
             
             {/* Breadcrumb Navigation */}
-            <nav className="text-[12px] sm:text-[13px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
+            <nav className="text-[14px] sm:text-[14.5px] text-white/75 mb-3 sm:mb-4 flex items-center gap-1.5 flex-wrap" aria-label="Breadcrumb">
               <button
                 type="button"
                 onClick={onBack}
-                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[12px] sm:text-[13px] text-white/75"
+                className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer text-[14px] sm:text-[14.5px] text-white/75"
               >
                 {isNl ? 'Startpagina' : 'Startseite'}
               </button>
@@ -324,7 +324,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
               <button
                 type="button"
                 onClick={() => setSelectedOccasion('hochzeit')}
-                className="bg-white/10 hover:bg-white/20 transition-all backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] text-white/95 flex items-center gap-2 cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 transition-all border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[14.5px] text-white/95 flex items-center gap-2 cursor-pointer"
               >
                 <span className="text-base">💍</span>
                 <span className="font-medium">{isNl ? 'Droombruiloften' : 'Traumhochzeiten & Trauorte'}</span>
@@ -332,7 +332,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
               <button
                 type="button"
                 onClick={() => setSelectedOccasion('geburtstag')}
-                className="bg-white/10 hover:bg-white/20 transition-all backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] text-white/95 flex items-center gap-2 cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 transition-all border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[14.5px] text-white/95 flex items-center gap-2 cursor-pointer"
               >
                 <span className="text-base">🎂</span>
                 <span className="font-medium">{isNl ? 'Ronde Verjaardagen' : 'Runde Geburtstage'}</span>
@@ -340,7 +340,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
               <button
                 type="button"
                 onClick={() => setSelectedOccasion('firmenfeier')}
-                className="bg-white/10 hover:bg-white/20 transition-all backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] text-white/95 flex items-center gap-2 cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 transition-all border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[14.5px] text-white/95 flex items-center gap-2 cursor-pointer"
               >
                 <span className="text-base">🏢</span>
                 <span className="font-medium">{isNl ? 'Bedrijfsuitjes & Teambuilding' : 'Firmenfeiern & Teamevents'}</span>
@@ -348,7 +348,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
               <button
                 type="button"
                 onClick={() => setSelectedOccasion('weihnachtsfeier')}
-                className="bg-white/10 hover:bg-white/20 transition-all backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] text-white/95 flex items-center gap-2 cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 transition-all border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[14.5px] text-white/95 flex items-center gap-2 cursor-pointer"
               >
                 <span className="text-base">🎄</span>
                 <span className="font-medium">{isNl ? 'Kerstborrels' : 'Weihnachtsfeiern'}</span>
@@ -356,7 +356,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
               <button
                 type="button"
                 onClick={() => setSelectedOccasion('gemeinschaft')}
-                className="bg-white/10 hover:bg-white/20 transition-all backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] text-white/95 flex items-center gap-2 cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 transition-all border border-white/15 px-3 py-1.5 rounded-xl text-xs sm:text-[14.5px] text-white/95 flex items-center gap-2 cursor-pointer"
               >
                 <span className="text-base">👥</span>
                 <span className="font-medium">{isNl ? 'Verenigingen & Groepen' : 'Vereine & Gemeinschaften'}</span>
@@ -384,10 +384,10 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
             {/* Box 1: Hochzeiten */}
             <div 
               onClick={() => setSelectedOccasion('hochzeit')}
-              className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${
+              className={`p-4 rounded-sm border transition-all cursor-pointer text-left ${
                 selectedOccasion === 'hochzeit'
                   ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-400 ring-2 ring-amber-400/50 shadow-sm'
-                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-amber-300 dark:hover:border-amber-700/60 hover:-translate-y-0.5 shadow-2xs'
+                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-amber-300 dark:hover:border-amber-700/60 shadow-2xs'
               }`}
             >
               <div className="flex items-center gap-2 mb-2">
@@ -403,7 +403,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                   ? 'Officiële trouwlocaties op de berg, historische vakwerkschuren & feestzalen met kapel.'
                   : 'Offizielle Standesamts-Trauorte am Berggipfel, historische Scheunen & Festsäle mit Kapelle.'}
               </p>
-              <div className="mt-2.5 flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">
+              <div className="mt-2.5 flex items-center gap-1 text-[14.5px] font-bold text-amber-700 dark:text-amber-300">
                 <span>{isNl ? 'Locaties bekijken' : 'Locations ansehen'}</span>
                 <ChevronRight className="w-3 h-3" />
               </div>
@@ -412,10 +412,10 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
             {/* Box 2: Firmenfeiern & Teamevents */}
             <div 
               onClick={() => setSelectedOccasion('firmenfeier')}
-              className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${
+              className={`p-4 rounded-sm border transition-all cursor-pointer text-left ${
                 selectedOccasion === 'firmenfeier'
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 ring-2 ring-emerald-500/50 shadow-sm'
-                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-emerald-400 dark:hover:border-emerald-700/60 hover:-translate-y-0.5 shadow-2xs'
+                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-emerald-400 dark:hover:border-emerald-700/60 shadow-2xs'
               }`}
             >
               <div className="flex items-center gap-2 mb-2">
@@ -431,7 +431,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                   ? 'Sommerfeste, tagungen en incentives in exclusieve lounges aan de bobsleebaan of berghutten.'
                   : 'Sommerfeste, Tagungen & Incentives in exklusiven Lounges an der Bobbahn oder urigen Almen.'}
               </p>
-              <div className="mt-2.5 flex items-center gap-1 text-[11px] font-bold text-[#0F4C2E] dark:text-emerald-400">
+              <div className="mt-2.5 flex items-center gap-1 text-[14.5px] font-bold text-[#0F4C2E] dark:text-emerald-400">
                 <span>{isNl ? 'Locaties bekijken' : 'Locations ansehen'}</span>
                 <ChevronRight className="w-3 h-3" />
               </div>
@@ -440,10 +440,10 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
             {/* Box 3: Geburtstage & Familienfeste */}
             <div 
               onClick={() => setSelectedOccasion('geburtstag')}
-              className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${
+              className={`p-4 rounded-sm border transition-all cursor-pointer text-left ${
                 selectedOccasion === 'geburtstag'
                   ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-400 ring-2 ring-rose-400/50 shadow-sm'
-                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-rose-300 dark:hover:border-rose-700/60 hover:-translate-y-0.5 shadow-2xs'
+                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-rose-300 dark:hover:border-rose-700/60 shadow-2xs'
               }`}
             >
               <div className="flex items-center gap-2 mb-2">
@@ -459,7 +459,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                   ? 'Gezellige privébijeenkomsten met haardvuur, Sauerlandse gerechten en zonnige bergterrassen.'
                   : 'Runde Geburtstage & Jubiläen im privaten Kreis mit Kaminfeuer, Sauerländer Küche & Sonnenterrasse.'}
               </p>
-              <div className="mt-2.5 flex items-center gap-1 text-[11px] font-bold text-rose-700 dark:text-rose-300">
+              <div className="mt-2.5 flex items-center gap-1 text-[14.5px] font-bold text-rose-700 dark:text-rose-300">
                 <span>{isNl ? 'Locaties bekijken' : 'Locations ansehen'}</span>
                 <ChevronRight className="w-3 h-3" />
               </div>
@@ -468,10 +468,10 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
             {/* Box 4: Weihnachtsfeiern */}
             <div 
               onClick={() => setSelectedOccasion('weihnachtsfeier')}
-              className={`p-4 rounded-2xl border transition-all cursor-pointer text-left ${
+              className={`p-4 rounded-sm border transition-all cursor-pointer text-left ${
                 selectedOccasion === 'weihnachtsfeier'
                   ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-400 ring-2 ring-blue-400/50 shadow-sm'
-                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-blue-300 dark:hover:border-blue-700/60 hover:-translate-y-0.5 shadow-2xs'
+                  : 'bg-white dark:bg-[#1A221E] border-[#EDE8E0] dark:border-white/10 hover:border-blue-300 dark:hover:border-blue-700/60 shadow-2xs'
               }`}
             >
               <div className="flex items-center gap-2 mb-2">
@@ -487,7 +487,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                   ? 'Glühwein bij open vuur, feestelijke 4-gangenmenu\'s en authentieke berghutsfeer in de sneeuw.'
                   : 'Glühweinempfang am offenen Feuer, festliche Menüs und echte Hüttenzauber-Atmosphäre im Schnee.'}
               </p>
-              <div className="mt-2.5 flex items-center gap-1 text-[11px] font-bold text-blue-700 dark:text-blue-300">
+              <div className="mt-2.5 flex items-center gap-1 text-[14.5px] font-bold text-blue-700 dark:text-blue-300">
                 <span>{isNl ? 'Locaties bekijken' : 'Locations ansehen'}</span>
                 <ChevronRight className="w-3 h-3" />
               </div>
@@ -497,7 +497,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
         </section>
         
         {/* Filter- & Suchleiste (Prominent & aufgeräumt) */}
-        <section aria-label="Filter und Suche" className="bg-white dark:bg-[#1A221E] rounded-2xl border border-[#EDE8E0] dark:border-white/10 shadow-sm p-4 sm:p-6 mb-8 space-y-4">
+        <section aria-label="Filter und Suche" className="bg-white dark:bg-[#1A221E] rounded-sm border border-[#EDE8E0] dark:border-white/10 shadow-sm p-4 sm:p-6 mb-8 space-y-4">
           
           {/* Row 1: Suchfeld + Ortsteil Dropdown */}
           <div className="flex flex-col sm:flex-row gap-3">
@@ -551,7 +551,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                     key={opt.id}
                     type="button"
                     onClick={() => setSelectedType(opt.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-[14.5px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#0F4C2E] text-white shadow-sm ring-1 ring-[#0F4C2E]'
                         : 'bg-[#F2ECE1]/70 dark:bg-[#222C25] text-gray-700 dark:text-gray-300 hover:bg-[#EAE2D5] dark:hover:bg-[#2B372F]'
@@ -559,7 +559,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                   >
                     <IconComponent className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-300' : 'text-[#0F4C2E] dark:text-emerald-400'}`} />
                     <span>{isNl ? opt.labelNl : opt.labelDe}</span>
-                    <span className={`text-[11px] px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400'}`}>
+                    <span className={`text-[14.5px] px-1.5 py-0.5 rounded-sm ${isSelected ? 'bg-white/20 text-white' : 'bg-black/5 dark:bg-white/10 text-gray-500 dark:text-gray-400'}`}>
                       {count}
                     </span>
                   </button>
@@ -651,7 +651,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                         {locationTypeLabel}
                       </span>
                     </div>
-                    <div className="inline-flex items-center gap-1 bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800/80 px-2 py-0.5 rounded-md text-[11px] font-semibold text-amber-900 dark:text-amber-200 shrink-0">
+                    <div className="inline-flex items-center gap-1 bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800/80 px-2 py-0.5 rounded-md text-[14.5px] font-semibold text-amber-900 dark:text-amber-200 shrink-0">
                       <Users className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                       <span>{capacityText}</span>
                     </div>
@@ -673,13 +673,13 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                       {topOccasions.map((occ, idx) => (
                         <span 
                           key={idx} 
-                          className="text-[11px] font-medium bg-[#EFE9DF]/80 dark:bg-[#202923] text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-md border border-[#E2DBD0] dark:border-white/5"
+                          className="text-[14.5px] font-medium bg-[#EFE9DF]/80 dark:bg-[#202923] text-gray-700 dark:text-gray-300 px-2 py-0.5 rounded-md border border-[#E2DBD0] dark:border-white/5"
                         >
                           {occ}
                         </span>
                       ))}
                       {meta?.highlightsDe?.[0] && (
-                        <span className="text-[11px] font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800/60">
+                        <span className="text-[14.5px] font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800/60">
                           ✓ {isNl ? meta.highlightsNl[0] : meta.highlightsDe[0]}
                         </span>
                       )}
@@ -690,7 +690,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#0F4C2E] dark:text-emerald-400 hover:text-amber-600 dark:hover:text-amber-300 transition-colors shrink-0 ml-auto"
+                        className="inline-flex items-center gap-1 text-[14.5px] font-bold text-[#0F4C2E] dark:text-emerald-400 hover:text-amber-600 dark:hover:text-amber-300 transition-colors shrink-0 ml-auto"
                       >
                         <span>{isNl ? 'Event-Website' : 'Event-Website'}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -703,7 +703,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
             })}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white dark:bg-[#1A221E] rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
+          <div className="text-center py-16 bg-white dark:bg-[#1A221E] rounded-sm border border-dashed border-gray-300 dark:border-gray-700 p-8 shadow-xs">
             <Sparkles className="w-12 h-12 text-gray-400 mx-auto mb-3" />
             <h3 className="text-base font-bold text-gray-800 dark:text-gray-200 mb-1">
               {isNl ? 'Geen passende evenementenlocaties gevonden' : 'Keine passenden Eventlocations gefunden'}
@@ -729,7 +729,7 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
         )}
 
         {/* Informative Event Planning Guide for Organizers */}
-        <section className="mt-14 bg-white dark:bg-[#17201B] rounded-2xl border border-[#EDE8E0] dark:border-white/10 p-6 sm:p-8 shadow-sm">
+        <section className="mt-14 bg-white dark:bg-[#17201B] rounded-sm border border-[#EDE8E0] dark:border-white/10 p-6 sm:p-8 shadow-sm">
           <div className="max-w-3xl mb-6">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0F4C2E] dark:text-emerald-400 mb-1 block">
               {isNl ? 'Evenementengids Sauerland' : 'Planungs-Guide für dein Event'}
@@ -812,9 +812,9 @@ export const PartyLocationsThemePage: React.FC<PartyLocationsThemePageProps> = (
         </section>
 
         {/* Location Owner CTA Box */}
-        <section className="mt-12 bg-gradient-to-br from-[#0F4C2E] via-[#14532D] to-[#0A331E] rounded-2xl p-6 sm:p-10 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 border border-emerald-800">
+        <section className="mt-12 bg-gradient-to-br from-[#0F4C2E] via-[#14532D] to-[#0A331E] rounded-sm p-6 sm:p-10 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 border border-emerald-800">
           <div className="max-w-xl text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full text-xs font-semibold text-amber-300 mb-3">
+            <div className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-sm text-xs font-semibold text-amber-300 mb-3">
               <Sparkles className="w-3 h-3 text-amber-300" />
               <span>{isNl ? 'Locatiebeheerder in Winterberg?' : 'Betreibst du eine Eventlocation?'}</span>
             </div>
